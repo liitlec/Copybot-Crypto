@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-01T00:12:55Z",
+ "ecrit": "2026-12-01T00:18:03Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -10,22 +10,22 @@
   "lots_par_position": 0.25
  },
  "solde": 19361.06,
- "valeur": 19443.68,
- "marge_libre": 19407.41,
+ "valeur": 19435.79,
+ "marge_libre": 19399.54,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3610.52,
-   "ask": 3610.93,
+   "bid": 3611.87,
+   "ask": 3612.28,
    "spread_points": 41.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796091174
+   "heure_serveur": 1796091482
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "vente",
    "lots": 0.04,
    "prix_entree": 3629.06,
-   "prix_actuel": 3610.93,
+   "prix_actuel": 3612.28,
    "stop": 3699.97,
    "objectif": null,
-   "profit": 72.52,
+   "profit": 67.12,
    "ouverte_heure_serveur": 1796053801
   },
   {
@@ -45,16 +45,38 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3619.85,
-   "prix_actuel": 3610.93,
+   "prix_actuel": 3612.28,
    "stop": 3656.22,
    "objectif": null,
-   "profit": 8.92,
+   "profit": 7.57,
    "ouverte_heure_serveur": 1796090400
+  },
+  {
+   "symbole": "XAUUSD.c",
+   "sens": "vente",
+   "lots": 0.01,
+   "prix_entree": 3611.6,
+   "prix_actuel": 3612.28,
+   "stop": 3620.33,
+   "objectif": null,
+   "profit": -0.68,
+   "ouverte_heure_serveur": 1796091180
+  },
+  {
+   "symbole": "XAUUSD.c",
+   "sens": "achat",
+   "lots": 0.01,
+   "prix_entree": 3612.33,
+   "prix_actuel": 3611.87,
+   "stop": 3605.55,
+   "objectif": 3621.14,
+   "profit": -0.46,
+   "ouverte_heure_serveur": 1796091301
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-01",
-  "perte_du_jour": 78.59,
+  "perte_du_jour": 70.7,
   "seuil": -968.52,
   "ouvertures_bloquees": false
  },
@@ -67,7 +89,7 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.0717,
+  "recul": -0.0721,
   "arret": false,
   "heure_arret": null
  },
