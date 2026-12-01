@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-01T10:39:12Z",
+ "ecrit": "2026-12-01T10:40:16Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -10,22 +10,22 @@
   "lots_par_position": 0.5
  },
  "solde": 67809.34,
- "valeur": 78362.65,
- "marge_libre": 74653.63,
+ "valeur": 78667.79,
+ "marge_libre": 74958.77,
  "devise": "USD",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD": {
-   "bid": 3650.77,
-   "ask": 3650.97,
-   "spread_points": 20.0,
+   "bid": 3649.8,
+   "ask": 3650.01,
+   "spread_points": 21.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 100.0,
-   "heure_serveur": 1796128751
+   "heure_serveur": 1796128815
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3629.6,
-   "prix_actuel": 3650.97,
+   "prix_actuel": 3650.01,
    "stop": 3682.67,
    "objectif": null,
-   "profit": -21.37,
+   "profit": -20.41,
    "ouverte_heure_serveur": 1796053800
   },
   {
@@ -45,10 +45,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3629.77,
-   "prix_actuel": 3650.97,
+   "prix_actuel": 3650.01,
    "stop": 3682.97,
    "objectif": null,
-   "profit": -21.2,
+   "profit": -20.24,
    "ouverte_heure_serveur": 1796053800
   },
   {
@@ -56,10 +56,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3593.12,
-   "prix_actuel": 3650.97,
+   "prix_actuel": 3650.01,
    "stop": 3682.67,
    "objectif": null,
-   "profit": -57.85,
+   "profit": -56.89,
    "ouverte_heure_serveur": 1796095801
   },
   {
@@ -67,10 +67,10 @@
    "sens": "vente",
    "lots": 0.02,
    "prix_entree": 3593.22,
-   "prix_actuel": 3650.97,
+   "prix_actuel": 3650.01,
    "stop": 3682.97,
    "objectif": null,
-   "profit": -115.5,
+   "profit": -113.58,
    "ouverte_heure_serveur": 1796095801
   },
   {
@@ -78,10 +78,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3593.18,
-   "prix_actuel": 3650.97,
+   "prix_actuel": 3650.01,
    "stop": 3702.26,
    "objectif": 3430.53,
-   "profit": -57.79,
+   "profit": -56.83,
    "ouverte_heure_serveur": 1796095801
   },
   {
@@ -89,10 +89,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3637.52,
-   "prix_actuel": 3650.77,
+   "prix_actuel": 3649.8,
    "stop": 3563.87,
    "objectif": null,
-   "profit": 13.25,
+   "profit": 12.28,
    "ouverte_heure_serveur": 1796114100
   },
   {
@@ -100,10 +100,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3637.51,
-   "prix_actuel": 3650.77,
+   "prix_actuel": 3649.8,
    "stop": 3565.97,
    "objectif": null,
-   "profit": 13.26,
+   "profit": 12.29,
    "ouverte_heure_serveur": 1796114100
   },
   {
@@ -111,10 +111,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3648.32,
-   "prix_actuel": 3650.77,
+   "prix_actuel": 3649.8,
    "stop": 3611.04,
    "objectif": null,
-   "profit": 2.45,
+   "profit": 1.48,
    "ouverte_heure_serveur": 1796122800
   },
   {
@@ -122,10 +122,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3654.86,
-   "prix_actuel": 3650.97,
+   "prix_actuel": 3650.01,
    "stop": 3659.22,
    "objectif": 3622.97,
-   "profit": 3.89,
+   "profit": 4.85,
    "ouverte_heure_serveur": 1796125500
   },
   {
@@ -133,16 +133,16 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3651.8,
-   "prix_actuel": 3650.77,
+   "prix_actuel": 3649.8,
    "stop": 3644.13,
    "objectif": null,
-   "profit": -1.03,
+   "profit": -2.0,
    "ouverte_heure_serveur": 1796128681
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-01",
-  "perte_du_jour": -293.33,
+  "perte_du_jour": -290.49,
   "seuil": -3992.2,
   "ouvertures_bloquees": false
  },
