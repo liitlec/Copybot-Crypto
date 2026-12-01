@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-01T13:39:04Z",
+ "ecrit": "2026-12-01T13:44:13Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -10,22 +10,22 @@
   "lots_par_position": 0.25
  },
  "solde": 18627.29,
- "valeur": 18493.55,
- "marge_libre": 18398.46,
+ "valeur": 18474.44,
+ "marge_libre": 18379.35,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3646.5,
-   "ask": 3646.9,
+   "bid": 3645.03,
+   "ask": 3645.43,
    "spread_points": 40.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796139543
+   "heure_serveur": 1796139852
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "achat",
    "lots": 0.04,
    "prix_entree": 3637.4,
-   "prix_actuel": 3646.5,
+   "prix_actuel": 3645.03,
    "stop": 3586.97,
    "objectif": null,
-   "profit": 36.4,
+   "profit": 30.52,
    "ouverte_heure_serveur": 1796114101
   },
   {
@@ -45,10 +45,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3664.49,
-   "prix_actuel": 3646.5,
+   "prix_actuel": 3645.03,
    "stop": 3626.11,
    "objectif": null,
-   "profit": -17.99,
+   "profit": -19.46,
    "ouverte_heure_serveur": 1796131800
   },
   {
@@ -56,10 +56,10 @@
    "sens": "achat",
    "lots": 0.08,
    "prix_entree": 3665.93,
-   "prix_actuel": 3646.5,
+   "prix_actuel": 3645.03,
    "stop": 3586.97,
    "objectif": null,
-   "profit": -155.44,
+   "profit": -167.2,
    "ouverte_heure_serveur": 1796132100
   },
   {
@@ -67,10 +67,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3660.0,
-   "prix_actuel": 3646.5,
+   "prix_actuel": 3645.03,
    "stop": 3621.22,
    "objectif": null,
-   "profit": -13.5,
+   "profit": -14.97,
    "ouverte_heure_serveur": 1796133601
   },
   {
@@ -78,16 +78,16 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3663.69,
-   "prix_actuel": 3646.9,
+   "prix_actuel": 3645.43,
    "stop": 3678.55,
    "objectif": 3632.33,
-   "profit": 16.79,
+   "profit": 18.26,
    "ouverte_heure_serveur": 1796137200
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-01",
-  "perte_du_jour": -871.54,
+  "perte_du_jour": -890.65,
   "seuil": -968.52,
   "ouvertures_bloquees": false
  },
@@ -100,7 +100,7 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.1171,
+  "recul": -0.118,
   "arret": false,
   "heure_arret": null
  },
