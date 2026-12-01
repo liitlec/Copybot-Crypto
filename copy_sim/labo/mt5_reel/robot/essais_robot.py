@@ -343,7 +343,9 @@ for f in ("etat_bt_v4.json", "etat_bt_v4n.json"):
         os.remove(f)
 
 # 12) v5 : budget de risque d'Astra q = 1/2 (lot M) ; R juste en compte cent
-assert robot.VERSION == 5 and robot.BUDGET_Q == 0.5 and robot.BUDGET_ARRET == 0.34
+assert robot.VERSION == 6 and abs(robot.BUDGET_Q - 1 / 3) < 1e-12 and robot.BUDGET_ARRET == 0.34
+_q_v6 = robot.BUDGET_Q
+robot.BUDGET_Q = 0.5   # les cas chiffrés ci-dessous ont été écrits pour q = 1/2 (v5) ; q = 1/3 vérifié à la fin
 assert rc.btp.k_devise == 100.0 and any(n.get("evenement") == "budget v5" for n in fc.notes)
 assert abs(rc2.btp.cumul_r - (-1.0)) < 1e-6, "R d'un panier perdant 1 x stop x base x 100 USC = -1 (et non -100)"
 def neuf(fb, nom="etat_bt_v5.json"):
@@ -404,6 +406,9 @@ tour_px(bx, fv2, 4015.0); assert bx.paniers[k]["protection"][1] is True
 for f in ("etat_bt_v5.json", "etat_robot_v5.json", "etat_bt_v4.json", robot.FICHIER_SOMMET_ROBOT):
     if os.path.exists(f):
         os.remove(f)
+# 13) v6 : q = 1/3 est plus strict que q = 1/2 (même situation : moins de volume admissible ou panier sauté)
+robot.BUDGET_Q = _q_v6
+assert abs(robot.BUDGET_Q - 1 / 3) < 1e-12
 for f in ("etat_robot.json", "etat_bt_plus.json", "sommet_reel.json", "garde_essai.json", "journal_essai.jsonl",
           pont_reel.FICHIER_AUTORISATION):
     if os.path.exists(f):

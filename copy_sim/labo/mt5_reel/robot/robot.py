@@ -1,5 +1,5 @@
 """Robot RÉEL du labo (compte STARTRADER cent), version 5 (28/11, accord écrit de Baptiste « Oui lance les trois » :
-BUDGET DE RISQUE d'Astra q = 1/2, lot M : avant chaque entrée ou renfort bt_or_plus, recul jusqu'aux stops de secours
+BUDGET DE RISQUE d'Astra q = 1/3 (v6, 01/12, accord de Baptiste ; q = 1/2 en v5), lot M : avant chaque entrée ou renfort bt_or_plus, recul jusqu'aux stops de secours
 de toutes les jambes + l'ordre <= 1/2 x (valeur - 0,66 x plus haut de la valeur) ; sinon base descendue au pas de lot,
 ou panier sauté ; renfort inabordable sauté pour toujours (rang virtuel) ; reste de la v4 inchangé). Version 4 (27/11, accord écrit de Baptiste « Mets-le en place » :
 sortie de bt_or_plus « point mort après le 3e renfort + paliers +2 / +4 R » du lot J, voir bt_or.niveau_protege ;
@@ -27,12 +27,12 @@ import time
 
 import bt_or
 
-VERSION = 5
+VERSION = 6
 SOLDE_REF = 20000.0                # USC : à ce solde, base 0,05 et règles courtes 0,01
 FICHIER_ETAT = "etat_robot.json"
 PAUSE = 1.0
 PERIODES = ("M1", "M5", "M15")
-BUDGET_Q, BUDGET_ARRET = 0.5, 0.34   # v5 : budget de risque d'Astra (lot M) : recul jusqu'aux secours <= q x (E - 0,66 x sommet)
+BUDGET_Q, BUDGET_ARRET = 1 / 3, 0.34   # v5 : budget de risque d'Astra (lot M) : recul jusqu'aux secours <= q x (E - 0,66 x sommet)
 FICHIER_SOMMET_ROBOT = "sommet_robot.json"
 BASE_BT, LOTS_COURTES, LOTS_MAX = 0.05, 0.01, 0.50   # v3 : LOTS_MAX = borne dure du pont ; le vrai plafond est lots_max local
 SPREAD_MAX = 0.60                # en dollars (prix de l'or) : pas d'ouverture au-delà
