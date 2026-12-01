@@ -607,3 +607,7 @@
 {"heure": "2026-12-01T11:27:47Z", "type": "note", "evenement": "reprise", "hypothese": "bt_or_plus", "sens": 1, "positions": 1, "tickets": [324628719], "meilleur": 3664.5, "distance_stop": 72.28}
 {"heure": "2026-12-01T11:27:47Z", "type": "note", "evenement": "protection", "hypothese": "bt_or_plus", "sens": 1, "palier_R": 0, "point_mort": false, "niveau_sortie": 3592.22, "positions": 1}
 {"heure": "2026-12-01T11:27:47Z", "type": "note", "evenement": "regime", "calme": false, "en_pause": []}
+{"heure": "2026-12-01T11:30:01Z", "type": "ordre", "action": "ouverture", "symbole": "XAUUSD.c", "sens": "achat", "lots": 0.01, "stop": 3626.11, "id": "cassure_m15", "prix_demande": 3664.67, "spread_points": 40.0, "objectif": null, "ok": true, "retcode": 10009, "prix_obtenu": null, "ticket": 324680158}
+{"heure": "2026-12-01T11:30:01Z", "type": "note", "evenement": "ouverture", "hypothese": "cassure_m15", "sens": 1, "ok": true, "refus": null, "bid": 3664.27, "ask": 3664.67, "stop": 3626.11, "lots": 0.01, "prix_obtenu": null}
+{"heure": "2026-12-01T11:30:02Z", "type": "ordre", "action": "ouverture", "symbole": "XAUUSD.c", "sens": "vente", "lots": 0.01, "stop": 3667.55, "id": "retour_court_ar", "prix_demande": 3664.1, "spread_points": 39.0, "objectif": 3625.9, "ok": true, "retcode": 10009, "prix_obtenu": null, "ticket": 324680172}
+{"heure": "2026-12-01T11:30:02Z", "type": "note", "evenement": "ouverture", "hypothese": "retour_court_ar", "sens": -1, "ok": true, "refus": null, "bid": 3664.1, "ask": 3664.49, "stop": 3667.55, "lots": 0.01, "prix_obtenu": null}
