@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-01T06:30:14Z",
+ "ecrit": "2026-12-01T06:35:22Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -10,22 +10,22 @@
   "lots_par_position": 0.25
  },
  "solde": 19303.63,
- "valeur": 18915.44,
- "marge_libre": 18828.87,
+ "valeur": 18903.84,
+ "marge_libre": 18846.13,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3636.88,
-   "ask": 3637.28,
+   "bid": 3638.07,
+   "ask": 3638.47,
    "spread_points": 40.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796113813
+   "heure_serveur": 1796114121
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "vente",
    "lots": 0.04,
    "prix_entree": 3629.06,
-   "prix_actuel": 3637.28,
+   "prix_actuel": 3638.47,
    "stop": 3682.97,
    "objectif": null,
-   "profit": -32.88,
+   "profit": -37.64,
    "ouverte_heure_serveur": 1796053801
   },
   {
@@ -45,10 +45,10 @@
    "sens": "vente",
    "lots": 0.08,
    "prix_entree": 3592.85,
-   "prix_actuel": 3637.28,
+   "prix_actuel": 3638.47,
    "stop": 3682.97,
    "objectif": null,
-   "profit": -355.44,
+   "profit": -364.96,
    "ouverte_heure_serveur": 1796095800
   },
   {
@@ -56,10 +56,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3631.95,
-   "prix_actuel": 3637.28,
+   "prix_actuel": 3638.47,
    "stop": 3643.55,
    "objectif": 3615.07,
-   "profit": -5.33,
+   "profit": -6.52,
    "ouverte_heure_serveur": 1796105701
   },
   {
@@ -67,16 +67,27 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3632.6,
-   "prix_actuel": 3636.88,
+   "prix_actuel": 3638.07,
    "stop": 3596.22,
    "objectif": null,
-   "profit": 4.28,
+   "profit": 5.47,
    "ouverte_heure_serveur": 1796112001
+  },
+  {
+   "symbole": "XAUUSD.c",
+   "sens": "achat",
+   "lots": 0.04,
+   "prix_entree": 3637.4,
+   "prix_actuel": 3638.07,
+   "stop": 3546.97,
+   "objectif": null,
+   "profit": 2.68,
+   "ouverte_heure_serveur": 1796114101
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-01",
-  "perte_du_jour": -449.65,
+  "perte_du_jour": -461.25,
   "seuil": -968.52,
   "ouvertures_bloquees": false
  },
@@ -89,7 +100,7 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.0969,
+  "recul": -0.0975,
   "arret": false,
   "heure_arret": null
  },
