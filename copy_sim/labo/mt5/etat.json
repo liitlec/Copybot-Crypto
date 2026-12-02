@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-02T08:34:49Z",
+ "ecrit": "2026-12-02T08:39:58Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 30,
   "lots_par_position": 0.5
  },
- "solde": 67293.99,
- "valeur": 78657.45,
- "marge_libre": 75037.03,
+ "solde": 67290.7,
+ "valeur": 78648.59,
+ "marge_libre": 75020.78,
  "devise": "USD",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD": {
-   "bid": 3624.13,
-   "ask": 3624.33,
-   "spread_points": 20.0,
+   "bid": 3625.26,
+   "ask": 3625.45,
+   "spread_points": 19.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 100.0,
-   "heure_serveur": 1796207689
+   "heure_serveur": 1796207998
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3630.98,
-   "prix_actuel": 3624.33,
+   "prix_actuel": 3625.45,
    "stop": 3666.47,
    "objectif": null,
-   "profit": 6.65,
+   "profit": 5.53,
    "ouverte_heure_serveur": 1796142917
   },
   {
@@ -45,10 +45,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3629.67,
-   "prix_actuel": 3624.33,
+   "prix_actuel": 3625.45,
    "stop": 3666.97,
    "objectif": null,
-   "profit": 5.34,
+   "profit": 4.22,
    "ouverte_heure_serveur": 1796142924
   },
   {
@@ -56,10 +56,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3600.06,
-   "prix_actuel": 3624.33,
+   "prix_actuel": 3625.45,
    "stop": 3666.47,
    "objectif": null,
-   "profit": -24.27,
+   "profit": -25.39,
    "ouverte_heure_serveur": 1796148300
   },
   {
@@ -67,10 +67,10 @@
    "sens": "vente",
    "lots": 0.02,
    "prix_entree": 3600.39,
-   "prix_actuel": 3624.33,
+   "prix_actuel": 3625.45,
    "stop": 3666.97,
    "objectif": null,
-   "profit": -47.88,
+   "profit": -50.12,
    "ouverte_heure_serveur": 1796148301
   },
   {
@@ -78,10 +78,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3573.24,
-   "prix_actuel": 3624.33,
+   "prix_actuel": 3625.45,
    "stop": 3662.07,
    "objectif": null,
-   "profit": -51.09,
+   "profit": -52.21,
    "ouverte_heure_serveur": 1796184900
   },
   {
@@ -89,32 +89,21 @@
    "sens": "vente",
    "lots": 0.03,
    "prix_entree": 3573.22,
-   "prix_actuel": 3624.33,
+   "prix_actuel": 3625.45,
    "stop": 3662.97,
    "objectif": null,
-   "profit": -153.33,
+   "profit": -156.69,
    "ouverte_heure_serveur": 1796184900
-  },
-  {
-   "symbole": "XAUUSD",
-   "sens": "vente",
-   "lots": 0.01,
-   "prix_entree": 3620.56,
-   "prix_actuel": 3624.33,
-   "stop": 3628.06,
-   "objectif": null,
-   "profit": -3.77,
-   "ouverte_heure_serveur": 1796207220
   },
   {
    "symbole": "XAUUSD",
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3625.97,
-   "prix_actuel": 3624.13,
+   "prix_actuel": 3625.26,
    "stop": 3516.26,
    "objectif": 3789.7,
-   "profit": -1.8399999999999999,
+   "profit": -0.71,
    "ouverte_heure_serveur": 1796207400
   },
   {
@@ -122,10 +111,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3625.93,
-   "prix_actuel": 3624.13,
+   "prix_actuel": 3625.26,
    "stop": 3592.0,
    "objectif": null,
-   "profit": -1.8,
+   "profit": -0.67,
    "ouverte_heure_serveur": 1796207400
   },
   {
@@ -133,27 +122,27 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3625.98,
-   "prix_actuel": 3624.13,
+   "prix_actuel": 3625.26,
    "stop": 3592.04,
    "objectif": null,
-   "profit": -1.85,
+   "profit": -0.72,
    "ouverte_heure_serveur": 1796207401
   },
   {
    "symbole": "XAUUSD",
-   "sens": "achat",
+   "sens": "vente",
    "lots": 0.01,
-   "prix_entree": 3623.64,
-   "prix_actuel": 3624.13,
-   "stop": 3615.13,
+   "prix_entree": 3624.82,
+   "prix_actuel": 3625.45,
+   "stop": 3633.13,
    "objectif": null,
-   "profit": 0.49,
-   "ouverte_heure_serveur": 1796207640
+   "profit": -0.63,
+   "ouverte_heure_serveur": 1796207940
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-02",
-  "perte_du_jour": -230.01,
+  "perte_du_jour": -237.34,
   "seuil": -3980.36,
   "ouvertures_bloquees": false
  },
