@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-02T01:50:56Z",
+ "ecrit": "2026-12-02T01:56:04Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -10,22 +10,22 @@
   "lots_par_position": 0.25
  },
  "solde": 18020.96,
- "valeur": 18054.85,
- "marge_libre": 18018.97,
+ "valeur": 18063.56,
+ "marge_libre": 18027.68,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3581.34,
-   "ask": 3581.75,
-   "spread_points": 41.0,
+   "bid": 3579.61,
+   "ask": 3580.01,
+   "spread_points": 40.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796183456
+   "heure_serveur": 1796183764
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3605.31,
-   "prix_actuel": 3581.75,
+   "prix_actuel": 3580.01,
    "stop": 3640.22,
    "objectif": null,
-   "profit": 23.56,
+   "profit": 25.3,
    "ouverte_heure_serveur": 1796173801
   },
   {
@@ -45,10 +45,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3595.27,
-   "prix_actuel": 3581.75,
+   "prix_actuel": 3580.01,
    "stop": 3630.11,
    "objectif": null,
-   "profit": 13.52,
+   "profit": 15.26,
    "ouverte_heure_serveur": 1796176800
   },
   {
@@ -56,10 +56,10 @@
    "sens": "vente",
    "lots": 0.04,
    "prix_entree": 3582.43,
-   "prix_actuel": 3581.75,
+   "prix_actuel": 3580.01,
    "stop": 3673.97,
    "objectif": null,
-   "profit": 2.7199999999999998,
+   "profit": 9.68,
    "ouverte_heure_serveur": 1796181000
   },
   {
@@ -67,16 +67,16 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3587.25,
-   "prix_actuel": 3581.34,
+   "prix_actuel": 3579.61,
    "stop": 3575.55,
    "objectif": 3593.45,
-   "profit": -5.91,
+   "profit": -7.64,
    "ouverte_heure_serveur": 1796182201
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-02",
-  "perte_du_jour": 35.35,
+  "perte_du_jour": 44.06,
   "seuil": -900.98,
   "ouvertures_bloquees": false
  },
@@ -89,7 +89,7 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.138,
+  "recul": -0.1376,
   "arret": false,
   "heure_arret": null
  },
