@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-02T01:02:42Z",
+ "ecrit": "2026-12-02T01:07:50Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 10,
   "lots_par_position": 0.25
  },
- "solde": 18022.0,
- "valeur": 18050.58,
- "marge_libre": 18043.38,
+ "solde": 18018.01,
+ "valeur": 18063.07,
+ "marge_libre": 18041.49,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3584.94,
-   "ask": 3585.34,
-   "spread_points": 40.0,
+   "bid": 3580.56,
+   "ask": 3580.97,
+   "spread_points": 41.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796180562
+   "heure_serveur": 1796180869
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3605.31,
-   "prix_actuel": 3585.34,
+   "prix_actuel": 3580.97,
    "stop": 3640.22,
    "objectif": null,
-   "profit": 19.97,
+   "profit": 24.34,
    "ouverte_heure_serveur": 1796173801
   },
   {
@@ -45,27 +45,27 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3595.27,
-   "prix_actuel": 3585.34,
+   "prix_actuel": 3580.97,
    "stop": 3630.11,
    "objectif": null,
-   "profit": 9.93,
+   "profit": 14.3,
    "ouverte_heure_serveur": 1796176800
   },
   {
    "symbole": "XAUUSD.c",
-   "sens": "achat",
+   "sens": "vente",
    "lots": 0.01,
-   "prix_entree": 3586.26,
-   "prix_actuel": 3584.94,
-   "stop": 3582.55,
-   "objectif": 3597.29,
-   "profit": -1.32,
-   "ouverte_heure_serveur": 1796179500
+   "prix_entree": 3587.39,
+   "prix_actuel": 3580.97,
+   "stop": 3600.33,
+   "objectif": null,
+   "profit": 6.42,
+   "ouverte_heure_serveur": 1796180701
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-02",
-  "perte_du_jour": 31.08,
+  "perte_du_jour": 43.57,
   "seuil": -900.98,
   "ouvertures_bloquees": false
  },
@@ -78,7 +78,7 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.1382,
+  "recul": -0.1376,
   "arret": false,
   "heure_arret": null
  },
