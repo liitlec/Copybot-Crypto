@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-02T11:27:31Z",
+ "ecrit": "2026-12-02T11:32:39Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 10,
   "lots_par_position": 0.25
  },
- "solde": 18034.16,
- "valeur": 17873.96,
- "marge_libre": 17859.46,
+ "solde": 18042.1,
+ "valeur": 17876.76,
+ "marge_libre": 17869.51,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3633.2,
-   "ask": 3633.6,
+   "bid": 3635.18,
+   "ask": 3635.58,
    "spread_points": 40.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796218051
+   "heure_serveur": 1796218358
   }
  },
  "positions_robot": [
@@ -34,32 +34,21 @@
    "sens": "vente",
    "lots": 0.04,
    "prix_entree": 3582.43,
-   "prix_actuel": 3633.6,
+   "prix_actuel": 3635.58,
    "stop": 3662.97,
    "objectif": null,
-   "profit": -204.68,
+   "profit": -212.6,
    "ouverte_heure_serveur": 1796181000
-  },
-  {
-   "symbole": "XAUUSD.c",
-   "sens": "achat",
-   "lots": 0.01,
-   "prix_entree": 3626.08,
-   "prix_actuel": 3633.2,
-   "stop": 3592.11,
-   "objectif": null,
-   "profit": 7.12,
-   "ouverte_heure_serveur": 1796207401
   },
   {
    "symbole": "XAUUSD.c",
    "sens": "achat",
    "lots": 0.04,
    "prix_entree": 3625.06,
-   "prix_actuel": 3633.2,
+   "prix_actuel": 3635.18,
    "stop": 3543.97,
    "objectif": null,
-   "profit": 32.56,
+   "profit": 40.48,
    "ouverte_heure_serveur": 1796213100
   },
   {
@@ -67,16 +56,16 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3628.4,
-   "prix_actuel": 3633.2,
+   "prix_actuel": 3635.18,
    "stop": 3594.22,
    "objectif": null,
-   "profit": 4.8,
+   "profit": 6.78,
    "ouverte_heure_serveur": 1796217301
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-02",
-  "perte_du_jour": -145.54,
+  "perte_du_jour": -142.74,
   "seuil": -900.98,
   "ouvertures_bloquees": false
  },
@@ -89,7 +78,7 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.1466,
+  "recul": -0.1465,
   "arret": false,
   "heure_arret": null
  },
