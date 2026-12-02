@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-02T17:10:53Z",
+ "ecrit": "2026-12-02T17:16:02Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 10,
   "lots_par_position": 0.25
  },
- "solde": 17874.68,
- "valeur": 17784.94,
- "marge_libre": 17690.11,
+ "solde": 17865.76,
+ "valeur": 17782.84,
+ "marge_libre": 17702.6,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3640.59,
-   "ask": 3640.99,
-   "spread_points": 40.0,
+   "bid": 3640.53,
+   "ask": 3640.92,
+   "spread_points": 39.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796238653
+   "heure_serveur": 1796238961
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "achat",
    "lots": 0.04,
    "prix_entree": 3625.06,
-   "prix_actuel": 3640.59,
+   "prix_actuel": 3640.53,
    "stop": 3588.97,
    "objectif": null,
-   "profit": 62.12,
+   "profit": 61.88,
    "ouverte_heure_serveur": 1796213100
   },
   {
@@ -45,27 +45,27 @@
    "sens": "achat",
    "lots": 0.08,
    "prix_entree": 3658.53,
-   "prix_actuel": 3640.59,
+   "prix_actuel": 3640.53,
    "stop": 3588.97,
    "objectif": null,
-   "profit": -143.52,
+   "profit": -144.0,
    "ouverte_heure_serveur": 1796225701
   },
   {
    "symbole": "XAUUSD.c",
-   "sens": "achat",
+   "sens": "vente",
    "lots": 0.01,
-   "prix_entree": 3648.93,
-   "prix_actuel": 3640.59,
-   "stop": 3615.22,
+   "prix_entree": 3640.12,
+   "prix_actuel": 3640.92,
+   "stop": 3674.22,
    "objectif": null,
-   "profit": -8.34,
-   "ouverte_heure_serveur": 1796228101
+   "profit": -0.8,
+   "ouverte_heure_serveur": 1796238901
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-02",
-  "perte_du_jour": -234.56,
+  "perte_du_jour": -236.66,
   "seuil": -900.98,
   "ouvertures_bloquees": false
  },
@@ -78,7 +78,7 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.1509,
+  "recul": -0.151,
   "arret": false,
   "heure_arret": null
  },
