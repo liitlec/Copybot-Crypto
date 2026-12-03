@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-03T07:11:05Z",
+ "ecrit": "2026-12-03T07:16:14Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -10,22 +10,22 @@
   "lots_par_position": 0.25
  },
  "solde": 17821.3,
- "valeur": 18093.51,
- "marge_libre": 18005.97,
+ "valeur": 18039.27,
+ "marge_libre": 17951.69,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3672.05,
-   "ask": 3672.46,
-   "spread_points": 41.0,
+   "bid": 3667.62,
+   "ask": 3668.02,
+   "spread_points": 40.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796289064
+   "heure_serveur": 1796289373
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "achat",
    "lots": 0.04,
    "prix_entree": 3625.06,
-   "prix_actuel": 3672.05,
+   "prix_actuel": 3667.62,
    "stop": 3598.97,
    "objectif": null,
-   "profit": 187.96,
+   "profit": 170.24,
    "ouverte_heure_serveur": 1796213100
   },
   {
@@ -45,16 +45,38 @@
    "sens": "achat",
    "lots": 0.08,
    "prix_entree": 3658.53,
-   "prix_actuel": 3672.05,
+   "prix_actuel": 3667.62,
    "stop": 3598.97,
    "objectif": null,
-   "profit": 108.16,
+   "profit": 72.72,
    "ouverte_heure_serveur": 1796225701
+  },
+  {
+   "symbole": "XAUUSD.c",
+   "sens": "achat",
+   "lots": 0.01,
+   "prix_entree": 3668.55,
+   "prix_actuel": 3667.62,
+   "stop": 3632.22,
+   "objectif": null,
+   "profit": -0.93,
+   "ouverte_heure_serveur": 1796289300
+  },
+  {
+   "symbole": "XAUUSD.c",
+   "sens": "vente",
+   "lots": 0.01,
+   "prix_entree": 3667.87,
+   "prix_actuel": 3668.02,
+   "stop": 3691.55,
+   "objectif": 3664.02,
+   "profit": -0.15,
+   "ouverte_heure_serveur": 1796289301
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-03",
-  "perte_du_jour": 252.51,
+  "perte_du_jour": 198.27,
   "seuil": -898.69,
   "ouvertures_bloquees": false
  },
@@ -67,7 +89,7 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.1362,
+  "recul": -0.1387,
   "arret": false,
   "heure_arret": null
  },
