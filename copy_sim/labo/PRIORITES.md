@@ -1271,3 +1271,13 @@ gain rejoué +4 000 à +61 500 USC contre +95 400 (v5), réserve négative sauf 
 contre 53 900 ; arrêt 21-38 % contre 32 %. Conseil : garder la v5.
 **2 FAIT le 28/11** : démo v31 publiée : `cassure_m15_o15_opt`, `retour_court_ar_sens_opt` (hors totaux, arrêt si
 somme < −60 $ ou moins bien que la règle d'origine après 60 trades). Essais OK (bac à sable).
+
+## 03/12 12 h 15 — Lot P : renfort RÉDUIT au lieu de sauté par le budget (demande écrite de Baptiste : « teste-la »)
+Constat réel du 03/12 : budget q = 1/3 (v6) a sauté 3 renforts (0,12 / 0,16 / 0,20) d'un panier acheteur base 0,04
+pendant une hausse de 3 625 à 3 735 $ (panier resté à 2 positions, ≈ +10 $ au lieu de ≈ +20 $).
+Variante : quand le renfort n×base dépasse le budget, prendre le plus gros volume admissible au pas de 0,01 (au moins
+le lot minimum), au lieu de le sauter ; la pyramide virtuelle (rangs, point mort, paliers) reste celle de la v6.
+Sous-variantes : (a) plus gros admissible ; (b) plafonné à la base du panier ; (c) q = 1/3 et q = 1/2.
+Mêmes épreuves que le lot M (contrat figé avant ; M5 08/2025-08/2026 + réserve 09-11/2026 ; 20 000 USC, flottant
+horaire, 2 000 parcours de 12 mois ; risque d'arrêt −34 %, médiane, historique ; placebo, Holm) et rejeu du panier
+réel du 03/12. Adoption si médiane ≥ v6 ET arrêt ≤ v6 + 3 points. Préparer v7 réelle sans la publier ; résumé @parent.
