@@ -941,3 +941,6 @@
 {"heure": "2026-12-03T14:10:00Z", "type": "note", "evenement": "ouverture", "hypothese": "exces_m1", "sens": 1, "ok": true, "refus": null, "bid": 3738.03, "ask": 3738.44, "stop": 3719.33, "lots": 0.01, "prix_obtenu": null}
 {"heure": "2026-12-03T14:21:58Z", "type": "ordre", "ticket": 325242015, "action": "fermeture", "id": "robot", "symbole": "XAUUSD.c", "sens": "achat", "lots": 0.01, "prix_demande": 3739.08, "spread_points": 40.0, "prix_entree": 3738.23, "ok": true, "retcode": 10009, "prix_obtenu": null}
 {"heure": "2026-12-03T14:21:58Z", "type": "note", "evenement": "sortie", "hypothese": "exces_m1", "raison": "temps", "ticket": 325242015, "sens": 1, "entree": 3738.23, "prix_sortie": null, "profit": 0.85}
+{"heure": "2026-12-03T14:47:40Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 1}
+{"heure": "2026-12-03T14:47:46Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 2}
+{"heure": "2026-12-03T14:48:03Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 3}
