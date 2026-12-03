@@ -1,3 +1,30 @@
+# Avis pour Baptiste — 03/12/2026 (Lot P : renfort réduit au lieu de sauté)
+
+**Réponse courte : aucune variante adoptée, on reste en v6.** Réduire le renfort au lieu de le sauter fait monter le compte médian à 12 mois (+10 000 à +12 000 USC), mais le risque d'arrêt monte aussi. Avec la variante la plus prudente (B33), le risque passe de 16,6 % à 20,0 % : c'est +3,4 points, au-delà de ta limite de +3. Le placebo n'est pas passé non plus : prendre le plus gros volume admissible ne fait pas mieux qu'un volume tiré au hasard (Holm 0,27 à 0,63). La réserve (sept.-nov. 2026) est moins bonne pour toutes les variantes. Banc `banc_lotp.py` (contrat figé avant), 20 000 USC, règles courtes, 2 000 parcours de 12 mois.
+
+| Variante | Arrêt −34 % | Écart d'arrêt vs v6 (IC 90 %) | Compte médian 12 mois | 10e centile | Gain rejoué 08/25-08/26 | Réserve | Spread ×2 | Renforts réduits / sautés | Placebo (Holm) |
+|---|---|---|---|---|---|---|---|---|---|
+| **V6** (1/3, sauté) | **16,6 %** | — | **49 600** | 16 700 | +80 300 | **+1 070** | +76 200 | 0 / 30 | — |
+| V5 (1/2, sauté) | 31,6 % | +14,9 | 53 900 | 15 500 | +95 400 | +690 | +90 500 | 0 / 3 | — |
+| A33 (1/3, plus gros admissible) | 23,2 % | +6,6 [5,4 ; 7,8] | 61 300 | 16 100 | +96 000 | +650 | +89 700 | 25 / 0 | 0,27 |
+| **B33** (1/3, plafonné à la base) | 20,0 % | **+3,3 [2,3 ; 4,5]** | 59 900 | 16 400 | +95 000 | +600 | +84 400 | 23 / 0 | 0,32 |
+| A50 (1/2, plus gros admissible) | 40,3 % | +23,7 | 56 400 | 15 100 | +98 800 | +270 | +93 500 | 2 / 0 | 0,04 |
+| B50 (1/2, plafonné à la base) | 35,1 % | +18,4 | 60 300 | 15 300 | +97 300 | +550 | +92 200 | 2 / 0 | 0,63 |
+
+**Ton panier réel du 03/12** (achat de base 0,04, 3 renforts refusés : 0,12, 0,16 et 0,20). Le gain latent en plus est compté au prix de 3 743,64 $ ; c'est une approximation sur la grille de 0,25 ATR.
+
+| Variante | Renforts pris | Gain latent en plus |
+|---|---|---|
+| A33 | 0,09 / 0,03 / 0 | +690 USC |
+| B33 | 0,04 / 0,04 / 0,04 | +440 USC |
+| A50 | 0,12 / 0,12 / 0 | +1 210 USC |
+
+**Lecture.**
+- Le gain vient surtout de reprendre les renforts, quel que soit le volume repris. Sur 15 mois, la v6 en a sauté 30 et B33 en a réduit 23, à environ 22 % du volume prévu.
+- Mais chaque renfort repris ajoute du recul quand le prix se retourne. C'est ce qui pousse le risque d'arrêt au-delà de ta limite.
+- B33 est le plus proche de la règle : +10 300 USC de médiane pour +3,3 points d'arrêt. L'intervalle de confiance de cet écart va de +2,3 à +4,5 points. Le résultat est donc limite, mais le placebo seul suffit à le refuser.
+- Si tu veux quand même B33, c'est ta décision. Je préparerais alors la v7, sans la publier.
+
 # Avis pour Baptiste — 28/11/2026 (Lot O : couper à +X % par jour et rouvrir)
 
 **Réponse courte : non. Les 16 façons de couper puis rouvrir font toutes moins bien que la v5 sans coupure : le gain rejoué tombe de +95 000 à +4 000 / +61 000 USC, la réserve devient négative (sauf 2 cas), et le compte médian à 12 mois baisse dans tous les cas. Le risque d'arrêt baisse parfois, mais seulement parce qu'on gagne moins.** Banc `banc_loto.py` (contrat figé avant), référence = v5 (v4 + budget 1/2), 20 000 USC, règles courtes, 2 000 parcours de 12 mois.

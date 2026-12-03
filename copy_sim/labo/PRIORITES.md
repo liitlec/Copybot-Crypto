@@ -1281,3 +1281,4 @@ Sous-variantes : (a) plus gros admissible ; (b) plafonné à la base du panier ;
 Mêmes épreuves que le lot M (contrat figé avant ; M5 08/2025-08/2026 + réserve 09-11/2026 ; 20 000 USC, flottant
 horaire, 2 000 parcours de 12 mois ; risque d'arrêt −34 %, médiane, historique ; placebo, Holm) et rejeu du panier
 réel du 03/12. Adoption si médiane ≥ v6 ET arrêt ≤ v6 + 3 points. Préparer v7 réelle sans la publier ; résumé @parent.
+**FAIT 03/12 (labo)** : aucune variante adoptée, on reste en v6, donc pas de v7. B33 (1/3, plafonné à la base) donne : médiane +10 300 USC, arrêt 20,0 % contre 16,6 % (+3,3 points, au-delà de +3), Holm 0,32. A33 : arrêt +6,6 points. A50 et B50 : arrêt +18 à +24 points. La réserve est moins bonne partout. Détail dans AVIS.md, donnees/lotp.csv et donnees/lotp_sortie.txt.
