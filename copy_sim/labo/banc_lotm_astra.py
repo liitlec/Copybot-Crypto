@@ -201,7 +201,7 @@ def par_semaine(P, C):
     return [sorted(W.get(w, []), key=lambda x: (x[0], x[1])) for w in range(w0, w1 + 1)], w0
 
 
-def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=None, compte=None):
+def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=None, compte=None, reduc=None, reduc_hasard=False):
     """Un parcours : blocs = indices de semaines. Mise v3, garde-fou -5 %/jour, arrêt -34 % (equity flottante).
     q : budget de risque (1/3, 1/2). plac : placebo du budget {(rang, heure): (p_saut, p_reduc, [facteurs])}."""
     s_ = P.s.values; jambes = P.jambes.values; heure = P.heure.values
@@ -267,9 +267,19 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                                 compte.append((rang, heure[k], "reduit" if bb < base else "ok", base, bb, k))
                             base = bb; st["base"] = bb; lots = round(rang * bb, 2)
                         elif R0_ + lots * unit > q * D:
-                            if compte is not None:
-                                compte.append((rang, heure[k], "saut", base, 0.0, k))
-                            continue
+                            lm = np.floor(max(q * D - R0_, 0.0) / unit / 0.01 + 1e-9) * 0.01 if unit > 0 else 0.0
+                            if reduc == "base":              # lot P : plafonné à la base du panier
+                                lm = min(lm, base)
+                            if reduc is not None and lm >= 0.01 - 1e-9:   # lot P : plus gros volume admissible
+                                if reduc_hasard:
+                                    lm = 0.01 * (1 + rng.integers(int(round(lm / 0.01))))
+                                if compte is not None:
+                                    compte.append((rang, heure[k], "reduit_renfort", lots, round(lm, 2), k))
+                                lots = round(lm, 2)
+                            else:
+                                if compte is not None:
+                                    compte.append((rang, heure[k], "saut", base, 0.0, k))
+                                continue
                         elif compte is not None:
                             compte.append((rang, heure[k], "ok", base, base, k))
                     elif plac is not None:
