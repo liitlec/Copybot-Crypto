@@ -926,3 +926,6 @@
 {"heure": "2026-12-03T13:00:01Z", "type": "ordre", "action": "ouverture", "symbole": "XAUUSD.c", "sens": "vente", "lots": 0.01, "stop": 3760.55, "id": "retour_court_ar", "prix_demande": 3754.07, "spread_points": 40.0, "objectif": 3698.76, "ok": true, "retcode": 10009, "prix_obtenu": null, "ticket": 325217016}
 {"heure": "2026-12-03T13:00:01Z", "type": "note", "evenement": "ouverture", "hypothese": "retour_court_ar", "sens": -1, "ok": true, "refus": null, "bid": 3754.07, "ask": 3754.47, "stop": 3760.55, "lots": 0.01, "prix_obtenu": null}
 {"heure": "2026-12-03T13:00:24Z", "type": "note", "evenement": "sortie", "hypothese": "retour_court_ar", "raison": "stop ou fermeture hors robot", "ticket": 325217016, "sens": -1, "entree": null, "dernier_profit": -6.49}
+{"heure": "2026-12-03T13:10:00Z", "type": "ordre", "ticket": 324905728, "action": "modification", "id": "robot", "symbole": "XAUUSD.c", "stop": 3676.97, "objectif": null, "ok": true, "retcode": 10009}
+{"heure": "2026-12-03T13:10:00Z", "type": "ordre", "ticket": 324945322, "action": "modification", "id": "robot", "symbole": "XAUUSD.c", "stop": 3676.97, "objectif": null, "ok": true, "retcode": 10009}
+{"heure": "2026-12-03T13:10:57Z", "type": "note", "evenement": "protection", "hypothese": "bt_or_plus", "sens": 1, "palier_R": 2, "point_mort": false, "niveau_sortie": 3716.26, "positions": 2}
