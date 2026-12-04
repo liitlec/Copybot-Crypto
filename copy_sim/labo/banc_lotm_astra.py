@@ -78,7 +78,7 @@ SOURCES = {"V4": (None, None), "Z15": ("zone", 0.15), "Z25": ("zone", 0.25), "R2
 
 
 # ------------------------------------------------------------------------------------------------ moteur
-def simule(d, span, heures, debut, mode=None, prm=None, mult=1.0, plac=None, marque=12, plancher=None):
+def simule(d, span, heures, debut, mode=None, prm=None, mult=1.0, plac=None, marque=12, plancher=None, creux=False):
     """bt_or_plus v4 (banc_lotm k=0) + zone / rejet. plac : placebo (dict de probabilités). Rend (paniers, compteurs).
     Chaque panier garde ses jambes et ses marques (heure, prix de sortie courant, stop de secours) pour l'argent."""
     c, o, hi, lo, t = (d[x].values for x in ("cloture", "ouverture", "haut", "bas", "heure"))
@@ -112,6 +112,11 @@ def simule(d, span, heures, debut, mode=None, prm=None, mult=1.0, plac=None, mar
                     lv = sum(jb[0] * jb[2] for jb in vv) / Wr + s * plancher[1] * p["gmax"] / Wr
                     niv = max(niv, lv) if s > 0 else min(niv, lv)
             touche = (lo[i] <= niv) if s > 0 else (hi[i] + sp[i] >= niv)
+            if creux:                                            # lot Q : extrême défavorable de la bougie (record)
+                pire = niv if touche else (lo[i] if s > 0 else hi[i] + sp[i])
+                if p.get("rec") is None or s * (pire - p["rec"]) < 0:
+                    p["rec"] = pire
+                    p["ev"].append((t[i], "creux", None, pire, o[i] if s > 0 else o[i] + sp[i]))
             if p["retrait"] is not None and not touche:          # rejet : jambe récente sortie à l'ouverture
                 x = o[i] if s > 0 else o[i] + sp[i]
                 jb = p["jambes"][p["retrait"]]; jb[3], jb[4] = t[i], x
@@ -138,7 +143,7 @@ def simule(d, span, heures, debut, mode=None, prm=None, mult=1.0, plac=None, mar
                     p["e"].append(x); p["w"].append(n)
                     p["jambes"].append([n, t[i], x, None, None])
                     p["ev"].append((t[i], "jambe", len(p["jambes"]) - 1, x, secours(p, s, niv), marq(s, i)))
-                    p["compte"] = 0
+                    p["compte"] = 0; p["rec"] = None
                 p["prochain"] += s * p["pas"]
             if mode == "rejet" or (plac and "rejet" in plac):
                 if len(p["e"]) >= 4 and not p["retire"]:
@@ -192,7 +197,7 @@ def par_semaine(P, C):
         w = (r.t0 - SEM0) // 604800; base = SEM0 + w * 604800
         for e in r.ev:
             ty = e[1]
-            o = {"jambe": 1, "sort": 0, "fin": 0, "marque": 2}[ty]
+            o = {"jambe": 1, "sort": 0, "fin": 0, "marque": 2, "creux": -1}[ty]
             W.setdefault(w, []).append((e[0] - base, o, ty, k, e))
     for r in C.itertuples():
         w = (r.t - SEM0) // 604800
@@ -201,7 +206,8 @@ def par_semaine(P, C):
     return [sorted(W.get(w, []), key=lambda x: (x[0], x[1])) for w in range(w0, w1 + 1)], w0
 
 
-def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=None, compte=None, reduc=None, reduc_hasard=False):
+def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=None, compte=None, reduc=None, reduc_hasard=False,
+           plafond=None, plafond_min=1, plafond_hasard=None, coupes=None):
     """Un parcours : blocs = indices de semaines. Mise v3, garde-fou -5 %/jour, arrêt -34 % (equity flottante).
     q : budget de risque (1/3, 1/2). plac : placebo du budget {(rang, heure): (p_saut, p_reduc, [facteurs])}."""
     s_ = P.s.values; jambes = P.jambes.values; heure = P.heure.values
@@ -214,7 +220,7 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
         return solde + f
     def recul():
         return sum(sum(l * 100.0 * max(st["s"] * (st["m"] - st["sec"]), 0.0) for l, _ in st["lots"].values()) for st in ouv.values())
-    npos = 0
+    npos = 0; nc = 0; nel = 0
     for kb, wi in enumerate(blocs):
         off = kb * 604800
         for tr, _, ty, k, e in semaines[wi]:
@@ -237,7 +243,7 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                         if cle in ouv:
                             continue
                         base = min(np.floor(b * solde / DEPART / 0.01 + 1e-9) * 0.01, b)
-                        st = {"s": s, "m": mk, "sec": sec, "lots": {}, "base": base, "k": k}
+                        st = {"s": s, "m": mk, "sec": sec, "lots": {}, "base": base, "k": k, "v0": E}
                     else:
                         st = ouv.get(cle)
                         if st is None:
@@ -298,8 +304,31 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                     st = ouv.get(cle)
                     if st is None:
                         continue
-                    if ty == "marque":
+                    if ty == "creux":                    # lot Q : plafond de perte latente (prix de marque inchangé)
+                        if plafond is None or plafond_hasard is not None or len(st["lots"]) < plafond_min:
+                            continue
+                        seuil = -plafond * st["v0"]
+                        lat = lambda x: sum(l * 100.0 * s * (x - pe) for l, pe in st["lots"].values())
+                        if lat(e[3]) > seuil:
+                            continue
+                        L_ = sum(l for l, _ in st["lots"].values())
+                        x = e[4] if lat(e[4]) <= seuil else sum(l * pe for l, pe in st["lots"].values()) / L_ + s * seuil / (100.0 * L_)
+                        for l, pe in st["lots"].values():
+                            solde += l * 100.0 * s * (x - pe)
+                        npos -= len(st["lots"]); del ouv[cle]; nc += 1
+                        if coupes is not None:
+                            coupes.append(k)
+                    elif ty == "marque":
                         st["m"], st["sec"] = e[3], e[4]
+                        if plafond_hasard is not None and len(st["lots"]) >= plafond_min:
+                            nel += 1
+                            if rng.random() < plafond_hasard:   # placebo lot Q : fermeture totale au prix de la marque
+                                x = e[3]
+                                for l, pe in st["lots"].values():
+                                    solde += l * 100.0 * s * (x - pe)
+                                npos -= len(st["lots"]); del ouv[cle]; nc += 1
+                        elif plafond is not None and len(st["lots"]) >= plafond_min:
+                            nel += 1
                     elif ty == "sort":
                         j, px = e[2], e[3]
                         if j in st["lots"]:
@@ -314,8 +343,8 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
             if journal is not None:
                 journal.append((T, E))
             if arret and E <= (1 - ARRET) * haut:
-                return dict(final=E, arret=True)
-    return dict(final=equity(), arret=False)
+                return dict(final=E, arret=True, coupes=nc, marques=nel)
+    return dict(final=equity(), arret=False, coupes=nc, marques=nel)
 
 
 def tirages(nsem, n, mois=12, graine=GRAINE + 1):
