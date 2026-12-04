@@ -207,7 +207,7 @@ def par_semaine(P, C):
 
 
 def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=None, compte=None, reduc=None, reduc_hasard=False,
-           plafond=None, plafond_min=1, plafond_hasard=None, coupes=None, budget_sans_courtes=False):
+           plafond=None, plafond_min=1, plafond_hasard=None, coupes=None, budget_sans_courtes=False, facteur=None, retrait=None):
     """Un parcours : blocs = indices de semaines. Mise v3, garde-fou -5 %/jour, arrêt -34 % (equity flottante).
     q : budget de risque (1/3, 1/2). plac : placebo du budget {(rang, heure): (p_saut, p_reduc, [facteurs])}."""
     s_ = P.s.values; jambes = P.jambes.values; heure = P.heure.values
@@ -220,6 +220,7 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
         return solde + f
     def recul():
         return sum(sum(l * 100.0 * max(st["s"] * (st["m"] - st["sec"]), 0.0) for l, _ in st["lots"].values()) for st in ouv.values())
+    retire = 0.0; ref_r = DEPART; per = -1
     npos = 0; nc = 0; nel = 0; cc = 0.0; haut_b = DEPART; cpt = {"saut": 0, "reduit_renfort": 0, "reduit": 0}
     for kb, wi in enumerate(blocs):
         off = kb * 604800
@@ -244,6 +245,10 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                         if cle in ouv:
                             continue
                         base = min(np.floor(b * solde / DEPART / 0.01 + 1e-9) * 0.01, b)
+                        if facteur is not None and facteur.get(k, 1.0) != 1.0:   # lot T, asymétrie : base réduite
+                            if facteur[k] <= 0:
+                                continue
+                            base = max(np.floor(base * facteur[k] / 0.01 + 1e-9) * 0.01, 0.01)
                         st = {"s": s, "m": mk, "sec": sec, "lots": {}, "base": base, "k": k, "v0": E}
                     else:
                         st = ouv.get(cle)
@@ -351,12 +356,20 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                         for l, pe in st["lots"].values():
                             solde += l * 100.0 * s * (px - pe)
                         npos -= len(st["lots"]); del ouv[cle]
-            E = equity(); haut = max(haut, E); haut_b = max(haut_b, E - cc)
+            E = equity()
+            if retrait is not None:                          # lot T, retraits : fin de semaine / de 4 semaines
+                pr_ = T // (604800 * retrait[1])
+                if pr_ != per:
+                    if per >= 0 and E > ref_r:                 # au-dessus du sommet remis au dernier retrait
+                        x_ = retrait[0] * (E - ref_r); solde -= x_; retire += x_
+                        E = equity(); ref_r = E; haut = E; haut_b = E - cc
+                    per = pr_
+            haut = max(haut, E); haut_b = max(haut_b, E - cc)
             if journal is not None:
                 journal.append((T, E))
             if arret and E <= (1 - ARRET) * haut:
-                return dict(final=E, arret=True, coupes=nc, marques=nel, **cpt)
-    return dict(final=equity(), arret=False, coupes=nc, marques=nel, **cpt)
+                return dict(final=E, arret=True, coupes=nc, marques=nel, retire=retire, **cpt)
+    return dict(final=equity(), arret=False, coupes=nc, marques=nel, retire=retire, **cpt)
 
 
 def tirages(nsem, n, mois=12, graine=GRAINE + 1):
