@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-04T03:46:08Z",
+ "ecrit": "2026-12-04T03:51:18Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 30,
   "lots_par_position": 0.5
  },
- "solde": 67364.09,
- "valeur": 86611.39,
- "marge_libre": 83018.72,
+ "solde": 67369.13,
+ "valeur": 86682.24,
+ "marge_libre": 83089.58,
  "devise": "USD",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD": {
-   "bid": 3689.57,
-   "ask": 3689.78,
-   "spread_points": 21.0,
+   "bid": 3688.55,
+   "ask": 3688.74,
+   "spread_points": 19.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 100.0,
-   "heure_serveur": 1796363167
+   "heure_serveur": 1796363477
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3740.13,
-   "prix_actuel": 3689.78,
+   "prix_actuel": 3688.74,
    "stop": 3755.22,
    "objectif": null,
-   "profit": 50.35,
+   "profit": 51.39,
    "ouverte_heure_serveur": 1796354100
   },
   {
@@ -45,10 +45,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3721.16,
-   "prix_actuel": 3689.78,
+   "prix_actuel": 3688.74,
    "stop": 3831.26,
    "objectif": 3556.87,
-   "profit": 31.38,
+   "profit": 32.42,
    "ouverte_heure_serveur": 1796358600
   },
   {
@@ -56,10 +56,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3720.86,
-   "prix_actuel": 3689.78,
+   "prix_actuel": 3688.74,
    "stop": 3763.0,
    "objectif": null,
-   "profit": 31.08,
+   "profit": 32.12,
    "ouverte_heure_serveur": 1796358600
   },
   {
@@ -67,27 +67,27 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3695.46,
-   "prix_actuel": 3689.78,
+   "prix_actuel": 3688.74,
    "stop": 3737.04,
    "objectif": null,
-   "profit": 5.68,
+   "profit": 6.72,
    "ouverte_heure_serveur": 1796362201
   },
   {
    "symbole": "XAUUSD",
    "sens": "vente",
    "lots": 0.01,
-   "prix_entree": 3694.46,
-   "prix_actuel": 3689.78,
-   "stop": 3707.13,
+   "prix_entree": 3689.11,
+   "prix_actuel": 3688.74,
+   "stop": 3701.13,
    "objectif": null,
-   "profit": 4.68,
-   "ouverte_heure_serveur": 1796362980
+   "profit": 0.37,
+   "ouverte_heure_serveur": 1796363281
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-04",
-  "perte_du_jour": 602.64,
+  "perte_du_jour": 607.53,
   "seuil": -4238.12,
   "ouvertures_bloquees": false
  },
