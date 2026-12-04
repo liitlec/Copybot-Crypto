@@ -1347,3 +1347,7 @@ Rapporter pour chacune : heure d'entrée moyenne par rapport au creux / sommet, 
 total 2025-26, réserve, risque d'arrêt, médiane, placebo (entrées à des moments tirés au sort, même nombre), Holm,
 spread doublé, rejeu du 4/12 (creux 3 640 à 14 h, achat réel 3 707 à 14 h 50).
 **FAIT 05/12 (labo, lot R)** : aucune variante adoptée sur les 23 (supports et résistances, moments d'ouverture), pas de v8 pour ce lot. Le filtre des règles courtes à 0,2 ATR d'un niveau donne un arrêt de 4,8 % contre 20 % et une médiane de +6 500, mais il échoue au placebo (brut 0,11, Holm 1) : le gain vient du fait de faire beaucoup moins de règles courtes. C'est une piste distincte à tester. Les ouvertures sur signal ne battent pas les heures fixes, et la réserve est négative presque partout. Détail dans AVIS.md, donnees/lotr.csv et donnees/lotr_paniers_reels.csv.
+**FAIT 05/12 (labo, ajout au lot Q, ne plus sortir à 0)** : non adopté, on reste en v7.
+- F10, F15 et F20 font tous baisser la médiane (−6 300, −24 200, −29 600 USC). Ils coupent trop tôt 8, 15 ou 23 des 32 grands paniers, alors qu'ils font passer les paniers « sortis à 0 » de +0,04 R à +1,7 / +2,6 / +3,2 R.
+- Avec le plafond −2,5 % : F10Q réussit le placebo (Holm 0,00) avec un arrêt de 19,9 %, mais sa médiane est de 44 100 contre 59 900.
+- Détail dans AVIS.md et donnees/lotq2.csv.

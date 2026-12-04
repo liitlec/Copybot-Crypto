@@ -30,6 +30,35 @@
 - **04/12** : aucune variante n'achète au creux de 3 640 $ vers 14 h. L'EMA 576 était encore vendeuse, et l'élan M15 aurait même vendu à 3 633 $ à 14 h 10. L'achat réel de 14 h 50 (3 707 $) est bien celui des heures fixes.
 - **27/11** : le plancher sur support aurait fermé le grand panier à 3 664 $ (+3,1 R) au lieu de 3 641 $ (≈ 0 R). C'est le cas que tu voulais éviter. Mais sur 15 mois, ce même plancher coupe trop tôt 21 des 32 grands paniers.
 
+# Avis pour Baptiste — 05/12/2026 (ajout au lot Q : ne plus sortir à 0)
+
+**Réponse courte : non adopté, on reste en v7.** Un plancher plus haut que le point mort transforme bien les paniers « sortis à 0 » en gains : sur les 44 paniers de 4 positions et plus finis vers 0 R, on passe de +0,04 R à +1,7 / +2,6 / +3,2 R en moyenne. Mais le même plancher coupe trop tôt les grands paniers qui font l'année : 8, 15 ou 23 sur 32. Au total, le compte médian baisse dans tous les cas. Banc `banc_lotq2.py` (contrat figé avant), 20 000 USC, 2 000 parcours.
+
+| Sortie dès 4 positions | Arrêt −34 % | Compte médian 12 mois | Gain rejoué 08/25-08/26 | Réserve | Spread ×2 | Grands paniers coupés trop tôt | Placebo (Holm) |
+|---|---|---|---|---|---|---|---|
+| **Point mort (v7)** | 20,0 % | **59 900** | **+95 000** | +600 | **+84 400** | 0/32 | — |
+| Prix moyen + 0,10 ATR | 19,2 % | 53 600 | +71 200 | +1 820 | +57 900 | 8/32 | 1,00 |
+| Prix moyen + 0,15 ATR | 20,8 % | 35 700 | +45 700 | −3 710 | +42 800 | 15/32 | 1,00 |
+| Prix moyen + 0,20 ATR | 22,9 % | 30 300 | +33 300 | −3 570 | +40 700 | 23/32 | 1,00 |
+| + 0,10 ATR et plafond −2,5 % | 19,9 % | 44 100 | +88 600 | +1 590 | +61 400 | 8/32 | 0,00 |
+| + 0,15 ATR et plafond −2,5 % | 20,9 % | 30 100 | +38 000 | −3 370 | +35 400 | 16/32 | 1,00 |
+| + 0,20 ATR et plafond −2,5 % | 24,4 % | 25 200 | +25 300 | −3 360 | +25 200 | 23/32 | 1,00 |
+
+Le plafond utilisé dans les combinaisons est le meilleur du lot Q (−2,5 %), choisi selon une règle écrite avant d'avoir vu les résultats.
+
+**Lecture**
+- **+0,10 ATR** est le moins mauvais : l'arrêt baisse un peu (19,2 % contre 20,0 %) et la réserve est meilleure. Mais la médiane perd 6 300 USC et l'historique perd 24 000 USC, et le placebo ne passe pas.
+- **Avec le plafond −2,5 %**, le placebo passe (0,00), mais la médiane perd 15 800 USC. Ta règle demande une médiane au moins égale à la v7.
+
+**Tes paniers réels** (gain gardé si le prix redescend jusqu'au plancher) :
+
+| Panier | Point mort | +0,10 ATR | +0,15 ATR | +0,20 ATR |
+|---|---|---|---|---|
+| 27/11 | +4 USC | +224 USC | +335 USC | +445 USC |
+| 04/12 | +8 USC | +227 USC | +337 USC | +447 USC |
+
+C'est un vrai gain sur ce type de panier. Mais sur 15 mois, les grands paniers coupés trop tôt coûtent plus qu'il ne rapporte.
+
 # Avis pour Baptiste — 04/12/2026 (Lot Q : perte maximale par panier plafonnée)
 
 **Réponse courte : aucun plafond n'est adopté, on reste en v7.** Fermer le panier dès que sa perte latente atteint −X % du compte ne protège pas. Le risque d'arrêt **monte** dans tous les cas (+2 à +16 points) et le compte médian à 12 mois **baisse** dans tous les cas (−13 000 à −37 000 USC).
