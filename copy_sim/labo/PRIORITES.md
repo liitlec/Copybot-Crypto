@@ -1304,3 +1304,10 @@ Variante : si la perte LATENTE du panier bt_or_plus atteint −X % de la valeur 
 (contrat figé ; M5 08/2025-08/2026 + réserve ; 20 000 USC, flottant horaire, 2 000 parcours 12 mois ; arrêt −34 %,
 médiane, historique ; placebo = même nombre de fermetures à des moments tirés au hasard ; Holm ; spread doublé) et
 rejeu du panier réel ci-dessus. Adoption si médiane ≥ v7 ET arrêt ≤ v7. Préparer v8 sans la publier ; résumé @parent.
+
+## 04/12 21 h 50 — Ajout au lot Q : ne plus sortir à 0 (demande écrite de Baptiste)
+Baptiste : « je t'ai déjà dit que je ne veux pas fermer à 0 dans ces cas-là ». Sur la base v7 (budget 1/3 + B33),
+rejouer le plancher du lot M : sortie au prix moyen + 0,10 / 0,15 / 0,20 ATR dès 4 positions (au lieu du point mort),
+seul puis combiné au meilleur plafond du lot Q. Même jugement (2025-26 + réserve, 2 000 parcours, placebo, Holm,
+spread doublé). Rapporter : risque d'arrêt, médiane, total 2025-26, grands paniers coupés trop tôt, rejeu des paniers
+réels du 27/11 et du 4/12. Préparer la v8 SANS la publier.
