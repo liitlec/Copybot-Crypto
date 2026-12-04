@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-04T05:15:41Z",
+ "ecrit": "2026-12-04T05:20:50Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 30,
   "lots_par_position": 0.5
  },
- "solde": 67398.16,
- "valeur": 87651.98,
- "marge_libre": 84081.82,
+ "solde": 67394.45,
+ "valeur": 87385.58,
+ "marge_libre": 83815.42,
  "devise": "USD",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD": {
-   "bid": 3670.56,
-   "ask": 3670.76,
-   "spread_points": 20.0,
+   "bid": 3666.09,
+   "ask": 3666.3,
+   "spread_points": 21.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 100.0,
-   "heure_serveur": 1796368541
+   "heure_serveur": 1796368849
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3721.16,
-   "prix_actuel": 3670.76,
+   "prix_actuel": 3666.3,
    "stop": 3831.26,
    "objectif": 3556.87,
-   "profit": 50.4,
+   "profit": 54.86,
    "ouverte_heure_serveur": 1796358600
   },
   {
@@ -45,10 +45,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3720.86,
-   "prix_actuel": 3670.76,
+   "prix_actuel": 3666.3,
    "stop": 3763.0,
    "objectif": null,
-   "profit": 50.1,
+   "profit": 54.56,
    "ouverte_heure_serveur": 1796358600
   },
   {
@@ -56,27 +56,27 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3695.46,
-   "prix_actuel": 3670.76,
+   "prix_actuel": 3666.3,
    "stop": 3737.04,
    "objectif": null,
-   "profit": 24.7,
+   "profit": 29.16,
    "ouverte_heure_serveur": 1796362201
   },
   {
    "symbole": "XAUUSD",
    "sens": "achat",
    "lots": 0.01,
-   "prix_entree": 3670.37,
-   "prix_actuel": 3670.56,
-   "stop": 3662.13,
+   "prix_entree": 3667.06,
+   "prix_actuel": 3666.09,
+   "stop": 3659.13,
    "objectif": null,
-   "profit": 0.19,
-   "ouverte_heure_serveur": 1796368380
+   "profit": -0.97,
+   "ouverte_heure_serveur": 1796368681
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-04",
-  "perte_du_jour": 638.93,
+  "perte_du_jour": 647.44,
   "seuil": -4238.12,
   "ouvertures_bloquees": false
  },
