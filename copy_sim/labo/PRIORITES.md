@@ -1311,3 +1311,21 @@ rejouer le plancher du lot M : sortie au prix moyen + 0,10 / 0,15 / 0,20 ATR dè
 seul puis combiné au meilleur plafond du lot Q. Même jugement (2025-26 + réserve, 2 000 parcours, placebo, Holm,
 spread doublé). Rapporter : risque d'arrêt, médiane, total 2025-26, grands paniers coupés trop tôt, rejeu des paniers
 réels du 27/11 et du 4/12. Préparer la v8 SANS la publier.
+
+## 04/12 22 h — Lot R : supports et résistances (demande écrite de Baptiste)
+Baptiste : « teste-le et regarde aussi si on peut se servir des supports et résistances ». Contrat figé avant calcul.
+Niveaux, définis seulement avec les données passées : derniers creux / sommets M15 et H1 (fractales 5 barres),
+plus haut / plus bas de la veille et de la semaine, chiffres ronds (multiples de 25 et 50 $), VWAP du jour, EMA 576.
+1. **Plancher sur support** (bt_or v7, dès 4 positions) : plancher = 0,1 ATR sous le support le plus haut situé
+   au-dessus du prix moyen + spread (au-dessus de la résistance en vente) ; repli sur le point mort sinon. Comparer
+   au point mort et à +0,10 / +0,15 / +0,20 ATR.
+2. **Stops et paliers** : stop suiveur / paliers v4 placés derrière le support le plus proche au lieu d'une distance
+   fixe en ATR (bornés entre 0,4 et 1,0 ATR).
+3. **Renforts** : sauter ou réduire un renfort qui arrive à moins de 0,15 ATR sous une résistance (au-dessus d'un
+   support en vente).
+4. **Entrées des règles courtes** : rebond sur support / rejet de résistance (retour_court), cassure confirmée
+   (cassure_m15), filtre « pas d'entrée contre un niveau à moins de 0,2 ATR ».
+5. **Objectifs** : objectif = prochaine résistance (support en vente) pour les règles courtes à objectif.
+Jugement : 2025-26 + réserve 09-11/2026, 2 000 parcours de 12 mois sur 20 000 USC (arrêt −34 %, médiane), placebo
+(niveaux décalés au hasard), Holm, spread doublé ; rejeu des paniers réels du 27/11 et du 4/12. Tableau court en tête
+d'AVIS.md. Préparer une v8 SANS la publier.
