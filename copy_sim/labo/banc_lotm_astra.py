@@ -207,7 +207,7 @@ def par_semaine(P, C):
 
 
 def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=None, compte=None, reduc=None, reduc_hasard=False,
-           plafond=None, plafond_min=1, plafond_hasard=None, coupes=None):
+           plafond=None, plafond_min=1, plafond_hasard=None, coupes=None, budget_sans_courtes=False):
     """Un parcours : blocs = indices de semaines. Mise v3, garde-fou -5 %/jour, arrêt -34 % (equity flottante).
     q : budget de risque (1/3, 1/2). plac : placebo du budget {(rang, heure): (p_saut, p_reduc, [facteurs])}."""
     s_ = P.s.values; jambes = P.jambes.values; heure = P.heure.values
@@ -220,7 +220,7 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
         return solde + f
     def recul():
         return sum(sum(l * 100.0 * max(st["s"] * (st["m"] - st["sec"]), 0.0) for l, _ in st["lots"].values()) for st in ouv.values())
-    npos = 0; nc = 0; nel = 0
+    npos = 0; nc = 0; nel = 0; cc = 0.0; haut_b = DEPART; cpt = {"saut": 0, "reduit_renfort": 0, "reduit": 0}
     for kb, wi in enumerate(blocs):
         off = kb * 604800
         for tr, _, ty, k, e in semaines[wi]:
@@ -233,7 +233,7 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                 jour, e_jour, bloque = dj, E, False
             if ty == "c":
                 lot = max(np.floor(0.01 * solde / DEPART / 0.01 + 1e-9) * 0.01, 0.01)
-                solde += k * lot / 0.01
+                solde += k * lot / 0.01; cc += k * lot / 0.01
             else:
                 cle = (kb, k); s = s_[k]
                 if ty == "jambe":
@@ -265,15 +265,20 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                         lots = round(base, 2)
                     if q is not None:
                         D = E - (1 - ARRET) * haut; R0_ = recul()
+                        if budget_sans_courtes:              # lot S, L3 : les courtes hors du budget de bt_or
+                            D = (E - cc) - (1 - ARRET) * haut_b
                         unit = 100.0 * max(s * (px - sec), 0.0)
                         if j == 0:
                             bb = base
                             while bb >= 0.01 - 1e-9 and R0_ + round(rang * bb, 2) * unit > q * D:
                                 bb = round(bb - 0.01, 2)
                             if bb < 0.01 - 1e-9:
+                                cpt["saut_panier"] = cpt.get("saut_panier", 0) + 1
                                 if compte is not None:
                                     compte.append((rang, heure[k], "saut", base, 0.0, k))
                                 continue
+                            if bb < base:
+                                cpt["reduit"] += 1
                             if compte is not None:
                                 compte.append((rang, heure[k], "reduit" if bb < base else "ok", base, bb, k))
                             base = bb; st["base"] = bb; lots = round(rang * bb, 2)
@@ -284,10 +289,12 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                             if reduc is not None and lm >= 0.01 - 1e-9:   # lot P : plus gros volume admissible
                                 if reduc_hasard:
                                     lm = 0.01 * (1 + rng.integers(int(round(lm / 0.01))))
+                                cpt["reduit_renfort"] += 1
                                 if compte is not None:
                                     compte.append((rang, heure[k], "reduit_renfort", lots, round(lm, 2), k))
                                 lots = round(lm, 2)
                             else:
+                                cpt["saut"] += 1
                                 if compte is not None:
                                     compte.append((rang, heure[k], "saut", base, 0.0, k))
                                 continue
@@ -344,12 +351,12 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                         for l, pe in st["lots"].values():
                             solde += l * 100.0 * s * (px - pe)
                         npos -= len(st["lots"]); del ouv[cle]
-            E = equity(); haut = max(haut, E)
+            E = equity(); haut = max(haut, E); haut_b = max(haut_b, E - cc)
             if journal is not None:
                 journal.append((T, E))
             if arret and E <= (1 - ARRET) * haut:
-                return dict(final=E, arret=True, coupes=nc, marques=nel)
-    return dict(final=equity(), arret=False, coupes=nc, marques=nel)
+                return dict(final=E, arret=True, coupes=nc, marques=nel, **cpt)
+    return dict(final=equity(), arret=False, coupes=nc, marques=nel, **cpt)
 
 
 def tirages(nsem, n, mois=12, graine=GRAINE + 1):
