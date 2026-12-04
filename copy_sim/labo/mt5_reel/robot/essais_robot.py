@@ -343,7 +343,7 @@ for f in ("etat_bt_v4.json", "etat_bt_v4n.json"):
         os.remove(f)
 
 # 12) v5 : budget de risque d'Astra q = 1/2 (lot M) ; R juste en compte cent
-assert robot.VERSION == 6 and abs(robot.BUDGET_Q - 1 / 3) < 1e-12 and robot.BUDGET_ARRET == 0.34
+assert robot.VERSION == 7 and abs(robot.BUDGET_Q - 1 / 3) < 1e-12 and robot.BUDGET_ARRET == 0.34
 _q_v6 = robot.BUDGET_Q
 robot.BUDGET_Q = 0.5   # les cas chiffrés ci-dessous ont été écrits pour q = 1/2 (v5) ; q = 1/3 vérifié à la fin
 assert rc.btp.k_devise == 100.0 and any(n.get("evenement") == "budget v5" for n in fc.notes)
@@ -370,6 +370,7 @@ assert json.load(open(robot.FICHIER_SOMMET_ROBOT))["plus_haut"] == 20000.0
 fb.valeur = 13600.0
 t1 = list(fb.pos)[-1]; fb.pos[t1]["prix_actuel"] = 4000.0
 p["tickets"] = [t1]
+rb.btp.paniers = {"1": p}   # v7 : le panier est enregistré, sa position compte dans le recul ouvert (251 > 200)
 n_av = len(fb.pos)
 assert not rb.btp._ouvre(p, 1, 2, 2) and p["rang"] == 2 and len(fb.pos) == n_av
 assert any(n.get("evenement") == "budget" and n.get("decision") == "renfort saute" and n.get("niveau") == 2 for n in fb.notes)
@@ -409,6 +410,95 @@ for f in ("etat_bt_v5.json", "etat_robot_v5.json", "etat_bt_v4.json", robot.FICH
 # 13) v6 : q = 1/3 est plus strict que q = 1/2 (même situation : moins de volume admissible ou panier sauté)
 robot.BUDGET_Q = _q_v6
 assert abs(robot.BUDGET_Q - 1 / 3) < 1e-12
+
+# 14) v7 (lot P, variante B33) : renfort refusé par le budget -> plus gros volume admissible au pas 0,01, plafonné à
+#     la base du panier, au moins 0,01 ; sinon sauté. Pyramide virtuelle inchangée (rang = niveau).
+assert robot.VERSION == 7 and robot.RENFORT_REDUIT == "base"
+for f in ("etat_bt_v7.json", "etat_robot_v7.json", robot.FICHIER_SOMMET_ROBOT):
+    if os.path.exists(f):
+        os.remove(f)
+def cas7(valeur, mode="base", ok_courtier=True):
+    """Panier achat base 0,05 ouvert à 20 000 (plus haut 20 000), puis valeur abaissée ; renfort de niveau 2 (0,10).
+    1 lot : recul de l'ordre 100 x (4000,2 - 3950) = 5 020 USC ; position 0,05 ouverte : 0,05 x 100 x 50 = 250 USC."""
+    if os.path.exists(robot.FICHIER_SOMMET_ROBOT):
+        os.remove(robot.FICHIER_SOMMET_ROBOT)
+    if os.path.exists("etat_bt_v7.json"):
+        os.remove("etat_bt_v7.json")
+    robot.RENFORT_REDUIT = mode
+    fb = FauxPontC(); fb.lm = 0.25; fb.bid = 4000.0
+    rb = robot.Robot(fb, fichier="etat_robot_v7.json"); assert rb.preparer()
+    p = pn(); assert rb.btp._ouvre(p, 1, 1, 2) and p["lots0"] == 0.05
+    t1 = list(fb.pos)[-1]; fb.pos[t1]["prix_actuel"] = 4000.0; p["tickets"] = [t1]
+    rb.btp.paniers = {"1": p}
+    fb.valeur = valeur
+    if not ok_courtier:
+        fb.ouvrir = lambda *a, **k: {"ok": False, "refus": "essai"}
+    n0 = len(fb.pos)
+    ok = rb.btp._ouvre(p, 1, 2, 2)
+    neufs = [x["lots"] for t, x in fb.pos.items() if t != t1]
+    return ok, p, neufs, fb, rb, n0
+# a) valeur 15 000 : D = 1 800, limite 600 ; 250 + 0,10 x 5 020 = 752 > 600 -> refusé ; admissible (600-250)/5 020
+#    ≈ 0,07, plafonné à la base 0,05 -> renfort de 0,05 envoyé, rang 2, noté
+ok, p, neufs, fb, rb, _ = cas7(15000.0)
+assert ok and neufs == [0.05] and p["rang"] == 2 and len(p["tickets"]) == 2, (ok, neufs, p)
+nr = [n for n in fb.notes if n.get("decision") == "renfort reduit"]
+assert len(nr) == 1 and nr[0]["lots"] == 0.05 and nr[0]["lots_prevus"] == 0.10 and nr[0]["niveau"] == 2, nr
+assert nr[0]["recul_ordre"] == 502.0 and nr[0]["limite"] == 600.0, nr[0]
+assert not any(n.get("decision") == "renfort saute" for n in fb.notes)
+assert rb.btp.lots_fixe is None and rb.btp.lots == 0.05, "volume forcé effacé après l'ordre"
+# le stop de secours du renfort réduit est celui du panier (3 950), comme les autres jambes
+st = [x["stop"] for x in fb.pos.values()]
+assert st[-1] == st[0] and abs(st[0] - 3950.0) < 1.0, st   # marqué 97
+# le renfort suivant repart de la pyramide normale : niveau 3 = 0,15 si le budget le permet (valeur revenue à 20 000)
+fb.valeur = 20000.0
+t2 = p["tickets"][-1]; fb.pos[t2]["prix_actuel"] = 4000.0
+assert rb.btp._ouvre(p, 1, 3, 2) and [x["lots"] for x in fb.pos.values()][-1] == 0.15 and p["rang"] == 3
+# b) même cas sans plafond (variante A, non retenue) : stop réel marqué 3 950,97 -> recul ouvert 245,15,
+#    (600 - 245,15) / 5 020 = 0,0707 -> 0,07 : le plafond à la base est bien ce qui donne 0,05
+ok, p, neufs, *_ = cas7(15000.0, mode="max")
+assert ok and neufs == [0.07], neufs
+# c) valeur 14 326,5 : D = 1 126,5, limite 375,5 ; (375,5 - 250) / 5 020 = 0,025 -> 0,02 (sous la base)
+ok, p, neufs, *_ = cas7(14326.5)
+assert ok and neufs == [0.02] and p["rang"] == 2, neufs
+# d) valeur 13 980 : D = 780, limite 260 ; libre 10 -> 0,001 lot < 0,01 -> renfort sauté, rang virtuel 2, rien d'envoyé
+ok, p, neufs, fb, rb, n0 = cas7(13980.0)
+assert not ok and neufs == [] and p["rang"] == 2 and len(fb.pos) == n0
+assert any(n.get("decision") == "renfort saute" and n.get("lots") == 0.10 and n.get("limite") == 260.0 for n in fb.notes)
+assert not any(n.get("decision") == "renfort reduit" for n in fb.notes)
+# e) valeur 14 000 : D = 800, limite 266,67 ; 250 + 50,2 = 300,2 > limite -> sauté (0,01 ne passe pas : 0,0033)
+ok, p, neufs, *_ = cas7(14000.0)
+assert not ok and neufs == [] and p["rang"] == 2
+# f) recul ouvert déjà au-dessus de la limite (valeur 13 600 : limite 133) ou D <= 0 (13 000) : sauté
+for v in (13600.0, 13000.0):
+    ok, p, neufs, *_ = cas7(v)
+    assert not ok and neufs == [] and p["rang"] == 2, v
+# g) renfort réduit refusé par le courtier : rien compté, rang inchangé (réessayé comme un renfort normal), volume
+#    forcé effacé
+ok, p, neufs, fb, rb, _ = cas7(15000.0, ok_courtier=False)
+assert not ok and p["rang"] == 1 and len(p["tickets"]) == 1 and rb.btp.lots_fixe is None and rb.btp.lots == 0.05
+# h) mode "None" (v6) : même cas a) -> sauté comme avant
+ok, p, neufs, *_ = cas7(15000.0, mode=None)
+assert not ok and neufs == [] and p["rang"] == 2
+# i) vente symétrique : base 0,05 ouverte à 20 000, secours 4 050 ; 1 lot recule 100 x (4050 - 4000) = 5 000 ;
+#    position ouverte 0,05 x 100 x 50 = 250 ; valeur 15 000 -> admissible 0,07 -> 0,05 (base)
+robot.RENFORT_REDUIT = "base"
+for f in ("etat_bt_v7.json", robot.FICHIER_SOMMET_ROBOT):
+    if os.path.exists(f):
+        os.remove(f)
+fb = FauxPontC(); fb.lm = 0.25; fb.bid = 4000.0
+rb = robot.Robot(fb, fichier="etat_robot_v7.json"); assert rb.preparer()
+pv = dict(pn(), prochain=3990.0); assert rb.btp._ouvre(pv, -1, 1, 2) and pv["lots0"] == 0.05
+t1 = list(fb.pos)[-1]; fb.pos[t1]["prix_actuel"] = 4000.2; pv["tickets"] = [t1]
+rb.btp.paniers = {"-1": pv}
+fb.valeur = 15000.0
+assert rb.btp._ouvre(pv, -1, 2, 2) and [x["lots"] for x in fb.pos.values()][-1] == 0.05 and pv["rang"] == 2
+assert [x["sens"] for x in fb.pos.values()] == ["vente", "vente"]
+# j) le panier rejoué du 03/12 (bench lot P, B33) : 3 renforts pris à 0,04 au lieu de sautés -> voir AVIS.md
+# k) bt_or (règles courtes, sans lots_fixe) : volume inchangé
+assert getattr(bt_or.PanierBT, "lots_fixe", None) is None
+for f in ("etat_bt_v7.json", "etat_robot_v7.json", robot.FICHIER_SOMMET_ROBOT):
+    if os.path.exists(f):
+        os.remove(f)
 for f in ("etat_robot.json", "etat_bt_plus.json", "sommet_reel.json", "garde_essai.json", "journal_essai.jsonl",
           pont_reel.FICHIER_AUTORISATION):
     if os.path.exists(f):

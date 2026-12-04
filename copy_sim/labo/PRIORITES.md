@@ -1288,3 +1288,9 @@ Budget q = 1/3 inchangé ; quand le renfort n×base dépasse le budget : prendre
 0,01, plafonné à la base du panier (au moins le lot minimum, sinon sauter) ; pyramide virtuelle, point mort, paliers
 inchangés. Exactement le code du banc du lot P. Essais soignés (ordres réels), VERSION 7 prête ; je (session parente)
 vérifie les essais et publie. Résumé à @parent quand c'est poussé.
+**FAIT 04/12 (labo)** : la v7 est prête (code poussé) mais pas publiée : le fichier VERSION reste à 6, la publication revient à la session parente.
+- robot.py : VERSION = 7, RENFORT_REDUIT = "base". Nouvelle méthode volume_admissible : on prend le plus gros volume au pas du courtier tel que recul ouvert + volume × recul d'un lot ≤ q × D, plafonné à la base. Si ce volume est sous le lot minimum, le renfort est sauté. Le volume est revérifié avec budget_ok. Le journal note « renfort reduit » avec lots_prevus et lots.
+- bt_or.py : volume forcé lots_fixe, effacé après chaque ordre.
+- Pyramide virtuelle, point mort et paliers inchangés (rang = niveau).
+- Essais, section 14 : renfort réduit à la base, sans plafond (0,07), sous la base (0,02), sauté sous 0,01, recul déjà trop haut, D ≤ 0, refus du courtier (rang inchangé), mode v6 (sauté), vente symétrique. La section 12 compte désormais la position ouverte du panier.
+- « ESSAIS OK » obtenu sur une copie hors du dépôt.

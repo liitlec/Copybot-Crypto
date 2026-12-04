@@ -276,6 +276,8 @@ class PanierBT:
         if (s > 0 and secours >= px["bid"]) or (s < 0 and secours <= px["ask"]):
             return False
         lots = round(self.lots * (niveau if self.croissant else 1), 2)
+        if getattr(self, "lots_fixe", None):                    # v7 réel : renfort réduit par le budget
+            lots = round(self.lots_fixe, 2)
         r = self.pont.ouvrir(self.symbole, "achat" if s > 0 else "vente", lots, stop=secours,
                              id="%s_%d" % (self.nom, niveau))
         self.pont.noter(evenement="ouverture", hypothese=self.nom, niveau=niveau, sens=s, ok=bool(r.get("ok")),

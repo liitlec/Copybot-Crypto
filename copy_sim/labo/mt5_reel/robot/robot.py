@@ -27,11 +27,12 @@ import time
 
 import bt_or
 
-VERSION = 6
+VERSION = 7
 SOLDE_REF = 20000.0                # USC : à ce solde, base 0,05 et règles courtes 0,01
 FICHIER_ETAT = "etat_robot.json"
 PAUSE = 1.0
 PERIODES = ("M1", "M5", "M15")
+RENFORT_REDUIT = "base"   # v7 (lot P, B33) : renfort hors budget réduit au plus gros volume admissible, <= base
 BUDGET_Q, BUDGET_ARRET = 1 / 3, 0.34   # v5 : budget de risque d'Astra (lot M) : recul jusqu'aux secours <= q x (E - 0,66 x sommet)
 FICHIER_SOMMET_ROBOT = "sommet_robot.json"
 BASE_BT, LOTS_COURTES, LOTS_MAX = 0.05, 0.01, 0.50   # v3 : LOTS_MAX = borne dure du pont ; le vrai plafond est lots_max local
@@ -170,9 +171,22 @@ class PanierProp(bt_or.PanierBT):
             self.pont.noter(evenement="base", hypothese=self.nom, sens=s, base=base, solde=c.get("solde"),
                             plafond=self.robot.plafond(c), lots_max_panier=round(5 * base, 2))
         elif BUDGET_Q and not self.robot.budget_ok(c, p, s, niveau, p["lots0"]):
+            prevu, info = round(p["lots0"] * niveau, 2), dict(self.robot.budget_info)
+            lm = self.robot.volume_admissible(c, p, s, p["lots0"]) if RENFORT_REDUIT else None
+            if lm is not None:                             # v7 : renfort réduit au lieu de sauté (B33)
+                self.pont.noter(evenement="budget", hypothese=self.nom, sens=s, niveau=niveau, decision="renfort reduit",
+                                lots_prevus=prevu, lots=lm, **info)
+                self.lots, self.lots_fixe = p["lots0"], lm
+                try:
+                    ok = super()._ouvre(p, s, niveau, chiffres)
+                finally:
+                    self.lots_fixe = None
+                if ok:
+                    p["rang"] = niveau
+                return ok
             p["rang"] = niveau                             # v5 : renfort inabordable sauté pour toujours
             self.pont.noter(evenement="budget", hypothese=self.nom, sens=s, niveau=niveau, decision="renfort saute",
-                            lots=round(p["lots0"] * niveau, 2), **self.robot.budget_info)
+                            lots=prevu, **info)
             self.sauver()
             return False
         self.lots = p["lots0"]
@@ -249,7 +263,8 @@ class Robot:
         self.btp.k_devise = 100.0 if str(c.get("devise", "")).upper() in ("USC", "EUC") else 1.0   # v5 : R juste en cent
         self.pont.noter(evenement="budget v5", hypothese="bt_or_plus", q=BUDGET_Q, arret=BUDGET_ARRET,
                         regle="recul jusqu'aux secours + ordre <= q x (valeur - 0,66 x plus haut) ; sinon base reduite, "
-                              "panier ou renfort saute", k_devise=self.btp.k_devise)
+                              "panier saute, renfort reduit (v7 : plus gros volume admissible <= base) ou saute",
+                        renfort_reduit=RENFORT_REDUIT, k_devise=self.btp.k_devise)
         self.pont.noter(evenement="sortie v4", hypothese="bt_or_plus", regle="point mort des 4 positions + paliers +2/+4 R "
                         "(recul 0,6667 -> 0,5 -> 0,35 ATR)", paniers_en_cours=len(self.btp.paniers),
                         note="les paniers en cours (ou repris au premier tour) passent sous ces regles")
@@ -304,9 +319,31 @@ class Robot:
         secours = p["meilleur"] - s * bt_or.SECOURS_K * p["stop"]
         ordre = round(base * niveau, 2) * k * max(s * (x - secours), 0.0)
         ok = D > 0 and recul + ordre <= BUDGET_Q * D + 1e-9
+        self._budget_brut = (D, recul, k * max(s * (x - secours), 0.0))   # v7 : D, recul ouvert, recul d'un lot
         self.budget_info = {"valeur": round(float(valeur), 2), "plus_haut": round(haut, 2), "D": round(D, 2),
                             "recul_ouvert": round(recul, 2), "recul_ordre": round(ordre, 2), "limite": round(BUDGET_Q * D, 2)}
         return ok
+
+    def volume_admissible(self, c, p, s, base):
+        """v7 (lot P, B33) : après un refus de budget_ok pour un renfort, plus gros volume au pas du courtier tel que
+        recul ouvert + volume x recul d'un lot <= q x D, plafonné à la base du panier ; None s'il passe sous le lot
+        minimum (renfort sauté). Revérifié par budget_ok avec ce volume."""
+        brut = getattr(self, "_budget_brut", None)
+        if not brut:
+            return None
+        D, recul, un_lot = brut
+        if D <= 0 or un_lot <= 0:
+            return None
+        libre = BUDGET_Q * D - recul
+        if libre <= 0:
+            return None
+        v = libre / un_lot
+        if RENFORT_REDUIT == "base":
+            v = min(v, base)
+        lm = sur_grille(v, self.info["lot_min"], self.info["pas_lot"] or 0.01)
+        if lm is None or not self.budget_ok(c, p, s, 1, lm):
+            return None
+        return round(lm, 2)
 
     def _solde(self, c):
         s = c.get("solde")
