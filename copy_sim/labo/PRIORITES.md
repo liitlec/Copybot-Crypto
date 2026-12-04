@@ -1329,3 +1329,18 @@ plus haut / plus bas de la veille et de la semaine, chiffres ronds (multiples de
 Jugement : 2025-26 + réserve 09-11/2026, 2 000 parcours de 12 mois sur 20 000 USC (arrêt −34 %, médiane), placebo
 (niveaux décalés au hasard), Holm, spread doublé ; rejeu des paniers réels du 27/11 et du 4/12. Tableau court en tête
 d'AVIS.md. Préparer une v8 SANS la publier.
+
+## 04/12 22 h 15 — Ajouts au lot R : entrées continues au lieu des heures fixes (demande écrite de Baptiste)
+Baptiste : « pas mettre d'heure précise, il faut que ça s'adapte au marché en continu ». Le 22/11, banc_entree_moment
+(repli, cassure) ne tenait pas, mais c'était sur l'ancien bt_or (sans v4, budget ni B33) et sur 2022-26. À refaire
+sur v7, jugé sur 2025-26 + réserve, en argent. Garder le sens EMA 576, la pyramide, la sortie v4 et le budget ;
+changer SEULEMENT le moment d'ouvrir un panier (un panier à la fois, comme aujourd'hui) :
+6. **Cassure de résistance** (support en vente) en clôture M5/M15, sur bougie > 1 ATR M15 ou non, dès que le sens
+   est donné.
+7. **Croisement** : ouvrir dès que le prix franchit l'EMA 576 (+ marge 0 / 0,1 / 0,25 ATR), plus besoin d'heure.
+8. **Repli** : dans le sens, ouvrir sur retour de 0,25 / 0,5 ATR vers l'EMA 20-50 M15 puis reprise.
+9. **Élan** : ouvrir quand l'élan M15 (rendement 1-4 h > k × ATR) va dans le sens.
+10. **Mixte** : heures fixes + l'un des signaux ci-dessus (le premier qui arrive).
+Rapporter pour chacune : heure d'entrée moyenne par rapport au creux / sommet, part des paniers stoppés au départ,
+total 2025-26, réserve, risque d'arrêt, médiane, placebo (entrées à des moments tirés au sort, même nombre), Holm,
+spread doublé, rejeu du 4/12 (creux 3 640 à 14 h, achat réel 3 707 à 14 h 50).
