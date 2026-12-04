@@ -1294,3 +1294,13 @@ vérifie les essais et publie. Résumé à @parent quand c'est poussé.
 - Pyramide virtuelle, point mort et paliers inchangés (rang = niveau).
 - Essais, section 14 : renfort réduit à la base, sans plafond (0,07), sous la base (0,02), sauté sous 0,01, recul déjà trop haut, D ≤ 0, refus du courtier (rang inchangé), mode v6 (sauté), vente symétrique. La section 12 compte désormais la position ouverte du panier.
 - « ESSAIS OK » obtenu sur une copie hors du dépôt.
+
+## 04/12 20 h 15 — Lot Q : perte maximale par panier plafonnée (demande écrite de Baptiste : « Oui »)
+Moment fragile constaté : panier 0,04 @3707,32 + 0,08 @3739,43 + 0,04 @3766,43 (v7, 3 positions, pas de point mort)
+à +5 $ ; retour au stop suiveur (≈ 3 697) = ≈ −6,6 $ (−3,4 % du compte).
+Variante : si la perte LATENTE du panier bt_or_plus atteint −X % de la valeur du compte à son ouverture (X = 1 / 1,5 /
+2 / 2,5 %), fermer tout le panier ; sinon sortie v7 inchangée (suiveur, point mort à 4 positions, paliers, budget q =
+1/3, renfort réduit). Variante bis : plafond seulement une fois ≥ 2 positions. Mêmes épreuves que les lots M/P
+(contrat figé ; M5 08/2025-08/2026 + réserve ; 20 000 USC, flottant horaire, 2 000 parcours 12 mois ; arrêt −34 %,
+médiane, historique ; placebo = même nombre de fermetures à des moments tirés au hasard ; Holm ; spread doublé) et
+rejeu du panier réel ci-dessus. Adoption si médiane ≥ v7 ET arrêt ≤ v7. Préparer v8 sans la publier ; résumé @parent.
