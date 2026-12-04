@@ -1,3 +1,35 @@
+# Avis pour Baptiste — 04/12/2026 (Lot Q : perte maximale par panier plafonnée)
+
+**Réponse courte : aucun plafond n'est adopté, on reste en v7.** Fermer le panier dès que sa perte latente atteint −X % du compte ne protège pas. Le risque d'arrêt **monte** dans tous les cas (+2 à +16 points) et le compte médian à 12 mois **baisse** dans tous les cas (−13 000 à −37 000 USC).
+
+La raison : une coupe rend la perte définitive. Souvent, le panier serait revenu, et le robot rouvre ensuite un nouveau panier qui peut être coupé à son tour. Ces pertes s'additionnent pendant les phases hachées. Banc `banc_lotq.py` (contrat figé avant), 20 000 USC, 2 000 parcours de 12 mois, plafond vérifié sur chaque bougie M5.
+
+| Plafond | Arrêt −34 % | Compte médian 12 mois | Gain rejoué 08/25-08/26 | Réserve | Spread ×2 | Paniers coupés (rejeu) | Placebo (Holm) |
+|---|---|---|---|---|---|---|---|
+| **v7 sans plafond** | **20,0 %** | **59 900** | +95 000 | **+600** | +84 400 | — | — |
+| −1 % | 36,1 % | 22 400 | +28 100 | −4 700 | +18 600 | 141 | 1,00 |
+| −1,5 % | 28,9 % | 32 200 | +94 400 | +460 | +86 500 | 27 | 1,00 |
+| −2 % | 24,1 % | 43 300 | +99 000 | +370 | +86 100 | 14 | 0,24 |
+| −2,5 % | 21,8 % | 47 100 | +98 300 | +430 | +92 000 | 5 | 1,00 |
+| −2 % à partir de 2 positions | 23,1 % | 43 900 | +99 000 | +370 | +86 100 | 14 | 0,00 |
+| −2,5 % à partir de 2 positions | 22,0 % | 46 900 | +98 300 | +430 | +92 000 | 5 | 0,14 |
+
+**Lecture des colonnes**
+- Le gain rejoué 08/25-08/26 reste proche de la v7 (+94 000 à +99 000) à partir de −1,5 %. En effet, le compte de l'historique a vite grossi, et la base est plafonnée à 0,05 : les paniers ne pèsent alors presque plus rien en % du compte et le plafond coupe rarement.
+- Les 2 000 parcours, eux, repartent de 20 000 USC. Le plafond y coupe 20 à 110 fois par an, et c'est là qu'il fait perdre.
+- Le placebo (−2 % dès 2 positions, Holm 0,00) dit seulement que couper à ce seuil vaut mieux que fermer au hasard aussi souvent. Ça ne veut pas dire mieux que la v7.
+
+**Ton panier de ce soir** (3 positions, ouvert avec un solde de 18 634 USC). Un retour au stop suiveur vers 3 697 $ coûterait environ −658 USC.
+
+| Plafond | Le panier serait coupé à | Perte gardée |
+|---|---|---|
+| −1 % | 3 726,5 $ | −186 USC |
+| −1,5 % | 3 720,7 $ | −280 USC |
+| −2 % | 3 714,9 $ | −373 USC |
+| −2,5 % | 3 709,0 $ | −466 USC |
+
+C'est moins de perte sur ce panier-là, mais sur l'année, ça coûte plus que ça ne sauve.
+
 # Avis pour Baptiste — 03/12/2026 (Lot P : renfort réduit au lieu de sauté)
 
 **Réponse courte : aucune variante adoptée, on reste en v6.** Réduire le renfort au lieu de le sauter fait monter le compte médian à 12 mois (+10 000 à +12 000 USC), mais le risque d'arrêt monte aussi. Avec la variante la plus prudente (B33), le risque passe de 16,6 % à 20,0 % : c'est +3,4 points, au-delà de ta limite de +3. Le placebo n'est pas passé non plus : prendre le plus gros volume admissible ne fait pas mieux qu'un volume tiré au hasard (Holm 0,27 à 0,63). La réserve (sept.-nov. 2026) est moins bonne pour toutes les variantes. Banc `banc_lotp.py` (contrat figé avant), 20 000 USC, règles courtes, 2 000 parcours de 12 mois.

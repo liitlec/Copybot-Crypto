@@ -1305,6 +1305,8 @@ Variante : si la perte LATENTE du panier bt_or_plus atteint −X % de la valeur 
 médiane, historique ; placebo = même nombre de fermetures à des moments tirés au hasard ; Holm ; spread doublé) et
 rejeu du panier réel ci-dessus. Adoption si médiane ≥ v7 ET arrêt ≤ v7. Préparer v8 sans la publier ; résumé @parent.
 
+**FAIT 04/12 (labo, lot Q)** : aucun plafond adopté, donc pas de v8 pour cette règle. Chaque variante fait monter le risque d'arrêt (+1,9 à +16 points) et baisser la médiane (−12 800 à −37 500 USC). Le meilleur des 8, selon la règle fixée d'avance pour l'ajout, est Q25 (−2,5 %) : arrêt 21,8 % contre 20,0 %, médiane 47 100 contre 59 900. Détail dans AVIS.md et donnees/lotq.csv.
+
 ## 04/12 21 h 50 — Ajout au lot Q : ne plus sortir à 0 (demande écrite de Baptiste)
 Baptiste : « je t'ai déjà dit que je ne veux pas fermer à 0 dans ces cas-là ». Sur la base v7 (budget 1/3 + B33),
 rejouer le plancher du lot M : sortie au prix moyen + 0,10 / 0,15 / 0,20 ATR dès 4 positions (au lieu du point mort),
