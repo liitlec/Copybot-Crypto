@@ -1368,3 +1368,23 @@ placebo ET la v7. Tableau court en tête d'AVIS.md. Préparer une v8 SANS la pub
 - F10, F15 et F20 font tous baisser la médiane (−6 300, −24 200, −29 600 USC). Ils coupent trop tôt 8, 15 ou 23 des 32 grands paniers, alors qu'ils font passer les paniers « sortis à 0 » de +0,04 R à +1,7 / +2,6 / +3,2 R.
 - Avec le plafond −2,5 % : F10Q réussit le placebo (Holm 0,00) avec un arrêt de 19,9 %, mais sa médiane est de 44 100 contre 59 900.
 - Détail dans AVIS.md et donnees/lotq2.csv.
+
+## 05/12 0 h 30 — Lot T : les réponses de Claude aux 7 questions (demande écrite de Baptiste : « teste tout »)
+Après le lot S. Base v7 ; contrat figé et poussé avant calcul. Jugement habituel : 2025-26 + réserve 09-11/2026,
+ET 2022-24 pour tout ce qui touche au sens ; 2 000 parcours de 12 mois sur 20 000 USC (arrêt −34 %, médiane,
+10e centile), placebo, Holm, spread doublé ; rejeu des paniers réels (26/11 → 4/12).
+1. **Sortie au temps** : fermer le panier s'il n'a pas progressé de 0,5 ATR (0,25 / 0,75) en N = 4 / 8 / 12 / 24 h ;
+   variante seulement à 1-2 positions. Aussi : 1er renfort à 0,5 ATR au lieu de 0,25.
+2. **Sortie à 0** : rien de neuf (lot Q) ; garder +0,10 ATR comme option de comparaison.
+3. **Asymétrie du sens** : paniers vendeurs à base × 0,5 / × 0,25 / aucun ; ou vendeurs seulement si EMA 576 ET
+   moyenne journalière 50 j baissières ; acheteurs inchangés. OBLIGATOIRE : résultats séparés 2022-24 et 2025-26.
+4. **Règles courtes** : reprendre le meilleur résultat du lot S.
+5. **Budget rendu à bt_or** : meilleur jeu de règles courtes du lot S (ou sans exces_m1 / retour_court_ar) avec
+   budget q = 1/3, 0,4, 1/2. Viser un arrêt ≤ 20 % avec médiane > v7.
+6. **Week-end / annonces** : fermer le vendredi 22 h (Paris) les paniers de 1-3 positions (tous / aucun en
+   comparaison) ; idem 30 min avant emploi US, inflation US, Fed (fermer 1-3 positions ou ne pas ouvrir / renforcer).
+7. **Retraits** : retirer X = 25 / 50 % du gain au-dessus du dernier retrait, seulement à un nouveau plus haut,
+   chaque semaine / mois ; sommet remis à la valeur après retrait. Mesurer l'argent retiré cumulé à 12 mois
+   (médiane, 10e centile) + compte restant + arrêt.
+8. **Combinaison** des gagnants de 1-7.
+Tableau court en tête d'AVIS.md. Préparer une v8 SANS la publier.
