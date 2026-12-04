@@ -237,7 +237,8 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
             else:
                 cle = (kb, k); s = s_[k]
                 if ty == "jambe":
-                    _, _, j, px, sec, mk = e
+                    _, _, j, px, sec, mk = e[:6]
+                    drap = e[6] if len(e) > 6 else None     # lot R : renfort près d'un niveau ("saute" / "base")
                     rang = int(jambes[k][j][0])
                     if j == 0:
                         if cle in ouv:
@@ -258,6 +259,10 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                     if npos >= 10 or base < 0.01:
                         continue
                     lots = round(rang * base, 2)
+                    if drap == "saute" and j > 0:
+                        continue
+                    if drap == "base" and j > 0:
+                        lots = round(base, 2)
                     if q is not None:
                         D = E - (1 - ARRET) * haut; R0_ = recul()
                         unit = 100.0 * max(s * (px - sec), 0.0)
