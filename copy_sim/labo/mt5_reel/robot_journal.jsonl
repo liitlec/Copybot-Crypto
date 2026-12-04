@@ -1036,3 +1036,17 @@
 {"heure": "2026-12-04T07:02:25Z", "type": "note", "evenement": "sortie", "hypothese": "retour_court_ar", "raison": "stop ou fermeture hors robot", "ticket": 325392266, "sens": 1, "entree": null, "dernier_profit": -10.16}
 {"heure": "2026-12-04T07:03:02Z", "type": "ordre", "action": "ouverture", "symbole": "XAUUSD.c", "sens": "achat", "lots": 0.01, "stop": 3627.33, "id": "exces_m1", "prix_demande": 3636.98, "spread_points": 40.0, "objectif": null, "ok": true, "retcode": 10009, "prix_obtenu": null, "ticket": 325399793}
 {"heure": "2026-12-04T07:03:02Z", "type": "note", "evenement": "ouverture", "hypothese": "exces_m1", "sens": 1, "ok": true, "refus": null, "bid": 3636.43, "ask": 3636.83, "stop": 3627.33, "lots": 0.01, "prix_obtenu": null}
+{"heure": "2026-12-04T07:05:01Z", "type": "ordre", "ticket": 325389272, "action": "modification", "id": "robot", "symbole": "XAUUSD.c", "stop": 3724.97, "objectif": null, "ok": true, "retcode": 10009}
+{"heure": "2026-12-04T07:07:13Z", "type": "lanceur", "evenement": "arrete", "version": 6, "raison": "nouvelle version"}
+{"heure": "2026-12-04T07:07:13Z", "type": "lanceur", "evenement": "installee", "version": 7}
+{"heure": "2026-12-04T07:07:13Z", "type": "lanceur", "evenement": "demarre", "version": 7}
+{"heure": "2026-12-04T07:07:13Z", "type": "note", "evenement": "demarrage", "version": 7, "mode": "reel", "hypotheses": ["cassure_m15", "elan_m15", "exces_m1", "exces_m5", "retour_court_ar", "bt_or_plus"], "repris": []}
+{"heure": "2026-12-04T07:07:13Z", "type": "note", "evenement": "budget v5", "hypothese": "bt_or_plus", "q": 0.3333333333333333, "arret": 0.34, "regle": "recul jusqu'aux secours + ordre <= q x (valeur - 0,66 x plus haut) ; sinon base reduite, panier saute, renfort reduit (v7 : plus gros volume admissible <= base) ou saute", "renfort_reduit": "base", "k_devise": 100.0}
+{"heure": "2026-12-04T07:07:13Z", "type": "note", "evenement": "sortie v4", "hypothese": "bt_or_plus", "regle": "point mort des 4 positions + paliers +2/+4 R (recul 0,6667 -> 0,5 -> 0,35 ATR)", "paniers_en_cours": 0, "note": "les paniers en cours (ou repris au premier tour) passent sous ces regles"}
+{"heure": "2026-12-04T07:07:13Z", "type": "note", "evenement": "tailles", "symbole": "XAUUSD.c", "lot_min": 0.01, "pas_lot": 0.01, "taille_contrat": 1.0, "solde": 18828.04, "plafond": 0.25, "base_bt_or_plus": 0.04, "lots_regles_courtes": 0.01, "regle": "base = 0,05 x solde / 20 000, recalculee a chaque panier"}
+{"heure": "2026-12-04T07:07:13Z", "type": "note", "evenement": "reprise", "hypothese": "elan_m15", "ticket": 325377800}
+{"heure": "2026-12-04T07:07:13Z", "type": "note", "evenement": "reprise", "hypothese": "cassure_m15", "ticket": 325379581}
+{"heure": "2026-12-04T07:07:13Z", "type": "note", "evenement": "reprise", "hypothese": "exces_m1", "ticket": 325399793}
+{"heure": "2026-12-04T07:07:13Z", "type": "note", "evenement": "reprise", "hypothese": "bt_or_plus", "sens": -1, "positions": 1, "tickets": [325389272], "meilleur": 3633.05, "distance_stop": 73.08}
+{"heure": "2026-12-04T07:07:13Z", "type": "note", "evenement": "protection", "hypothese": "bt_or_plus", "sens": -1, "palier_R": 0, "point_mort": false, "niveau_sortie": 3706.13, "positions": 1}
+{"heure": "2026-12-04T07:07:13Z", "type": "note", "evenement": "regime", "calme": false, "en_pause": []}

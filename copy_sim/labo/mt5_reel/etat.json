@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-04T07:04:04Z",
+ "ecrit": "2026-12-04T07:09:10Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -10,22 +10,22 @@
   "lots_par_position": 0.25
  },
  "solde": 18828.04,
- "valeur": 18943.3,
- "marge_libre": 18906.76,
+ "valeur": 18908.66,
+ "marge_libre": 18872.12,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3634.16,
-   "ask": 3634.58,
-   "spread_points": 42.0,
+   "bid": 3641.1,
+   "ask": 3641.51,
+   "spread_points": 41.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796375043
+   "heure_serveur": 1796375349
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3670.88,
-   "prix_actuel": 3634.58,
+   "prix_actuel": 3641.51,
    "stop": 3706.22,
    "objectif": null,
-   "profit": 36.3,
+   "profit": 29.37,
    "ouverte_heure_serveur": 1796368501
   },
   {
@@ -45,10 +45,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3665.23,
-   "prix_actuel": 3634.58,
+   "prix_actuel": 3641.51,
    "stop": 3701.11,
    "objectif": null,
-   "profit": 30.65,
+   "profit": 23.72,
    "ouverte_heure_serveur": 1796369400
   },
   {
@@ -56,10 +56,10 @@
    "sens": "vente",
    "lots": 0.04,
    "prix_entree": 3647.66,
-   "prix_actuel": 3634.58,
-   "stop": 3739.97,
+   "prix_actuel": 3641.51,
+   "stop": 3724.97,
    "objectif": null,
-   "profit": 52.32,
+   "profit": 24.6,
    "ouverte_heure_serveur": 1796371501
   },
   {
@@ -67,16 +67,16 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3638.17,
-   "prix_actuel": 3634.16,
+   "prix_actuel": 3641.1,
    "stop": 3627.33,
    "objectif": null,
-   "profit": -4.01,
+   "profit": 2.93,
    "ouverte_heure_serveur": 1796374981
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-04",
-  "perte_du_jour": 1082.21,
+  "perte_du_jour": 1047.57,
   "seuil": -941.65,
   "ouvertures_bloquees": false
  },
@@ -89,15 +89,15 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.0956,
+  "recul": -0.0972,
   "arret": false,
   "heure_arret": null
  },
  "symbole_or": "XAUUSD.c",
  "arret_distant": null,
  "robot": {
-  "version_installee": 6,
-  "version_precedente": 5,
+  "version_installee": 7,
+  "version_precedente": 6,
   "en_marche": true,
   "dernier_refus": null,
   "derniere_erreur": null,
