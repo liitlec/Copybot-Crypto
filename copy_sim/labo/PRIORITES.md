@@ -1347,6 +1347,23 @@ Rapporter pour chacune : heure d'entrée moyenne par rapport au creux / sommet, 
 total 2025-26, réserve, risque d'arrêt, médiane, placebo (entrées à des moments tirés au sort, même nombre), Holm,
 spread doublé, rejeu du 4/12 (creux 3 640 à 14 h, achat réel 3 707 à 14 h 50).
 **FAIT 05/12 (labo, lot R)** : aucune variante adoptée sur les 23 (supports et résistances, moments d'ouverture), pas de v8 pour ce lot. Le filtre des règles courtes à 0,2 ATR d'un niveau donne un arrêt de 4,8 % contre 20 % et une médiane de +6 500, mais il échoue au placebo (brut 0,11, Holm 1) : le gain vient du fait de faire beaucoup moins de règles courtes. C'est une piste distincte à tester. Les ouvertures sur signal ne battent pas les heures fixes, et la réserve est négative presque partout. Détail dans AVIS.md, donnees/lotr.csv et donnees/lotr_paniers_reels.csv.
+
+## 04/12 23 h 55 — Lot S : alléger les règles courtes, règle par règle (demande écrite de Baptiste)
+Baptiste : « oui lance le test ». Constat du lot R : filtrer 92 % des entrées courtes (même au hasard) fait passer
+l'arrêt de 20,0 % à ≈ 5 % et la médiane de 59 900 à ≈ 66 000. Base v7 (bt_or_plus + budget 1/3 + B33). Contrat figé
+avant calcul. Tester :
+1. **Une par une** : v7 sans elan_m15 / sans cassure_m15 / sans exces_m1 / sans exces_m5 / sans retour_court_ar ;
+   et v7 avec UNE seule règle courte à la fois ; et bt_or_plus seul.
+2. **Toutes les combinaisons** des 5 règles (32), classées par arrêt puis médiane ; correction de Holm sur 32.
+3. **Pourquoi** : les courtes prennent-elles la marge du budget (renforts bt_or réduits / sautés à cause d'elles) ?
+   Mesurer renforts réduits / sautés et la corrélation des pertes courtes avec les paniers bt_or perdants.
+4. **Alléger sans couper** : courtes autorisées seulement quand bt_or n'a pas de panier ouvert ; ou seulement dans le
+   sens de bt_or ; ou exclues du budget (lot séparé) ; ou 1 courte ouverte à la fois maximum.
+5. Variantes démo déjà suivies : cassure_m15_o15 (objectif +1,5 ATR) et retour_court_ar_sens à la place des versions
+   actuelles.
+Jugement : 2025-26 + réserve 09-11/2026, 2 000 parcours de 12 mois sur 20 000 USC (arrêt −34 %, médiane, 10e
+centile), placebo (même nombre d'entrées supprimées au hasard), Holm, spread doublé. Retenir seulement ce qui bat le
+placebo ET la v7. Tableau court en tête d'AVIS.md. Préparer une v8 SANS la publier.
 **FAIT 05/12 (labo, ajout au lot Q, ne plus sortir à 0)** : non adopté, on reste en v7.
 - F10, F15 et F20 font tous baisser la médiane (−6 300, −24 200, −29 600 USC). Ils coupent trop tôt 8, 15 ou 23 des 32 grands paniers, alors qu'ils font passer les paniers « sortis à 0 » de +0,04 R à +1,7 / +2,6 / +3,2 R.
 - Avec le plafond −2,5 % : F10Q réussit le placebo (Holm 0,00) avec un arrêt de 19,9 %, mais sa médiane est de 44 100 contre 59 900.
