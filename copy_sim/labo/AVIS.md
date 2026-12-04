@@ -1,3 +1,35 @@
+# Avis pour Baptiste — 05/12/2026 (Lot R : supports et résistances, moments d'ouverture)
+
+**Réponse courte : aucune des 23 variantes n'est adoptée, on reste en v7.** Les supports et résistances ne donnent rien de solide ici. Les niveaux sont si serrés sur l'or (fractales M15/H1, veille, semaine, chiffres ronds, VWAP, EMA) qu'il y en a presque toujours un à moins de 0,15-0,2 ATR. S'en servir revient à couper ou à filtrer presque au hasard. Le placebo le confirme : avec des niveaux décalés au hasard, on obtient à peu près les mêmes résultats. Remplacer les heures fixes par des signaux en continu ne fait pas mieux non plus. Banc `banc_lotr.py` (contrat figé avant), 20 000 USC, 2 000 parcours de 12 mois, spread réel.
+
+| Variante | Arrêt −34 % | Compte médian 12 mois | Gain rejoué 08/25-08/26 | Réserve | Spread ×2 | Placebo (Holm) |
+|---|---|---|---|---|---|---|
+| **v7** | **20,0 %** | **59 900** | **+95 000** | +600 | +84 400 | — |
+| 1. Plancher 0,1 ATR sous le support (dès 4 positions) | 22,0 % | 34 700 | +37 300 | +1 360 | +32 000 | 1,00 |
+| 2. Suiveur derrière le support (0,4-1 ATR) | 66,8 % | 17 300 | −3 500 | −360 | −4 600 | 1,00 |
+| 2. Idem, seulement après +2 R | 29,2 % | 37 800 | +55 500 | −1 040 | +50 900 | 0,55 |
+| 3. Renfort sauté près d'une résistance | 4,5 % | 47 900 | +41 100 | +1 320 | +40 000 | 1,00 |
+| 3. Renfort réduit à la base près d'une résistance | 11,9 % | 55 100 | +60 100 | +610 | +57 900 | 1,00 |
+| 4. Courtes : pas d'entrée à < 0,2 ATR d'un niveau | 4,8 % | 66 400 | +95 400 | +1 380 | +94 600 | 1,00 (brut 0,11) |
+| 4. Courtes : retour seulement sur rebond | 18,6 % | 60 900 | +96 000 | +930 | +85 100 | 0,35 (brut 0,015) |
+| 4. Courtes : cassure confirmée par un niveau | 19,0 % | 60 000 | +94 900 | +990 | +91 600 | 1,00 |
+| 5. Objectif du retour = prochaine résistance | 28,8 % | 52 100 | +83 700 | −1 400 | +76 200 | 1,00 |
+| 6. Ouverture sur cassure de niveau M5 (meilleure des 4) | 18,2 % | 63 600 | +92 400 | −2 770 | +77 400 | 1,00 |
+| 7. Ouverture au croisement EMA 576 (+0 / 0,1 / 0,25 ATR) | 13,6-35,4 % | 31 600-40 100 | +26 500 à +70 400 | −4 800 à +4 600 | — | 1,00 |
+| 8. Repli vers l'EMA 20-50 M15 puis reprise (0,25 / 0,5 ATR) | 35,2 / 17,0 % | 38 800 / 37 500 | +77 400 / +40 800 | ≈ −4 000 | — | 1,00 |
+| 9. Élan M15 | 26,4 % | 45 500 | +79 300 | −6 660 | +65 900 | 1,00 |
+| 10. Heures fixes OU croisement EMA + 0,1 ATR (meilleur mixte) | 23,6 % | 60 200 | +105 800 | +3 510 | +101 000 | 1,00 (brut 0,09) |
+
+**Ce qu'il faut retenir**
+- **Le filtre des règles courtes (ligne 4, premier cas)** respecte ta règle : l'arrêt baisse à 4,8 % et la médiane monte de +6 500. Mais il supprime 92 % des entrées courtes, et les placebos, qui en suppriment autant au hasard, font presque aussi bien (médiane du rejeu 89 700 contre 95 400). Le gain vient donc d'avoir **beaucoup moins de règles courtes**, pas des niveaux. C'est une piste à tester proprement à part : réduire ou couper les règles courtes. Elle n'est pas adoptée ici.
+- **Sauter les renforts près d'une résistance** fait tomber l'arrêt à 4,5 %, mais la médiane perd 12 000. Ça agit comme une mise plus petite, pas comme un bon choix d'emplacement (placebo 1,00).
+- **Ouvrir sur signal plutôt qu'aux heures fixes** ne gagne nulle part : la réserve est négative presque partout. Des ouvertures tirées au hasard, en même nombre, font souvent mieux que les signaux. La part de paniers « stoppés au départ » reste de 33 à 38 %, comme la v7 (37 %).
+- **Le mixte « heures fixes OU croisement de l'EMA + 0,1 ATR »** fait mieux sur l'historique (+105 800, réserve +3 500), mais l'arrêt monte à 23,6 % et le placebo ne passe pas.
+
+**Tes journées réelles** (rejouées sur les bougies du courtier) :
+- **04/12** : aucune variante n'achète au creux de 3 640 $ vers 14 h. L'EMA 576 était encore vendeuse, et l'élan M15 aurait même vendu à 3 633 $ à 14 h 10. L'achat réel de 14 h 50 (3 707 $) est bien celui des heures fixes.
+- **27/11** : le plancher sur support aurait fermé le grand panier à 3 664 $ (+3,1 R) au lieu de 3 641 $ (≈ 0 R). C'est le cas que tu voulais éviter. Mais sur 15 mois, ce même plancher coupe trop tôt 21 des 32 grands paniers.
+
 # Avis pour Baptiste — 04/12/2026 (Lot Q : perte maximale par panier plafonnée)
 
 **Réponse courte : aucun plafond n'est adopté, on reste en v7.** Fermer le panier dès que sa perte latente atteint −X % du compte ne protège pas. Le risque d'arrêt **monte** dans tous les cas (+2 à +16 points) et le compte médian à 12 mois **baisse** dans tous les cas (−13 000 à −37 000 USC).

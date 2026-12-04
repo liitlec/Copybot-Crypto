@@ -1346,3 +1346,4 @@ changer SEULEMENT le moment d'ouvrir un panier (un panier à la fois, comme aujo
 Rapporter pour chacune : heure d'entrée moyenne par rapport au creux / sommet, part des paniers stoppés au départ,
 total 2025-26, réserve, risque d'arrêt, médiane, placebo (entrées à des moments tirés au sort, même nombre), Holm,
 spread doublé, rejeu du 4/12 (creux 3 640 à 14 h, achat réel 3 707 à 14 h 50).
+**FAIT 05/12 (labo, lot R)** : aucune variante adoptée sur les 23 (supports et résistances, moments d'ouverture), pas de v8 pour ce lot. Le filtre des règles courtes à 0,2 ATR d'un niveau donne un arrêt de 4,8 % contre 20 % et une médiane de +6 500, mais il échoue au placebo (brut 0,11, Holm 1) : le gain vient du fait de faire beaucoup moins de règles courtes. C'est une piste distincte à tester. Les ouvertures sur signal ne battent pas les heures fixes, et la réserve est négative presque partout. Détail dans AVIS.md, donnees/lotr.csv et donnees/lotr_paniers_reels.csv.
