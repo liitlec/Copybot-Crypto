@@ -1364,3 +1364,7 @@ avant calcul. Tester :
 Jugement : 2025-26 + réserve 09-11/2026, 2 000 parcours de 12 mois sur 20 000 USC (arrêt −34 %, médiane, 10e
 centile), placebo (même nombre d'entrées supprimées au hasard), Holm, spread doublé. Retenir seulement ce qui bat le
 placebo ET la v7. Tableau court en tête d'AVIS.md. Préparer une v8 SANS la publier.
+**FAIT 05/12 (labo, ajout au lot Q, ne plus sortir à 0)** : non adopté, on reste en v7.
+- F10, F15 et F20 font tous baisser la médiane (−6 300, −24 200, −29 600 USC). Ils coupent trop tôt 8, 15 ou 23 des 32 grands paniers, alors qu'ils font passer les paniers « sortis à 0 » de +0,04 R à +1,7 / +2,6 / +3,2 R.
+- Avec le plafond −2,5 % : F10Q réussit le placebo (Holm 0,00) avec un arrêt de 19,9 %, mais sa médiane est de 44 100 contre 59 900.
+- Détail dans AVIS.md et donnees/lotq2.csv.
