@@ -1,3 +1,44 @@
+# Avis pour Baptiste — 05/12/2026 (Lot U : sortie au temps « en positif »)
+
+**Réponse courte : rien n'est adopté, on reste en v9.**
+- Attendre que le panier repasse en positif fait bien finir plus de paniers à ≥ 0 : 42 à 63 % au lieu de 39 %.
+- Mais les autres perdent plus, et aucune variante ne bat la même attente avec des fermetures au hasard (placebo).
+
+Le seul cas qui gagne un peu sur le papier est « attendre 1 h jusqu'à +0,05 ATR » (U2_1h_s05). Il gagne grâce à l'heure d'attente elle-même, pas grâce au choix du moment « en positif ». Pas de v10. Banc `banc_lotu.py` (contrat figé avant), base v9, 20 000 USC, 2 000 parcours de 12 mois, placebo 200 tirages, Holm sur 15.
+
+| Variante | Arrêt −34 % | Compte médian 12 mois | 10e centile | Rejeu 08/25-08/26 | Réserve | Spread ×2 | Paniers concernés finis ≥ 0 | Perte moy. des autres | Placebo (Holm) |
+|---|---|---|---|---|---|---|---|---|---|
+| **v9** | 5,5 % | 89 200 | 29 100 | +125 700 | +5 200 | +120 000 | 39 % | −0,24 R | — |
+| U1 : fenêtre dès 3 h | 4,8 % | 86 000 | 29 100 | +116 700 | +7 000 | +110 300 | 52 % | −0,29 R | 1,00 |
+| U1 : fenêtre dès 3 h 30 | 3,5 % | 86 800 | 33 200 | +118 400 | +6 700 | +113 100 | 45 % | −0,27 R | 1,00 |
+| U2 : attente 1 h, 0 net | 7,9-8,0 % | 78 400-79 300 | 23 300 | +115 500 | +6 000 | +110 600 | 50 % | −0,33 R | 1,00 |
+| **U2 : attente 1 h, +0,05 ATR (F)** | 3,6 % | 91 400 | 35 400 | +124 400 | +5 000 | +118 900 | 42 % | −0,30 R | 1,00 (brut 0,78) |
+| U2 : attente 1 h, +0,05 ATR, gardé si +0,25 ATR (G) | 3,4 % | 91 100 | 35 200 | +124 000 | +5 000 | +118 500 | 42 % | −0,30 R | 0,23 (brut 0,015) |
+| U2 : attente 2 h (4 cas) | 5,8-8,6 % | 78 200-81 700 | 22 700-26 300 | +113 500 à +116 800 | +4 700 à +5 100 | +100 700 à +106 000 | 46-54 % | −0,33 à −0,37 R | 1,00 |
+| U2 : attente 4 h (4 cas) | 7,4-8,0 % | 79 300-80 700 | 22 500-23 900 | +116 800 à +117 400 | +5 300 à +5 800 | +93 600 à +99 900 | 53-63 % | −0,42 à −0,47 R | 1,00 |
+| U3 : fermer à 4 h seulement si ≥ 0 | 7,0 % | 82 600 | 26 000 | +122 800 | +3 900 | +113 800 | 55 % | **−1,32 R** | 0,42 (brut 0,03) |
+
+**Ce qu'il faut retenir**
+- **Le positif a un coût : les paniers qui ne remontent pas finissent plus bas.**
+  - **U3** est le cas extrême : sans coupe en négatif, ces paniers perdent en moyenne −1,32 R au lieu de −0,24 R.
+  - **U2 avec 2 à 4 h d'attente** : −0,33 à −0,47 R. Plus d'arrêts (7-9 %) et une médiane plus basse (−8 000 à −11 000).
+- **U2 attente 1 h jusqu'à +0,05 ATR** passe la règle « médiane ≥ v9 et arrêt ≤ v9 » :
+  - médiane +2 200 (IC +800 à +3 200) ;
+  - arrêt −2 points ;
+  - 10e centile +6 300.
+
+  Mais le rejeu, la réserve et le spread doublé sont un peu en dessous de la v9. Surtout, le placebo, qui garde la même heure d'attente avec des fermetures au hasard, fait aussi bien ou mieux : rejeu 126 600 contre 124 400. Le gain vient de « garder 1 h de plus puis fermer », pas d'« attendre le positif ». Ce n'est pas assez solide pour changer le réel.
+- **U1 (fermer en positif avant 4 h)** baisse l'arrêt (3,5 % dès 3 h 30) et améliore la réserve, mais la médiane perd 2 400 à 3 200. Non adopté.
+- **Tes vrais paniers du 26/11 au 04/12** (descriptif) :
+  - v9 : −4,0 R ;
+  - U2 : −3,2 à −3,7 R ;
+  - U3 : −4,2 R ;
+  - U1 : −4,2 à −7,4 R.
+
+  Les écarts sont minuscules sur 9 jours.
+
+Pas de v10. Fichiers : `donnees/lotu.csv`, `donnees/lotu_paniers_reels.csv`, `donnees/lotu_sortie.txt`.
+
 # Avis pour Baptiste — 05/12/2026 (rejeu du compte réel du 25/11 au 04/12 : v7, v8 R12, v8 + sortie au temps)
 
 **Réponse courte : sur tes 9 premiers jours de réel, la v8 R12 aurait fini à +480 USC au-dessus de la v7, et la sortie au temps à +1 400 USC de plus.** Le rejeu fait tourner le **vrai code** du robot, pris dans git, contre un courtier simulé minute par minute, sur les bougies or du courtier (`rejeu_reel.py`, contrat figé avant). Rejoué avec les versions réellement installées (v1 → v7), il retrouve ton compte à 2 USC près sur le solde de vendredi. C'est descriptif : 9 jours, 7 à 13 paniers, aucun verdict statistique.

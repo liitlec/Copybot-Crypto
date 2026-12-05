@@ -1441,3 +1441,7 @@ U3 **seuil positif** : comme v9, mais fermer seulement si ≥ 0 net ; sinon lais
 Mesures habituelles : arrêt, médiane, 10e centile, rejeu, réserve, spread ×2, placebo (même nombre de paniers
 gardés/fermés au hasard au même âge), Holm ; part des paniers fermés ≥ 0 et perte moyenne des autres ; rejeu des
 paniers réels 26/11 → 4/12. Tableau court en tête d'AVIS.md. Préparer une v10 SANS la publier.
+**FAIT 05/12 (labo, lot U)** : rien adopté, on reste en v9, pas de v10.
+- Attendre le positif fait finir plus de paniers candidats à ≥ 0 (42-63 % au lieu de 39 %), mais les autres perdent plus (U3 : −1,32 R au lieu de −0,24 R). Aucun placebo battu (Holm ≥ 0,23).
+- U2 attente 1 h jusqu'à +0,05 ATR : médiane 91 400 (contre 89 200), arrêt 3,6 % (contre 5,5 %). Mais son placebo fait aussi bien : c'est l'heure d'attente qui compte, pas le positif.
+- Détail : AVIS.md, donnees/lotu.csv.
