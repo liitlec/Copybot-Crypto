@@ -83,12 +83,14 @@ def annonces():
 
 
 def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, pas1=None, vendredi=None, ven_p=None,
-             annonce=None, ann_p=None, fen_hasard=None, graine=None):
+             annonce=None, ann_p=None, fen_hasard=None, graine=None, u=None, u_p=None):
     """Copie de banc_lotr.simule_r (V7) + options du lot T.
     tps = (N heures, x ATR, max positions ou None) ; tps_p : probabilité de fermeture au hasard à l'âge N (placebo).
     pas1 : distance du 1er renfort (ATR). vendredi = max positions (3 ou 5) fermées le vendredi 23:00 serveur ;
     ven_p = (probabilité par marque horaire, max positions) : fermetures à des heures au hasard (placebo W / N3).
-    annonce = ("N3", ann) ou ("NB", ann) ; fen_hasard : débuts de fenêtres d'1 h au hasard (placebo NB)."""
+    annonce = ("N3", ann) ou ("NB", ann) ; fen_hasard : débuts de fenêtres d'1 h au hasard (placebo NB).
+    u (lot U, avec tps) : sortie au temps « en positif », voir banc_lotu.py ; u_p : probabilité par bougie qui remplace
+    la condition « panier >= seuil net » (placebo). Sans u : identique au lot T."""
     c, o, hi, lo, t = (d[x].values for x in ("cloture", "ouverture", "haut", "bas", "heure"))
     sp = d["sp"].values * mult
     hh, mm = (t // 3600) % 24, (t // 60) % 60
@@ -127,7 +129,8 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
             usd += jb[0] * s * (jb[4] - jb[2])
         p["ev"].append((t[i], "fin", None, niv))
         P.append(dict(t0=t[p["i"]], t1=t[i], s=s, g=usd / p["unite"], usd=usd, npos=len(p["e"]), A=p["A"], retire=False,
-                      jambes=p["jambes"], ev=p["ev"], heure=p["heure"], mfe=p["gmax"] / p["unite"], raison=raison))
+                      jambes=p["jambes"], ev=p["ev"], heure=p["heure"], mfe=p["gmax"] / p["unite"], raison=raison,
+                      cand=bool(p.get("cand"))))
 
     for i in range(debut, len(c)):
         for s in list(ouvert):
@@ -141,7 +144,13 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
             if touche:
                 ferme(p, s, i, niv, "v4"); del ouvert[s]; continue
             regle = None
-            if tps is not None and not p.get("tchk") and t[i] - t[p["i"]] >= tps[0] * 3600:
+            if u is not None:
+                regle = _regle_u(u, u_p, g_, p, s, i, t, hi, lo, marq(s, i), tps)
+                if regle is not None:
+                    nferme += 1
+            if u is not None:
+                pass
+            elif tps is not None and not p.get("tchk") and t[i] - t[p["i"]] >= tps[0] * 3600:
                 p["tchk"] = True
                 ok_pos = tps[2] is None or len(p["e"]) <= tps[2]
                 if ok_pos:
@@ -158,7 +167,7 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
             if regle is None and ven_p is not None and (i - p["i"]) % 12 == 0 and len(p["e"]) <= ven_p[1] and g_.random() < ven_p[0]:
                 regle = "hasard"
             if regle is not None:
-                ferme(p, s, i, marq(s, i), regle); del ouvert[s]; nferme += 1; continue
+                ferme(p, s, i, marq(s, i), regle); del ouvert[s]; nferme += 0 if u is not None else 1; continue
             p["meilleur"] = max(p["meilleur"], hi[i]) if s > 0 else min(p["meilleur"], lo[i])
             while len(p["e"]) < 5 and s * (c[i] - p["prochain"]) >= 0:
                 if s * (c[i] - p["prochain"]) <= 0.5 * p["pas"]:
@@ -222,6 +231,58 @@ def configs(P1, d):
         for per, nm in ((1, "S"), (4, "M")):
             K["T7_R%s%d" % (nm, round(x * 100))] = dict(fam="T7", eng={}, arg=dict(retrait=(x, per)))
     return K
+
+
+def _regle_u(u, u_p, g_, p, s, i, t, hi, lo, mq, tps):
+    """Lot U : décision à la clôture de la bougie i pour un panier déjà ouvert. Renvoie la raison de fermeture ou None.
+    prog = s x (meilleur prix jusqu'à la bougie i comprise - 1re entrée) ; net = gain moyen par unité, sortie à la
+    clôture (spread compris) ; seuil en ATR. Le test des 4 h et les fenêtres suivent banc_lotu.py."""
+    N, x = tps[0], tps[1]
+    age = t[i] - t[p["i"]]
+    best = max(p["meilleur"], hi[i]) if s > 0 else min(p["meilleur"], lo[i])
+    prog = s * (best - p["e"][0])
+    W = sum(p["w"]); net = sum(w * s * (mq - e) for w, e in zip(p["w"], p["e"])) / W
+    pos = (g_.random() < u_p) if u_p is not None else (net >= u.get("seuil", 0.0) * p["A"])
+    if p.get("u_fini"):
+        return None
+    mode = u["mode"]
+    if mode == "avant":
+        if age >= u["debut"] * 3600 and age < N * 3600 and prog < x * p["A"]:
+            p["cand"] = True
+            if pos:
+                p["u_fini"] = True; return "u_pos"
+        if age >= N * 3600:
+            p["u_fini"] = True
+            if s * (p["meilleur"] - p["e"][0]) < x * p["A"]:
+                p["cand"] = True; return "temps"
+        return None
+    if mode == "apres":
+        if p.get("u_fin") is None:
+            if age < N * 3600:
+                return None
+            if s * (p["meilleur"] - p["e"][0]) >= x * p["A"]:
+                p["u_fini"] = True; return None
+            p["cand"] = True
+            if pos:
+                p["u_fini"] = True; return "u_pos"
+            p["u_fin"] = t[i] + u["attente"] * 3600
+            return None
+        if u.get("garde") and prog >= x * p["A"]:
+            p["u_fini"] = True; return None
+        if pos:
+            p["u_fini"] = True; return "u_pos"
+        if t[i] >= p["u_fin"]:
+            p["u_fini"] = True; return "u_fin"
+        return None
+    if mode == "positif":
+        if age < N * 3600:
+            return None
+        p["u_fini"] = True
+        if s * (p["meilleur"] - p["e"][0]) >= x * p["A"]:
+            return None
+        p["cand"] = True
+        return "u_pos" if pos else None
+    raise ValueError(mode)
 
 
 def am_coupes(P, d, span=576):
