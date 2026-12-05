@@ -169,8 +169,14 @@ def comprendre(sem0, w0, P, C, semN, wN, B):
     return out
 
 
+SAUVE = os.environ.get("LOTS_SAUVE", os.path.join(ICI, "donnees", "lots_reprise"))
+
+
 def etude(n_mc=2000, n_plac=100, n_b=400):
     t0 = time.time()
+    import pickle, json as _js
+    pk = os.path.join(SAUVE, "phase1.pkl"); pj = os.path.join(SAUVE, "placebos.json")
+    os.makedirs(SAUVE, exist_ok=True)
     d, k = G.jeu_m5(); k.pop("bars_h")
     P1, _ = M.simule(d, **k); P2, _ = M.simule(d, mult=2.0, **k)
     C1, C2 = courtes_s(), courtes_s(mult=2.0)
@@ -185,6 +191,46 @@ def etude(n_mc=2000, n_plac=100, n_b=400):
         s_ = s_[:len(sem0)] + [[] for _ in range(len(sem0) - len(s_))]
         return s_, w_
     semN, wN = sems(P1, C1.iloc[:0])
+    if os.path.exists(pk):                              # reprise (mêmes graines, même calcul)
+        T, comp = pickle.load(open(pk, "rb")); print("reprise phase 1", flush=True)
+    else:
+        T, comp = _phase1(V1, V2, P1, P2, C1, sem0, w0, semN, wN, B, sems, t0)
+        pickle.dump((T, comp), open(pk, "wb"))
+    deja = _js.load(open(pj)) if os.path.exists(pj) else {}
+    r0 = T.loc["V7"]
+    teste = [v for v in V1 if v != "V7"]
+    T["placebo_p"] = np.nan
+    ref400 = np.median(M.mc_par(sem0, P1, Bp, **V7).final)
+    for v in teste:
+        r = T.loc[v]
+        if not (r.mediane >= r0.mediane and r.p_arret <= r0.p_arret):
+            T.loc[v, "placebo_p"] = 1.0; continue
+        if v in deja:
+            for c_, x_ in deja[v].items(): T.loc[v, c_] = x_
+            continue
+        Ca, kw = V1[v]
+        sa, _ = sems(P1, Ca); reel = np.median(M.mc_par(sa, P1, Bp, **V7, **kw).final)
+        n = max(len(C1) - len(Ca), 0)
+        if n == 0:
+            deja[v] = {"placebo_p": float(ref400 >= reel)}
+        else:
+            g = np.random.default_rng(GS); st = []
+            for i in range(n_plac):
+                Cp = C1.drop(C1.index[g.choice(len(C1), n, replace=False)])
+                sp_, _ = sems(P1, Cp)
+                st.append(np.median(M.mc_par(sp_, P1, Bp, graine=GS + 500 * (i + 1), **V7).final))
+            deja[v] = {"placebo_p": float((np.array(st) >= reel).mean()), "placebo_med": float(np.median(st)),
+                       "med_400": float(reel)}
+        for c_, x_ in deja[v].items(): T.loc[v, c_] = x_
+        _js.dump(deja, open(pj, "w"))
+        print("placebo", v, "%.0f s" % (time.time() - t0), flush=True)
+    T.loc[teste, "p_holm"] = H.holm(T.loc[teste, "placebo_p"].values)
+    T["adoptee"] = [bool(v in teste and r.mediane >= r0.mediane and r.p_arret <= r0.p_arret and r.p_holm < 0.05)
+                    for v, r in T.iterrows()]
+    return T, comp
+
+
+def _phase1(V1, V2, P1, P2, C1, sem0, w0, semN, wN, B, sems, t0):
     comp = comprendre(sem0, w0, P1, C1, semN, wN, B)
     print("comprendre", comp, "%.0f s" % (time.time() - t0), flush=True)
     L, MC, M4 = [], {}, {}
@@ -208,30 +254,6 @@ def etude(n_mc=2000, n_plac=100, n_b=400):
         T.loc[v, "p10"] = np.quantile(fv, 0.1)
         T.loc[v, "arret_seul_avec_courtes"] = float(((a0 == 1) & (a == 0)).mean())
         T.loc[v, "arret_seul_variante"] = float(((a0 == 0) & (a == 1)).mean())
-    r0 = T.loc["V7"]
-    teste = [v for v in V1 if v != "V7"]
-    T["placebo_p"] = np.nan
-    ref400 = np.median(M.mc_par(sem0, P1, Bp, **V7).final)
-    for v in teste:
-        r = T.loc[v]
-        if not (r.mediane >= r0.mediane and r.p_arret <= r0.p_arret):
-            T.loc[v, "placebo_p"] = 1.0; continue
-        Ca, kw = V1[v]
-        sa, _ = sems(P1, Ca); reel = np.median(M.mc_par(sa, P1, Bp, **V7, **kw).final)
-        n = max(len(C1) - len(Ca), 0)
-        if n == 0:
-            T.loc[v, "placebo_p"] = float(ref400 >= reel); continue
-        g = np.random.default_rng(GS); st = []
-        for i in range(n_plac):
-            Cp = C1.drop(C1.index[g.choice(len(C1), n, replace=False)])
-            sp_, _ = sems(P1, Cp)
-            st.append(np.median(M.mc_par(sp_, P1, Bp, graine=GS + 500 * (i + 1), **V7).final))
-        T.loc[v, "placebo_p"] = float((np.array(st) >= reel).mean()); T.loc[v, "placebo_med"] = float(np.median(st))
-        T.loc[v, "med_400"] = reel
-        print("placebo", v, "%.0f s" % (time.time() - t0), flush=True)
-    T.loc[teste, "p_holm"] = H.holm(T.loc[teste, "placebo_p"].values)
-    T["adoptee"] = [bool(v in teste and r.mediane >= r0.mediane and r.p_arret <= r0.p_arret and r.p_holm < 0.05)
-                    for v, r in T.iterrows()]
     return T, comp
 
 
