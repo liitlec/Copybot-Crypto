@@ -81,6 +81,9 @@ assert set(r2.ouvert) == set(r.ouvert) and len(pont.positions()) == len(ps)
 # 4) sortie au temps
 t0[0] += 4 * 3600
 r.tour({"M1": dec(m1, 60), "M5": dec(m5, 300), "M15": dec(m15, 900)})
+assert set(r.ouvert) <= {"cassure_m15"}, "v8 : toutes sorties au temps sauf la cassure (tenue 12 h)"
+t0[0] += 9 * 3600
+r.tour({"M1": dec(m1, 60), "M5": dec(m5, 300), "M15": dec(m15, 900)})
 assert not r.ouvert and not pont.positions(), "toutes sorties au temps"
 
 # 5) sans autorisation, ou après l'arrêt -34 % : plus aucune ouverture
@@ -343,7 +346,7 @@ for f in ("etat_bt_v4.json", "etat_bt_v4n.json"):
         os.remove(f)
 
 # 12) v5 : budget de risque d'Astra q = 1/2 (lot M) ; R juste en compte cent
-assert robot.VERSION == 7 and abs(robot.BUDGET_Q - 1 / 3) < 1e-12 and robot.BUDGET_ARRET == 0.34
+assert robot.VERSION >= 7 and abs(robot.BUDGET_Q - 1 / 3) < 1e-12 and robot.BUDGET_ARRET == 0.34
 _q_v6 = robot.BUDGET_Q
 robot.BUDGET_Q = 0.5   # les cas chiffrés ci-dessous ont été écrits pour q = 1/2 (v5) ; q = 1/3 vérifié à la fin
 assert rc.btp.k_devise == 100.0 and any(n.get("evenement") == "budget v5" for n in fc.notes)
@@ -413,7 +416,7 @@ assert abs(robot.BUDGET_Q - 1 / 3) < 1e-12
 
 # 14) v7 (lot P, variante B33) : renfort refusé par le budget -> plus gros volume admissible au pas 0,01, plafonné à
 #     la base du panier, au moins 0,01 ; sinon sauté. Pyramide virtuelle inchangée (rang = niveau).
-assert robot.VERSION == 7 and robot.RENFORT_REDUIT == "base"
+assert robot.VERSION >= 7 and robot.RENFORT_REDUIT == "base"
 for f in ("etat_bt_v7.json", "etat_robot_v7.json", robot.FICHIER_SOMMET_ROBOT):
     if os.path.exists(f):
         os.remove(f)
@@ -499,6 +502,56 @@ assert getattr(bt_or.PanierBT, "lots_fixe", None) is None
 for f in ("etat_bt_v7.json", "etat_robot_v7.json", robot.FICHIER_SOMMET_ROBOT):
     if os.path.exists(f):
         os.remove(f)
+# 15) v8 (lot S, R12) : cassure_m15 sort à +1,5 ATR jour (objectif) / 1 ATR jour (stop), tenue 4 x 3 h ;
+#     retour_court_ar seulement dans le sens de bt_or ; les autres règles inchangées.
+assert robot.VERSION == 8 and robot.TENUE_X == {"cassure_m15": 4} and robot.SENS_BT == {"retour_court_ar"}
+class FauxPontS(FauxPontC):
+    def __init__(self, d1, m5):
+        super().__init__(); self.d1, self.m5, self.ordres = d1, m5, []
+
+    def bougies(self, s, per, n):
+        return {"D1": self.d1, "M5": self.m5}[per][-n:]
+
+    def ouvrir(self, s, sens, lots, stop, objectif=None, id="robot"):
+        self.ordres.append(dict(sens=sens, lots=lots, stop=stop, objectif=objectif, id=id))
+        self.n += 1
+        self.pos[self.n] = {"ticket": self.n, "sens": sens, "prix_entree": self.bid, "stop": stop, "profit": 0.0,
+                            "id": id, "lots": lots, "symbole": s, "heure_serveur": 1794009600}
+        return {"ok": True, "ticket": self.n, "prix_obtenu": self.bid}
+for f in ("etat_robot_v8.json", "etat_bt_plus.json", robot.FICHIER_SOMMET_ROBOT):
+    if os.path.exists(f):
+        os.remove(f)
+d1s = [[i * 86400, 4000, 4030, 3970, 4000, 1, 20] for i in range(31)]        # ATR jour = 60 (dernière exclue)
+fs = FauxPontS(d1s, m5_jusqua(8, 0, 4100.0, n=3000, base=3900.0)); fs.bid = 4000.0
+rs = robot.Robot(fs, fichier="etat_robot_v8.json"); assert rs.preparer()
+bm15 = barres(130, 900, prix=4000.0)[:-1]
+rs.ouvrir("cassure_m15", 1, bm15, 1794009600)
+o = fs.ordres[-1]
+assert o["id"] == "cassure_m15" and abs(o["objectif"] - (4000.2 + 90)) < 1e-6, o           # +1,5 x 60
+assert abs(o["stop"] - (4000.0 - 60)) < 1.0 and robot.NOTE_DU_CODE.get(int(round(o["stop"] * 100)) % 100) == "cassure_m15", o
+assert rs.ouvert["cassure_m15"]["sortie"] == 1794009600 + 4 * 10800 - 2
+rs.ouvrir("cassure_m15", -1, bm15, 1794009600)                                  # vente symétrique
+o = fs.ordres[-1]
+assert abs(o["objectif"] - (4000.0 - 90)) < 1e-6 and abs(o["stop"] - (4000.2 + 60)) < 1.0, o
+# reprise après redémarrage : tenue 12 h aussi
+os.remove("etat_robot_v8.json"); fs.pos = {k: v for k, v in fs.pos.items() if v["id"] == "cassure_m15"}
+fs.pos = dict(list(fs.pos.items())[:1])
+rr = robot.Robot(fs, fichier="etat_robot_v8.json"); assert rr.preparer(); rr.btp = None; rr.reconcilier()
+assert rr.ouvert["cassure_m15"]["sortie"] == 1794009600 + 4 * 10800 - 2
+# ATR inconnu (D1 trop courtes) : pas d'ordre, noté
+fs.d1 = d1s[:5]; n0 = len(fs.ordres); assert rs.ouvrir("cassure_m15", 1, bm15, 1794009600) is None and len(fs.ordres) == n0
+assert fs.notes[-1].get("raison") == "ATR jour inconnu"
+# les autres règles gardent leur stop et leur tenue de 3 h
+fs.d1 = d1s; rs.ouvrir("elan_m15", 1, bm15, 1794009600)
+assert fs.ordres[-1]["objectif"] is None and rs.ouvert["elan_m15"]["sortie"] == 1794009600 + 10800 - 2
+# sens de bt_or : M5 qui monte -> +1 ; qui baisse -> -1 ; trop court -> 0
+assert rs.sens_bt() == 1
+fs.m5 = m5_jusqua(8, 0, 3700.0, n=3000, base=3900.0); assert rs.sens_bt() == -1
+fs.m5 = fs.m5[-100:]; assert rs.sens_bt() == 0
+for f in ("etat_robot_v8.json", robot.FICHIER_SOMMET_ROBOT):
+    if os.path.exists(f):
+        os.remove(f)
+
 for f in ("etat_robot.json", "etat_bt_plus.json", "sommet_reel.json", "garde_essai.json", "journal_essai.jsonl",
           pont_reel.FICHIER_AUTORISATION):
     if os.path.exists(f):

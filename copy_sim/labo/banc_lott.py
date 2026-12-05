@@ -300,7 +300,12 @@ def etude(n_mc=2000, n_plac=200):
     _W.update(d=d, k=k, C1=C1, P1=P1, K=K, prob=prob)
     print("calibrage %.0f s" % (time.time() - t0), flush=True)
     L, MC = [], {}
+    import pickle
+    SV = os.environ.get("LOTT_SAUVE", os.path.join(ICI, "donnees", "lott_reprise")); os.makedirs(SV, exist_ok=True)
     for nom, cf in K.items():
+        fp = os.path.join(SV, nom + ".pkl")
+        if os.path.exists(fp):                         # reprise (mêmes graines, même calcul)
+            row, MC[nom] = pickle.load(open(fp, "rb")); L.append(row); continue
         Pa = simule_t(d, **k, **cf["eng"]) if cf["eng"] else P1
         Pb = simule_t(d, mult=2.0, **k, **cf["eng"]) if cf["eng"] else P2
         Ca, Cb = (VS1[cf["jeu"]][0], VS2[cf["jeu"]][0]) if cf.get("jeu") else (C1, C2)
@@ -318,6 +323,7 @@ def etude(n_mc=2000, n_plac=200):
             with mp_.get_context("fork").Pool(4) as pool:
                 st = pool.map(_plac, [(nom, i) for i in range(n_plac)])
             row.update(placebo_p=float((np.array(st) >= hp["total"]).mean()), placebo_med=float(np.median(st)))
+        pickle.dump((row, MC[nom]), open(fp, "wb"))
         L.append(row); print(nom, "%.0f s" % (time.time() - t0), flush=True)
     T = pd.DataFrame(L).set_index("variante")
     a0, f0 = MC["V7"].arret.values.astype(float), MC["V7"].final.values

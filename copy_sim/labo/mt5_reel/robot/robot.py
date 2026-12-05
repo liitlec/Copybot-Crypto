@@ -1,4 +1,7 @@
-"""Robot RÉEL du labo (compte STARTRADER cent), version 5 (28/11, accord écrit de Baptiste « Oui lance les trois » :
+"""Robot RÉEL du labo (compte STARTRADER cent). Version 8 (préparée le 05/12/2026, lot S R12, NON publiée : accord écrit
+de Baptiste avant publication) : cassure_m15 sort à +1,5 ATR jour (objectif) ou à 1 ATR jour (stop), tenue au plus
+4 x 3 h = 12 h (banc_lotn_courtes « O15 ») ; retour_court_ar n'entre que dans le sens de bt_or (clôture M5 contre
+l'EMA 576 M5, lot N « F ») ; le reste de la v7 inchangé (pause au calme comprise). Version 5 (28/11, accord écrit de Baptiste « Oui lance les trois » :
 BUDGET DE RISQUE d'Astra q = 1/3 (v6, 01/12, accord de Baptiste ; q = 1/2 en v5), lot M : avant chaque entrée ou renfort bt_or_plus, recul jusqu'aux stops de secours
 de toutes les jambes + l'ordre <= 1/2 x (valeur - 0,66 x plus haut de la valeur) ; sinon base descendue au pas de lot,
 ou panier sauté ; renfort inabordable sauté pour toujours (rang virtuel) ; reste de la v4 inchangé). Version 4 (27/11, accord écrit de Baptiste « Mets-le en place » :
@@ -27,7 +30,7 @@ import time
 
 import bt_or
 
-VERSION = 7
+VERSION = 8
 SOLDE_REF = 20000.0                # USC : à ce solde, base 0,05 et règles courtes 0,01
 FICHIER_ETAT = "etat_robot.json"
 PAUSE = 1.0
@@ -45,6 +48,8 @@ HYPOTHESES = {
     "elan_m15":    ("M15", 10800, "elan", 12, 1),     # sens des 3 dernières heures, 3 h
     "retour_court_ar": ("M15", 10800, "retour", 0, 1),   # retour à la moyenne, objectif milieu du range du jour
 }
+TENUE_X = {"cassure_m15": 4}     # v8 (lot S R12) : tenue au plus 4 x 3 h, sortie à l'objectif ou au stop ATR
+SENS_BT = {"retour_court_ar"}     # v8 (lot S R12) : seulement dans le sens de bt_or (EMA 576 M5)
 PAUSE_AU_CALME = {"elan_m15", "cassure_m15", "exces_m5", "exces_m1"}
 # le nom de la règle voyage dans les centimes du stop (reprise après redémarrage) ; jamais 7 aux unités (paniers)
 CODE = {n: c for n, c in zip(sorted(HYPOTHESES), (11, 22, 33, 44, 55))}
@@ -400,7 +405,7 @@ class Robot:
             nom = NOTE_DU_CODE.get(int(round(p["stop"] * 100)) % 100)
             if nom and nom not in self.ouvert:
                 self.ouvert[nom] = {"ticket": t, "sens": 1 if p["sens"] == "achat" else -1,
-                                    "sortie": (p.get("heure_serveur") or 0) + HYPOTHESES[nom][1] - 2,
+                                    "sortie": (p.get("heure_serveur") or 0) + HYPOTHESES[nom][1] * TENUE_X.get(nom, 1) - 2,
                                     "entree": p.get("prix_entree"), "profit": p.get("profit") or 0.0}
                 connus.add(t)
                 self.pont.noter(evenement="reprise", hypothese=nom, ticket=t)
@@ -458,18 +463,42 @@ class Robot:
             objectif = mil if (sens > 0 and mil > px["ask"] + spread) or (sens < 0 and mil < px["bid"] - spread) else None
             ext = max(x[2] for x in b[-2:]) + 0.5 if sens < 0 else min(x[3] for x in b[-2:]) - 0.5
             stop = round(min(ext, px["bid"] - mini) if sens > 0 else max(ext, px["ask"] + mini), ch)
+        if nom == "cassure_m15":                         # v8 : objectif +1,5 ATR jour, stop 1 ATR jour (comme la démo v31)
+            try:
+                a = bt_or.atr_jour(self.pont.bougies(self.sym, "D1", 30)[:-1])
+            except Exception:
+                a = None
+            if not a or a <= 0:
+                self.pont.noter(evenement="ouverture sautee", hypothese=nom, raison="ATR jour inconnu")
+                return None
+            ds, do = max(a, mini), max(1.5 * a, mini)    # jamais plus près que le stop minimal des autres règles
+            objectif = round(px["ask"] + do, ch) if sens > 0 else round(px["bid"] - do, ch)
+            stop = round(px["bid"] - ds, ch) if sens > 0 else round(px["ask"] + ds, ch)
         stop = coder(stop, sens, nom, ch)
         self.lots_c = self.lots_courtes()               # v3 : proportionnel au solde, à chaque trade
         if self.lots_c is None:
             return None
         r = self.pont.ouvrir(self.sym, "achat" if sens > 0 else "vente", self.lots_c, stop=stop, objectif=objectif, id=nom)
         if r.get("ok") and r.get("ticket"):
-            self.ouvert[nom] = {"ticket": r["ticket"], "sens": sens, "sortie": maintenant + HYPOTHESES[nom][1] - 2,
+            self.ouvert[nom] = {"ticket": r["ticket"], "sens": sens,
+                                "sortie": maintenant + HYPOTHESES[nom][1] * TENUE_X.get(nom, 1) - 2,
                                 "entree": r.get("prix_obtenu"), "profit": 0.0}
             self.sauver()
         self.pont.noter(evenement="ouverture", hypothese=nom, sens=sens, ok=bool(r.get("ok")), refus=r.get("refus"),
                         bid=px["bid"], ask=px["ask"], stop=stop, lots=self.lots_c, prix_obtenu=r.get("prix_obtenu"))
         return r
+
+    def sens_bt(self, bougies=None):
+        """v8 : sens de bt_or (clôture M5 fermée contre l'EMA 576 M5), 0 si inconnu (alors pas d'entrée)."""
+        try:
+            m5 = bougies.get("M5long") if bougies else self.pont.bougies(self.sym, "M5", 3000)
+            c = [x[4] for x in m5[:-1]]
+            if len(c) < bt_or.EMA_N:
+                return 0
+            e = bt_or.ema(c[-2880:], bt_or.EMA_N)
+            return 1 if c[-1] > e else (-1 if c[-1] < e else 0)
+        except Exception:
+            return 0
 
     def regime(self, maintenant, bougies=None):
         if maintenant - self.calme_vu < 900:
@@ -531,6 +560,8 @@ class Robot:
                 if len(self.pont.positions()) >= PLAFOND_COURTES:
                     continue
                 s = signal(nom, b)
+                if s and nom in SENS_BT and self.sens_bt(bougies) != s:
+                    continue                             # v8 : retour_court_ar seulement dans le sens de bt_or
                 if s:
                     self.ouvrir(nom, s, b, maintenant)
 

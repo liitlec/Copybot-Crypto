@@ -1,3 +1,51 @@
+# Avis pour Baptiste — 05/12/2026 (Lot S : alléger les règles courtes)
+
+**Réponse courte : une variante est adoptée, R12. Elle garde les 5 règles courtes et change deux d'entre elles.**
+- La cassure M15 sort à +1,5 ATR jour (objectif) ou à −1 ATR jour (stop), et tient au plus 12 h.
+- Le retour court n'entre que dans le sens de bt_or.
+
+Ce sont les deux variantes déjà suivies en démo depuis le 29/11. La v8 est **préparée sans être publiée** (essais OK). Banc `banc_lots.py`, contrat figé avant calcul : 38 variantes, 20 000 USC, 2 000 parcours de 12 mois, spread réel, placebo (même nombre d'entrées courtes retirées au hasard) et correction de Holm sur 38.
+
+| Variante | Arrêt −34 % | Compte médian 12 mois | 10e centile | Gain rejoué 08/25-08/26 | Réserve 09-11/26 | Spread ×2 | Placebo (Holm) |
+|---|---|---|---|---|---|---|---|
+| **v7 (5 règles)** | 20,0 % | 59 900 | 16 400 | +95 000 | +600 | +84 400 | — |
+| **R12 : cassure O15 + retour dans le sens** | **11,4 %** | **69 800** | **19 600** | **+105 900** | **+2 700** | **+103 300** | **0,00 → adoptée** |
+| R1 : cassure O15 seule | 13,6 % | 67 100 | 18 300 | +102 200 | +1 800 | +97 800 | 0,00 → adoptée |
+| R2 : retour dans le sens seul | 16,7 % | 63 500 | 17 700 | +99 500 | +1 200 | +89 000 | 1,00 (brut 0,24) |
+| Aucune règle courte (bt_or_plus seul) | **0,0 %** | 63 000 | 19 400 | +86 200 | +1 600 | +86 100 | 1,00 |
+| Seulement exces_m5 | 2,8 % | 63 100 | 19 400 | +87 500 | +1 600 | +86 400 | 1,00 (brut 0,55) |
+| Courtes seulement sans panier bt_or ouvert | 5,8 % | 64 100 | 19 400 | +89 500 | +2 300 | +88 400 | 1,00 (brut 0,23) |
+| Une courte à la fois | 9,6 % | 63 900 | 19 100 | +89 700 | +2 200 | +89 600 | 1,00 (brut 0,27) |
+| Seulement elan_m15 | 10,0 % | 64 300 | 19 500 | +96 000 | +2 400 | +88 300 | 1,00 (brut 0,28) |
+| Courtes seulement dans le sens de bt_or | 18,0 % | 62 800 | 17 300 | +97 700 | 0 | +95 600 | 1,00 (brut 0,39) |
+| Courtes hors budget de bt_or | 22,8 % | 61 100 | 16 300 | +90 700 | +500 | +85 800 | 1,00 |
+| v7 sans une règle (la meilleure : sans retour_court_ar) | 17,0 % | 62 500 | 17 300 | +92 600 | +1 200 | +88 700 | 1,00 (brut 0,44) |
+
+**Ce qu'il faut retenir**
+- **Couper des règles réduit le risque, mais rien ne bat le hasard.** Avec moins de courtes, l'arrêt baisse et la médiane monte un peu : de 0 % d'arrêt sans aucune courte jusqu'à environ 17-20 % avec 4 règles. Mais retirer le même nombre d'entrées au hasard fait aussi bien : aucune des 35 variantes « couper ou alléger » ne passe le placebo (p brut de 0,14 à 1). Aucune règle en particulier n'est donc à jeter. C'est la quantité de courtes qui pèse.
+- **R12 gagne sur toutes les mesures** :
+  - arrêt −8,6 points (IC 90 % −9,7 à −7,6) ;
+  - médiane +9 960 USC (IC +8 840 à +11 310) ;
+  - 10e centile +3 200 ;
+  - réserve +2 700 contre +600 ;
+  - gain avec spread doublé +103 300 contre +84 400.
+- **Limite honnête** : le placebo retire des entrées au hasard. R1 change surtout la **sortie** de la cassure, donc le placebo ne teste pas directement cette sortie. Il montre seulement qu'aucun retrait au hasard de même taille ne fait aussi bien. Dans R12, la part « retour dans le sens » (R2) ne passe pas seule (p brut 0,24). L'essentiel du gain vient de la cassure O15. R1 seule est l'option la plus prudente, à 13,6 % d'arrêt et 67 100 de médiane.
+- **Pourquoi les courtes pèsent** :
+  - Elles prennent peu de marge à bt_or : 23 renforts réduits en v7 contre 25 pour bt_or seul, aucun sauté.
+  - Elles sont peu liées à bt_or : corrélation journalière 0,16.
+  - Elles gagnent surtout les jours où bt_or gagne : +1 693 $ à 0,01 lot, contre +168 $ les jours où il perd.
+  - Elles perdent les jours sans panier bt_or fermé : −585 $.
+  - Elles n'amortissent donc pas les mauvais jours. Elles ajoutent du risque dans les parcours tirés.
+- **Démo (descriptif, échantillon minuscule)** : depuis le 29/11, la cassure O15 a fait 7 trades pour +69 $, et la cassure actuelle à 3 h 14 trades pour +97 $. Le retour dans le sens n'a pas encore de sortie notée. Le retour actuel a fait 61 trades pour −18 $.
+
+**v8 préparée, NON publiée** (`mt5_reel/robot/robot.py`, VERSION = 8 dans le code ; le fichier `robot/VERSION` reste à 7) :
+- cassure_m15 : objectif +1,5 ATR jour, stop 1 ATR jour (jamais plus près que le stop minimal), tenue au plus 12 h, reprise après redémarrage avec la même tenue ;
+- retour_court_ar : pas d'entrée si la clôture M5 est du mauvais côté de l'EMA 576 (ou si le sens est inconnu) ;
+- tout le reste de la v7 est inchangé, pause au calme comprise ;
+- essais : `essais_robot.py`, section 15 et section 4 adaptée, ESSAIS OK.
+
+Pour publier, il faut ton accord écrit, en nommant la v8 (ou une « v8 = R1 seule » si tu préfères la version prudente).
+
 # Avis pour Baptiste — 05/12/2026 (Lot R : supports et résistances, moments d'ouverture)
 
 **Réponse courte : aucune des 23 variantes n'est adoptée, on reste en v7.** Les supports et résistances ne donnent rien de solide ici. Les niveaux sont si serrés sur l'or (fractales M15/H1, veille, semaine, chiffres ronds, VWAP, EMA) qu'il y en a presque toujours un à moins de 0,15-0,2 ATR. S'en servir revient à couper ou à filtrer presque au hasard. Le placebo le confirme : avec des niveaux décalés au hasard, on obtient à peu près les mêmes résultats. Remplacer les heures fixes par des signaux en continu ne fait pas mieux non plus. Banc `banc_lotr.py` (contrat figé avant), 20 000 USC, 2 000 parcours de 12 mois, spread réel.
