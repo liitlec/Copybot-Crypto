@@ -27,6 +27,7 @@ La valeur de vendredi compte le panier acheteur encore ouvert (3 706 / 3 740 / 3
   - **Au total** : +526 sur le solde par rapport à la v7.
 - **Sortie au temps :** elle ferme à 4 h huit petits paniers qui ne partaient pas. Ils font −8 à +71 chacun, −259 au total, au lieu de les laisser finir en pertes de 1 à 3 R.
   - **Mauvais jours** : les pires (30/11, 01/12) passent de −800 / −623 à de petites coupes, et la valeur la plus basse remonte de 17 312 à 18 130.
+  - **En sens inverse** : le panier vendeur du 02/12, rouvert plus tôt, prend 3 positions et perd −701 au lieu de −250.
   - **Grand panier du 04/12** : il est intact, et même un peu plus gros (5 positions, +1 091).
   - **Écart** : +896 sur le solde par rapport à la v8 R12, et +1 422 par rapport à la v7.
 - C'est cohérent avec le lot T, mais 9 jours ne prouvent rien : la démo v32 (`bt_or_plus_temps_opt`) est là pour ça.
