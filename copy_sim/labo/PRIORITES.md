@@ -1426,3 +1426,18 @@ SORTIE_TEMPS = (4, 0.25) : à 4 h, panier bt_or_plus entier fermé si le meilleu
 depuis la 1re entrée ; une seule vérification ; panier passé de plus de 4 h 15 (installation, coupure, week-end) pas
 jugé. Essais OK, pont 17/17. Réserves connues (lot T) : surface 4 h / 8 h / 12 h irrégulière, rejeu H1 non
 confirmant. La démo v32 (bt_or_plus_temps_opt) continue en parallèle pour comparer.
+
+## 05/12 12 h 30 — Lot U : sortie au temps « en positif » (demande écrite de Baptiste)
+Baptiste : « quand on se rapproche du temps, on attend que ce soit en positif, même un peu, et on coupe ». Base v9
+(R12 + sortie au temps 4 h / 0,25 ATR, budget 1/3). Contrat figé avant calcul. Pour les paniers qui échouent au test
+des 4 h (meilleur prix < 1re entrée + 0,25 ATR) :
+U1 **fenêtre avant** : à partir de 3 h / 3 h 30, fermer dès que le panier est ≥ +spread (≥ 0 net) ; à 4 h, s'il est
+   encore négatif, fermer quand même (= v9).
+U2 **attente après** : à 4 h, si le panier est négatif, attendre jusqu'à +1 / +2 / +4 h qu'il revienne ≥ 0 net (ou
+   ≥ +0,05 ATR), puis fermer ; à la fin de l'attente, fermer quoi qu'il arrive ; stop et renforts inchangés pendant
+   l'attente (un panier qui atteint +0,25 ATR pendant l'attente est gardé, ou fermé au positif : les deux).
+U3 **seuil positif** : comme v9, mais fermer seulement si ≥ 0 net ; sinon laisser le stop suiveur faire (aucune coupe
+   en négatif).
+Mesures habituelles : arrêt, médiane, 10e centile, rejeu, réserve, spread ×2, placebo (même nombre de paniers
+gardés/fermés au hasard au même âge), Holm ; part des paniers fermés ≥ 0 et perte moyenne des autres ; rejeu des
+paniers réels 26/11 → 4/12. Tableau court en tête d'AVIS.md. Préparer une v10 SANS la publier.
