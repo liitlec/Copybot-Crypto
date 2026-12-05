@@ -504,7 +504,7 @@ for f in ("etat_bt_v7.json", "etat_robot_v7.json", robot.FICHIER_SOMMET_ROBOT):
         os.remove(f)
 # 15) v8 (lot S, R12) : cassure_m15 sort à +1,5 ATR jour (objectif) / 1 ATR jour (stop), tenue 4 x 3 h ;
 #     retour_court_ar seulement dans le sens de bt_or ; les autres règles inchangées.
-assert robot.VERSION == 8 and robot.TENUE_X == {"cassure_m15": 4} and robot.SENS_BT == {"retour_court_ar"}
+assert robot.VERSION == 9 and robot.TENUE_X == {"cassure_m15": 4} and robot.SENS_BT == {"retour_court_ar"}
 class FauxPontS(FauxPontC):
     def __init__(self, d1, m5):
         super().__init__(); self.d1, self.m5, self.ordres = d1, m5, []
@@ -553,7 +553,7 @@ for f in ("etat_robot_v8.json", robot.FICHIER_SOMMET_ROBOT):
         os.remove(f)
 
 # 16) v8 (lot T, T1_x25_N4) : sortie au temps de bt_or_plus : à 4 h, panier fermé s'il n'a pas fait +0,25 ATR
-assert robot.SORTIE_TEMPS is None and bt_or.PanierBT(FauxPontC(), fichier="etat_t.json").sortie_temps is None
+assert robot.SORTIE_TEMPS == (4, 0.25) and bt_or.PanierBT(FauxPontC(), fichier="etat_t.json").sortie_temps is None
 def panier_t(meilleur_plus, h_check, m_check=5):
     if os.path.exists("etat_t.json"):
         os.remove("etat_t.json")

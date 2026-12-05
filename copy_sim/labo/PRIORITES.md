@@ -1420,3 +1420,9 @@ essais OK, pont 17/17 ; VERSION = 8 publié par la session principale.
    - (c) v8 + sortie au temps 19 165 / 20 136.
 
    Descriptif sur 9 jours. Détail : AVIS.md, donnees/rejeu_reel.json.
+
+## 05/12 12 h 10 — v9 publiée en réel : v8 + sortie au temps (accord écrit de Baptiste « Ajoute la directement je pense »)
+SORTIE_TEMPS = (4, 0.25) : à 4 h, panier bt_or_plus entier fermé si le meilleur prix n'a pas fait +0,25 ATR jour
+depuis la 1re entrée ; une seule vérification ; panier passé de plus de 4 h 15 (installation, coupure, week-end) pas
+jugé. Essais OK, pont 17/17. Réserves connues (lot T) : surface 4 h / 8 h / 12 h irrégulière, rejeu H1 non
+confirmant. La démo v32 (bt_or_plus_temps_opt) continue en parallèle pour comparer.

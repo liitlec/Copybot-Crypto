@@ -1,4 +1,5 @@
-"""Robot RÉEL du labo (compte STARTRADER cent). Version 8 (05/12/2026, accord écrit de Baptiste « Installe la v8 R12 et mets
+"""Robot RÉEL du labo (compte STARTRADER cent). Version 9 (05/12/2026, accord écrit de Baptiste « Ajoute la directement » :
+v8 + sortie au temps de bt_or_plus, 4 h / +0,25 ATR jour, lot T T1_x25_N4). Version 8 (05/12/2026, accord écrit de Baptiste « Installe la v8 R12 et mets
 sortie au temps en démo » : R12 publiée, sortie au temps COUPÉE en réel, SORTIE_TEMPS = None) : cassure_m15 sort à +1,5 ATR jour (objectif) ou à 1 ATR jour (stop), tenue au plus
 4 x 3 h = 12 h (banc_lotn_courtes « O15 ») ; retour_court_ar n'entre que dans le sens de bt_or (clôture M5 contre
 l'EMA 576 M5, lot N « F ») ; bt_or_plus : sortie au temps (lot T, T1_x25_N4) : à 4 h, panier entier fermé
@@ -32,7 +33,7 @@ import time
 
 import bt_or
 
-VERSION = 8
+VERSION = 9
 SOLDE_REF = 20000.0                # USC : à ce solde, base 0,05 et règles courtes 0,01
 FICHIER_ETAT = "etat_robot.json"
 PAUSE = 1.0
@@ -53,7 +54,7 @@ HYPOTHESES = {
 TENUE_X = {"cassure_m15": 4}     # v8 (lot S R12) : tenue au plus 4 x 3 h, sortie à l'objectif ou au stop ATR
 SENS_BT = {"retour_court_ar"}
 SENS_BT_NOTE = "v8 (lot S R12) : retour_court_ar seulement dans le sens de bt_or (EMA 576 M5)"
-SORTIE_TEMPS = None               # v8 publiée = R12 seule (accord de Baptiste 05/12) ; (4, 0.25) = sortie au temps du lot T, suivie en démo
+SORTIE_TEMPS = (4, 0.25)          # v9 (05/12, accord écrit de Baptiste « Ajoute-la directement ») : sortie au temps du lot T
 PAUSE_AU_CALME = {"elan_m15", "cassure_m15", "exces_m5", "exces_m1"}
 # le nom de la règle voyage dans les centimes du stop (reprise après redémarrage) ; jamais 7 aux unités (paniers)
 CODE = {n: c for n, c in zip(sorted(HYPOTHESES), (11, 22, 33, 44, 55))}
