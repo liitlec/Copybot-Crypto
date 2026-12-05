@@ -1,3 +1,70 @@
+# Avis pour Baptiste — 05/12/2026 (Lot T : « teste tout »)
+
+**Réponse courte : deux pistes sont adoptées.**
+- **La sortie au temps (T1)** ferme le panier à 4 h s'il n'a pas fait +0,25 ATR.
+- **Le jeu de règles courtes R12 du lot S**, à budget 1/3 ou 0,4.
+
+Ensemble (T8), elles font nettement mieux que tout ce qu'on a testé jusqu'ici. La v8 est **préparée, NON publiée** : R12 + sortie au temps, budget 1/3. Il y a cependant **deux réserves sérieuses sur la sortie au temps**, détaillées sous le tableau. Banc `banc_lott.py` + `banc_lott_suite.py` (contrats figés avant), 20 000 USC, 2 000 parcours de 12 mois, placebo (200 tirages) et correction de Holm sur 32.
+
+| Variante | Arrêt −34 % | Compte médian 12 mois | 10e centile | Rejeu 08/25-08/26 | Réserve 09-11/26 | Spread ×2 | Verdict |
+|---|---|---|---|---|---|---|---|
+| **v7** | 20,0 % | 59 900 | 16 400 | +95 000 | +600 | +84 400 | — |
+| **T1 : sortie à 4 h si < +0,25 ATR** | **11,8 %** | **79 400** | **20 400** | **+108 400** | **+2 400** | **+102 200** | **adoptée (Holm 0,00)** |
+| T1 : 12 h / 0,25 ATR | 11,0 % | 67 800 | 19 900 | +97 200 | +2 500 | +85 900 | non (Holm 1, brut 0,07) |
+| T1 : 8 h / 0,25 ATR | 22,8 % | 57 200 | 15 800 | +93 700 | +2 900 | +87 100 | non |
+| T1 : 4 h / 0,5 ATR | 15,0 % | 34 900 | 16 700 | +33 300 | −700 | +27 400 | non |
+| T1R : 1er renfort à 0,5 ATR | 19,8 % | 58 100 | 15 900 | +83 000 | −4 300 | +71 600 | non |
+| T3 : vendeurs à moitié (A50) | 13,4 % | 63 000 | 16 800 | +85 100 | −4 200 | +82 400 | non (réserve, Holm 1) |
+| T3 : vendeurs seulement si double tendance baissière (AM) | 18,4 % | 60 400 | 16 000 | +87 400 | −900 | +83 400 | non (Holm 1) |
+| T3 : pas de vendeurs (A0) | 20,0 % | 52 000 | 15 200 | +80 000 | −7 000 | +76 300 | non |
+| T6 : fermer le vendredi soir (≤ 3 positions) | 15,0 % | 56 000 | 18 500 | +58 200 | +1 900 | +55 900 | non (Holm 1) |
+| T6 : fermer avant emploi / inflation / Fed (≤ 3 positions) | 18,2 % | 58 700 | 16 700 | +87 600 | +700 | +83 500 | non (Holm 1) |
+| T6 : pas d'ouverture 1 h avant une annonce | 21,4 % | 57 600 | 16 300 | +84 600 | +600 | +80 700 | non |
+| T7 : retirer 25 % du gain chaque mois (compte + retiré) | 18,0 % | 59 100 | — | — | — | — | descriptif |
+| T5 : R12, budget 1/3 (= lot S) | 11,4 % | 69 800 | 19 600 | +105 900 | +2 700 | +103 300 | adoptée |
+| T5 : R12, budget 0,4 | 17,9 % | 71 800 | 17 600 | +111 000 | +2 800 | +107 700 | adoptée |
+| T5 : R12, budget 1/2 | 26,9 % | 73 500 | 16 200 | +110 000 | +2 800 | +106 900 | non (arrêt) |
+| **T8 : T1 + R12 + budget 0,4** | **9,0 %** | **93 100** | **24 800** | **+125 600** | **+5 200** | **+120 200** | **adoptée** |
+| **T8 avec budget 1/3 (= v8 préparée)** | **5,5 %** | **89 200** | **29 100** | **+125 700** | **+5 200** | **+120 000** | adoptée (info) |
+
+**Ce qu'il faut retenir**
+- **La sortie au temps (T1, 4 h, 0,25 ATR) est la plus forte piste testée depuis des semaines.**
+  - Elle est seule à passer le placebo : aucune des 200 fermetures au hasard, au même âge et en même nombre, ne fait aussi bien (Holm 0,00).
+  - Elle coupe tôt les paniers qui ne partent pas, soit environ 37 % des paniers, ceux qui sont « stoppés au départ » selon le lot R. Elle libère ainsi la place et le budget pour le panier suivant.
+  - Elle ferme 451 paniers sur l'historique principal.
+- **Réserve 1, le réglage est fragile.** 4 h marche, 12 h un peu, 8 h pas du tout (22,8 % d'arrêt), et 0,5 ATR est mauvais partout. Une vraie règle donnerait une surface plus régulière. Ce trou à 8 h me gêne.
+- **Réserve 2, les bougies H1 ne confirment pas.** J'ai rejoué bt_or seul, sans les règles courtes, sur H1 depuis 08/2022 (descriptif) :
+  - 2022-24 : −6 400 avec T1 contre −5 200 en v7 ;
+  - 2025-26 : +66 600 contre +72 600 ;
+  - la pire baisse 2025-26 passe de −22,5 % à −29,3 %.
+
+  Le H1 est grossier (vérification une fois par heure, entrées décalées). Ça ne réfute pas le résultat M5, mais ça ne le confirme pas non plus.
+- **Budget 0,4 ou 1/3 ?** Avec la sortie au temps, 0,4 gagne +3 900 de médiane, mais l'arrêt passe de 5,5 % à 9,0 % et le 10e centile perd 4 300. Je conseille 1/3.
+- **Vendeurs (T3).** Couper ou réduire les vendeurs aide en 2022-24 sur H1 (A0 : +2 500 contre −5 200). Mais sur 2025-26 M5, la réserve devient négative et le placebo ne passe pas : rien d'adopté. AM fait le meilleur 2025-26 H1 (+78 500), à garder en tête.
+- **Vendredi, annonces, retraits (T6, T7)** : rien n'aide. Retirer une part du gain réduit simplement le compte d'autant.
+
+**Tes vrais paniers du 26/11 au 04/12** (bougies du courtier, descriptif) :
+- v7 : −9,0 R sur 7 paniers ;
+- avec la sortie au temps : −4,0 R sur 13 paniers. Les paniers achat du 27/11 à 15 h et du 04/12 à 7 h sont coupés tôt et re-ouverts plus loin ;
+- sans les vendeurs (T3) : −1,7 R ;
+- vendredi et annonces : identique à la v7.
+
+**v8 préparée, NON publiée** (`mt5_reel/robot`, VERSION = 8 dans le code ; `robot/VERSION` reste à 7) :
+- R12 du lot S ;
+- sortie au temps de bt_or_plus : à la 1re bougie M5 fermée où le panier a 4 h, panier entier fermé si (meilleur prix − 1re entrée) < 0,25 ATR jour ;
+- un panier passé de plus de 15 min l'heure de vérification (installation, coupure) n'est pas jugé ;
+- `SORTIE_TEMPS = None` coupe la sortie au temps et redonne « v8 = R12 seule » ;
+- budget 1/3 ;
+- essais : sections 15 et 16, ESSAIS OK.
+
+**Mon avis** :
+- Publier **R12** sans hésiter, c'est la partie la plus solide.
+- Pour la **sortie au temps**, deux choix :
+  - la publier avec R12, en connaissant les deux réserves : c'est le chiffre le plus fort, et elle est suivie en direct ;
+  - ou d'abord la faire tourner une à deux semaines en démo, dans une variante à créer, puis l'ajouter.
+
+Pour publier, il faut ton accord écrit, en nommant la version : « v8 = R12 + sortie au temps » ou « v8 = R12 seule ».
+
 # Avis pour Baptiste — 05/12/2026 (Lot S : alléger les règles courtes)
 
 **Réponse courte : une variante est adoptée, R12. Elle garde les 5 règles courtes et change deux d'entre elles.**

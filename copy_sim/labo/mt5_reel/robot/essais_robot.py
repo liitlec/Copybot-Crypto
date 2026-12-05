@@ -552,6 +552,35 @@ for f in ("etat_robot_v8.json", robot.FICHIER_SOMMET_ROBOT):
     if os.path.exists(f):
         os.remove(f)
 
+# 16) v8 (lot T, T1_x25_N4) : sortie au temps de bt_or_plus : à 4 h, panier fermé s'il n'a pas fait +0,25 ATR
+assert robot.SORTIE_TEMPS == (4, 0.25) and bt_or.PanierBT(FauxPontC(), fichier="etat_t.json").sortie_temps is None
+def panier_t(meilleur_plus, h_check, m_check=5):
+    if os.path.exists("etat_t.json"):
+        os.remove("etat_t.json")
+    ft = FauxPontC(); ft.lm = 0.25
+    bt = bt_or.PanierBT(ft, fichier="etat_t.json", symbole="XAUUSD.c", nom="bt_or_plus", lots=0.05, taille=1.0,
+                        max_pos=5, croissant=True, protege=True)
+    bt.sortie_temps = (4, 0.25)
+    bt.bougie(m5_jusqua(8, 0, 4000.0), d1, True)                 # ATR jour 60 : seuil 15 $
+    assert list(bt.paniers) == ["1"] and len(ft.pos) == 1
+    bt.paniers["1"]["meilleur"] = 4000.2 + meilleur_plus           # 1re entrée 4000,2 (ask)
+    bt.bougie(m5_jusqua(11, 55, 4000.0), d1, True)                 # 3 h 55 : pas encore
+    assert list(bt.paniers) == ["1"] and not bt.paniers["1"].get("tchk")
+    bt.bougie(m5_jusqua(h_check, m_check, 4000.0), d1, True)
+    return bt, ft
+bt, ft = panier_t(10.0, 12)                                       # +10 $ < 15 $ : fermé à 12 h 05, une fois
+assert not bt.paniers and not ft.pos and ft.notes[-2]["evenement"] == "sortie au temps", ft.notes[-2:]
+assert "temps" in ft.notes[-1]["raison"] and ft.notes[-2]["progres_atr"] == round(10.0 / 60, 3)
+bt, ft = panier_t(16.0, 12)                                       # +16 $ >= 15 $ : gardé, plus jamais jugé
+assert list(bt.paniers) == ["1"] and bt.paniers["1"]["tchk"] and ft.pos
+bt.paniers["1"]["meilleur"] = 4000.2
+bt.bougie(m5_jusqua(13, 0, 4000.0), d1, True); assert list(bt.paniers) == ["1"]
+bt, ft = panier_t(0.0, 13, 0)                                     # 5 h (après une coupure) : pas jugé, gardé
+assert list(bt.paniers) == ["1"] and bt.paniers["1"]["tchk"]
+for f in ("etat_t.json",):
+    if os.path.exists(f):
+        os.remove(f)
+
 for f in ("etat_robot.json", "etat_bt_plus.json", "sommet_reel.json", "garde_essai.json", "journal_essai.jsonl",
           pont_reel.FICHIER_AUTORISATION):
     if os.path.exists(f):

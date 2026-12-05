@@ -1393,3 +1393,8 @@ ET 2022-24 pour tout ce qui touche au sens ; 2 000 parcours de 12 mois sur 20 00
    (médiane, 10e centile) + compte restant + arrêt.
 8. **Combinaison** des gagnants de 1-7.
 Tableau court en tête d'AVIS.md. Préparer une v8 SANS la publier.
+**FAIT 05/12 (labo, lot T)** : adoptées : T1_x25_N4 (sortie à 4 h si < +0,25 ATR : arrêt 11,8 %, médiane 79 400,
+Holm 0,00) ; T5 R12 budget 1/3 et 0,4. T8 (T1 + R12 + 0,4) : arrêt 9,0 %, médiane 93 100 ; avec 1/3 : 5,5 %, 89 200,
+10e centile 29 100, réserve +5 200, spread ×2 +120 000. Réserves : surface T1 irrégulière (8 h mauvais) et rejeu H1
+défavorable (descriptif). T3, T6, T7, T1R : rien. v8 = R12 + sortie au temps + budget 1/3 préparée NON publiée
+(SORTIE_TEMPS = None -> R12 seule), essais OK. Détail : AVIS.md, donnees/lott.csv, lott_t8.csv, lott_paniers_reels.csv.
