@@ -14736,3 +14736,13 @@
 {"heure": "2026-12-05T02:09:10Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: PermissionError: [WinError 5] Accès refusé: ", "suite": 1}
 {"heure": "2026-12-05T06:05:04Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: PermissionError: [WinError 5] Accès refusé: ", "suite": 1}
 {"heure": "2026-12-05T08:14:24Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: PermissionError: [WinError 5] Accès refusé: ", "suite": 1}
+{"heure": "2026-12-05T10:36:34Z", "type": "lanceur", "evenement": "arrete", "version": 31, "raison": "nouvelle version"}
+{"heure": "2026-12-05T10:36:34Z", "type": "lanceur", "evenement": "installee", "version": 32}
+{"heure": "2026-12-05T10:36:34Z", "type": "lanceur", "evenement": "demarre", "version": 32}
+{"heure": "2026-12-05T10:36:35Z", "type": "note", "evenement": "demarrage", "version": 32, "hypotheses": ["cassure_m15", "ecart_midi_m5", "elan_m1", "elan_m15", "exces_m1", "exces_m5", "fcassure_m1", "hasard_m1", "retour_court_ar", "retour_m1", "retour_strict_ar"], "lots": 0.01, "repris": []}
+{"heure": "2026-12-05T10:36:36Z", "type": "note", "evenement": "reprise", "hypothese": "cassure_m15_o15_opt", "ticket": 545405554, "stop": 3644.26}
+{"heure": "2026-12-05T10:36:36Z", "type": "note", "evenement": "reprise", "hypothese": "cassure_m15", "ticket": 545579005, "stop": 3737.0}
+{"heure": "2026-12-05T10:36:36Z", "type": "note", "evenement": "reprise", "hypothese": "elan_m15", "ticket": 545723379, "stop": 3738.04}
+{"heure": "2026-12-05T10:36:36Z", "type": "note", "evenement": "reprise", "hypothese": "bt_or_plus_opt", "sens": 1, "positions": 4, "tickets": [545076424, 545361672, 545452090, 545586603], "meilleur": 3795.52, "distance_stop": 73.09}
+{"heure": "2026-12-05T10:36:36Z", "type": "note", "evenement": "reprise", "hypothese": "bt_or", "sens": 1, "positions": 3, "tickets": [545076405, 545361664, 545451996], "meilleur": 3795.52, "distance_stop": 73.09}
+{"heure": "2026-12-05T10:36:36Z", "type": "note", "evenement": "protection", "hypothese": "bt_or_plus_opt", "sens": 1, "palier_R": 0, "point_mort": true, "niveau_sortie": 3764.35, "positions": 4}
