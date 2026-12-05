@@ -553,7 +553,7 @@ for f in ("etat_robot_v8.json", robot.FICHIER_SOMMET_ROBOT):
         os.remove(f)
 
 # 16) v8 (lot T, T1_x25_N4) : sortie au temps de bt_or_plus : à 4 h, panier fermé s'il n'a pas fait +0,25 ATR
-assert robot.SORTIE_TEMPS == (4, 0.25) and bt_or.PanierBT(FauxPontC(), fichier="etat_t.json").sortie_temps is None
+assert robot.SORTIE_TEMPS is None and bt_or.PanierBT(FauxPontC(), fichier="etat_t.json").sortie_temps is None
 def panier_t(meilleur_plus, h_check, m_check=5):
     if os.path.exists("etat_t.json"):
         os.remove("etat_t.json")

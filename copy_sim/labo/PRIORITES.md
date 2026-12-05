@@ -1398,3 +1398,15 @@ Holm 0,00) ; T5 R12 budget 1/3 et 0,4. T8 (T1 + R12 + 0,4) : arrêt 9,0 %, médi
 10e centile 29 100, réserve +5 200, spread ×2 +120 000. Réserves : surface T1 irrégulière (8 h mauvais) et rejeu H1
 défavorable (descriptif). T3, T6, T7, T1R : rien. v8 = R12 + sortie au temps + budget 1/3 préparée NON publiée
 (SORTIE_TEMPS = None -> R12 seule), essais OK. Détail : AVIS.md, donnees/lott.csv, lott_t8.csv, lott_paniers_reels.csv.
+
+## 05/12 11 h 20 — v8 publiée en réel (R12 seule) ; sortie au temps en démo ; rejeu (demande écrite de Baptiste)
+Baptiste : « Installe la v8 R12 et mets sortie au temps en démo, puis rejoue depuis le début du réel ce que ça
+aurait donné les deux ». Réel : v8 = R12 (cassure O15 + retour dans le sens), SORTIE_TEMPS = None, budget 1/3 ;
+essais OK, pont 17/17 ; VERSION = 8 publié par la session principale.
+À faire (labo) :
+1. **Démo** : variante `bt_or_plus_temps_opt` = bt_or_plus avec sortie au temps (4 h, +0,25 ATR jour), hors totaux,
+   compte virtuel séparé comme les autres `_opt` ; nouvelle VERSION démo, essais patients OK.
+2. **Rejeu réel 25/11 22 h → maintenant** sur les bougies du courtier (xau_m5_dec ; redemander au pont démo si besoin
+   jusqu'au 4/12 22 h UTC), en USC sur le compte réel (solde de départ 20 000, budget 1/3, mise selon le solde) :
+   (a) v7 telle que jouée, (b) v8 R12, (c) v8 R12 + sortie au temps. Par jour : solde, valeur ; par panier bt_or et
+   par règle courte ; comparer (a) au réel pour valider le rejeu. Tableau court en tête d'AVIS.md.
