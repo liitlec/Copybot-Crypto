@@ -22,7 +22,7 @@ import encaisse
 
 NOM_PARI_T = pari_tendance.NOM
 
-VERSION = 31
+VERSION = 32
 SYMBOLE = "XAUUSD"
 LOTS = 0.01
 SPREAD_MAX = 0.60          # en dollars : pas d'ouverture si le spread depasse (normal ~0,19)
@@ -238,6 +238,14 @@ class Robot:
         self.btp = bt_or.PanierBT(pont, fichier="etat_bt_plus.json", nom="bt_or_plus_opt", max_pos=5, croissant=True,
                                   protege=True)      # v30 (27/11) : sortie point mort + paliers +2/+4 R, comme le réel v4
         self.bts = bt_or.PanierBT(pont, fichier="etat_bt_serre.json", nom="bt_or_serre_opt", serre=(3.0, 0.5))
+        # v32 (05/12, accord écrit de Baptiste « mets sortie au temps en démo », PRIORITES 05/12 11 h 20) :
+        # bt_or_plus_temps_opt = bt_or_plus_opt (mêmes entrées, pyramide 1-5, sortie protégée) + sortie au temps du lot T
+        # (à 4 h, panier fermé s'il n'a pas fait +0,25 ATR jour). Ses propres positions (0,01 lot x niveau), stop marqué 47,
+        # cumul de R séparé, hors totaux. REGLE D'ARRET (écrite avant) : celle de bt_or (-20 R, ou moyenne < -0,3 R après
+        # 40 paniers).
+        self.btq = bt_or.PanierBT(pont, fichier="etat_bt_temps.json", nom="bt_or_plus_temps_opt", max_pos=5,
+                                  croissant=True, protege=True)
+        self.btq.plus, self.btq.sortie_temps = bt_or.MARQUE_TEMPS, (4, 0.25)
         self.btt = pari_tendance.PanierPari(pont)       # v23 : pari_tendance_opt, compte virtuel separe, hors totaux
         self.btt.retire = NOM_PARI_T in RETIRES        # v27 : arrete (paniers ouverts suivis jusqu'a leur sortie)
         self.bta = bt_or.PanierBT(pont, fichier="etat_bt_achat.json", nom="achat_or_pyr_opt", sens_force=1)   # v25
@@ -286,7 +294,7 @@ class Robot:
     def reconcilier(self):
         """Aligne la memoire sur le compte : note les stops touches, ferme les positions orphelines."""
         ps = {p["ticket"]: p for p in self.pont.positions()}
-        connus = set(self.bt.tickets()) | set(self.btp.tickets()) | set(self.bts.tickets()) | set(self.btt.tickets()) | set(self.gpt.tickets()) | set(self.bta.tickets())   # paniers bt_or et bt_or_plus_opt : bt_or.py
+        connus = set(self.bt.tickets()) | set(self.btp.tickets()) | set(self.bts.tickets()) | set(self.btt.tickets()) | set(self.gpt.tickets()) | set(self.bta.tickets()) | set(self.btq.tickets())   # paniers bt_or et bt_or_plus_opt : bt_or.py
         for c in self.crypto:
             connus.update(c.tickets())
         connus.update(self.rebond.tickets())            # v15 : la position de rebond_nas_opt n'est pas a repli_ind
@@ -322,6 +330,8 @@ class Robot:
                 connus.update(self.btt.tickets())
                 self.bta.adopter({t: p for t, p in inconnus.items() if t not in connus}, m5[:-1], d1[:-1])   # v25 : 17
                 connus.update(self.bta.tickets())
+                self.btq.adopter({t: p for t, p in inconnus.items() if t not in connus}, m5[:-1], d1[:-1])   # v32 : 47
+                connus.update(self.btq.tickets())
                 self.btp.adopter({t: p for t, p in inconnus.items() if t not in connus}, m5[:-1], d1[:-1])   # v21 : 97
                 connus.update(self.btp.tickets())
                 self.bts.adopter({t: p for t, p in inconnus.items() if t not in connus}, m5[:-1], d1[:-1])   # v22 : 77
@@ -329,7 +339,7 @@ class Robot:
                 self.bt.adopter({t: p for t, p in inconnus.items() if t not in connus}, m5[:-1], d1[:-1])
                 connus.update(self.bt.tickets())
             else:                                       # bougies absentes : on ne ferme pas ce qui ressemble a un panier
-                connus.update(t for t, p in inconnus.items() if self.bt.candidat(p) or self.btp.candidat(p) or self.bts.candidat(p) or self.btt.candidat(p) or self.bta.candidat(p))
+                connus.update(t for t, p in inconnus.items() if self.bt.candidat(p) or self.btp.candidat(p) or self.bts.candidat(p) or self.btt.candidat(p) or self.bta.candidat(p) or self.btq.candidat(p))
         for c in self.crypto:                           # paniers bt_crypto repris de la meme facon
             inc = {t: p for t, p in ps.items() if t not in connus and p.get("symbole") == c.symbole and p.get("stop")}
             if not inc:
@@ -571,6 +581,7 @@ class Robot:
         self.bts.surveiller(ps, px)
         self.btt.surveiller(ps, px)
         self.bta.surveiller(ps, px)
+        self.btq.surveiller(ps, px)
         self.tour_gpt(ps, bougies, bool(self.pont.compte().get("ordres_autorises")) and not self.pont.garde_fou().get("ouvertures_bloquees"))
         permis = bool(self.pont.compte().get("ordres_autorises")) and not self.pont.garde_fou().get("ouvertures_bloquees")
         ok = lambda nom: permis and nom not in RETIRES  # v28 : module retire -> sorties seulement
@@ -613,6 +624,7 @@ class Robot:
                     self.bts.bougie(long5[:-1], d1[:-1], 0 <= px["ask"] - px["bid"] <= SPREAD_MAX)
                     self.btt.bougie(long5[:-1], d1[:-1], 0 <= px["ask"] - px["bid"] <= SPREAD_MAX)
                     self.bta.bougie(long5[:-1], d1[:-1], 0 <= px["ask"] - px["bid"] <= SPREAD_MAX)
+                    self.btq.bougie(long5[:-1], d1[:-1], 0 <= px["ask"] - px["bid"] <= SPREAD_MAX)
             for nom, hyp in HYPOTHESES.items():
                 if hyp[0] != periode or nom in self.ouvert or nom in ETEINTES:
                     continue

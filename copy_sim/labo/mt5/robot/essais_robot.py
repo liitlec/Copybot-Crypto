@@ -104,7 +104,7 @@ r.tour({"M1": m1b, "M5": m5b, "M15": m15b})
 assert len(faux_mt5.ordres_recus) == n, "pas de double ouverture sur la meme bougie"
 # v31 : variantes du lot N (hors totaux) : cassure_m15_o15_opt (objectif +1,5 ATR, stop 1 ATR, 12 h) et
 # retour_court_ar_sens_opt (seulement dans le sens de bt_or) ; codes stables, reprise par le code du stop
-assert robot.VERSION == 31 and set(robot.OPT_NOUVEAUX) <= set(robot.CODE)
+assert robot.VERSION >= 31 and set(robot.OPT_NOUVEAUX) <= set(robot.CODE)
 assert len(set(robot.CODE.values())) == len(robot.CODE) and robot.CODE["cassure_m15_opt"] == 25
 if "cassure_m15" in r.ouvert:
     assert "cassure_m15_o15_opt" in r.ouvert, sorted(r.ouvert)
@@ -1222,6 +1222,51 @@ fv30.pos[1] = {"ticket": 1, "sens": "achat", "prix_entree": 4000.0, "stop": 3950
 b30.surveiller({1: fv30.pos[1]}, {"bid": 4049.0, "ask": 4049.2})
 assert "1" not in b30.paniers, "palier +2 R : sortie sous 4050 (avant : 4040)"
 for f in ("etat_v30_essai.json", "etat_b30_essai.json"):
+    if os.path.exists(f):
+        os.remove(f)
+# v32 (05/12) : bt_or_plus_temps_opt = bt_or_plus_opt + sortie au temps (4 h, +0,25 ATR), stop marqué 47, hors totaux
+assert robot.VERSION >= 32 and bt_or.MARQUE_TEMPS == 47 and 47 in bt_or.CODES_RESERVES
+for f in ("etat_v32_essai.json",):
+    if os.path.exists(f):
+        os.remove(f)
+r32 = robot.Robot(pont, fichier="etat_v32_essai.json")
+assert r32.btq.nom == "bt_or_plus_temps_opt" and r32.btq.plus == 47 and r32.btq.sortie_temps == (4, 0.25)
+assert r32.btq.protege and r32.btq.croissant and r32.btq.max_pos == 5 and r32.btp.sortie_temps is None
+assert r32.bt.sortie_temps is None and r32.btq.fichier != r32.btp.fichier
+assert bt_or.marquer(4000.0, 2) % 1 and round(bt_or.marquer(4000.47, 2) * 100) % 100 != 47, "les autres évitent 47"
+d1t = [[i * 86400, 4000, 4030, 3970, 4000, 1, 20] for i in range(29)]   # ATR 60
+class FauxPontT(FauxPont):
+    def ouvrir(self, s, sens, lots, stop, objectif=None, id="robot"):
+        assert id.startswith("bt_or_plus_temps_opt_") and round(stop * 100) % 100 == 47, (id, stop)
+        self.n += 1
+        e = self.bid + 0.2 if sens == "achat" else self.bid
+        self.pos[self.n] = {"ticket": self.n, "sens": sens, "prix_entree": e, "stop": stop, "profit": 0.0, "id": id,
+                            "symbole": bt_or.SYMBOLE, "lots": lots}
+        return {"ok": True, "ticket": self.n, "prix_obtenu": e}
+def panier32(plus, h, m=5):
+    if os.path.exists("etat_t32_essai.json"):
+        os.remove("etat_t32_essai.json")
+    ft = FauxPontT()
+    b = bt_or.PanierBT(ft, fichier="etat_t32_essai.json", nom="bt_or_plus_temps_opt", max_pos=5, croissant=True, protege=True)
+    b.plus, b.sortie_temps = bt_or.MARQUE_TEMPS, (4, 0.25)
+    b.bougie(m5_jusqua(8, 0, 4000.0), d1t, True)                    # ATR 60 : seuil +15 $
+    assert list(b.paniers) == ["1"] and len(ft.pos) == 1
+    b.paniers["1"]["meilleur"] = 4000.2 + plus
+    b.bougie(m5_jusqua(11, 55, 4000.0), d1t, True)
+    assert list(b.paniers) == ["1"]
+    b.bougie(m5_jusqua(h, m, 4000.0), d1t, True)
+    return b, ft
+b, ft = panier32(10.0, 12)
+assert not b.paniers and not ft.pos and b.n_paniers == 1 and any(n.get("evenement") == "sortie au temps" for n in ft.notes)
+assert [n for n in ft.notes if n.get("evenement") == "sortie panier"][-1]["hypothese"] == "bt_or_plus_temps_opt"
+b, ft = panier32(16.0, 12)
+assert list(b.paniers) == ["1"] and b.paniers["1"]["tchk"]
+b, ft = panier32(0.0, 13, 0)                                        # passé 4 h 15 : pas jugé
+assert list(b.paniers) == ["1"] and b.paniers["1"]["tchk"]
+# reprise : un panier marqué 47 revient à bt_or_plus_temps_opt, pas à bt_or_plus_opt
+p47 = {"ticket": 9, "sens": "achat", "prix_entree": 4000.2, "stop": 3950.47, "symbole": bt_or.SYMBOLE, "prix_actuel": 4000.0}
+assert r32.btq.candidat(p47, d1t) and not r32.btp.candidat(p47, d1t) and not r32.bt.candidat(p47, d1t)
+for f in ("etat_v32_essai.json", "etat_t32_essai.json"):
     if os.path.exists(f):
         os.remove(f)
 print("ESSAIS OK")

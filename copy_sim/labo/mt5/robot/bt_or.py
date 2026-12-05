@@ -30,7 +30,7 @@ SEUIL_ANCIEN = 0.6
 
 def marquer(prix, chiffres=2, plus=False):
     """Marque du stop de secours : centimes finissant par 7. Codes a deux chiffres reserves (v21-v22) :
-    97 = bt_or_plus_opt, 77 = bt_or_serre_opt, 57 = pari_tendance_opt (v23), 37 = gpt_pyramide_opt (v24), 17 = achat_or_pyr_opt (v25) ; les autres paniers les evitent (-0,10 $). `plus` = code ou True (97)."""
+    97 = bt_or_plus_opt, 77 = bt_or_serre_opt, 57 = pari_tendance_opt (v23), 37 = gpt_pyramide_opt (v24), 17 = achat_or_pyr_opt (v25), 47 = bt_or_plus_temps_opt (v32) ; les autres paniers les evitent (-0,10 $). `plus` = code ou True (97)."""
     v = round(prix, chiffres)
     if chiffres != 2:
         return v
@@ -47,7 +47,8 @@ MARQUE_PLUS, MARQUE_SERRE = 97, 77
 MARQUE_PARI = 57                # v23 : pari_tendance_opt (pari_tendance.py)
 MARQUE_GPT = 37                 # v24 : gpt_pyramide_opt (gpt_pyramide.py)
 MARQUE_ACHAT = 17               # v25 : achat_or_pyr_opt (toujours acheteur + pyramide)
-CODES_RESERVES = (MARQUE_PLUS, MARQUE_SERRE, MARQUE_PARI, MARQUE_GPT, MARQUE_ACHAT)
+MARQUE_TEMPS = 47               # v32 : bt_or_plus_temps_opt (bt_or_plus + sortie au temps, lot T)
+CODES_RESERVES = (MARQUE_PLUS, MARQUE_SERRE, MARQUE_PARI, MARQUE_GPT, MARQUE_ACHAT, MARQUE_TEMPS)
 
 
 def code_marque(prix):
@@ -105,6 +106,10 @@ class PanierBT:
         # +243,7 R contre bt_or +153,4 R en H1 4 ans ; surtout la hausse de l'or). Marque 17. REGLE D'ARRET : celle de
         # bt_or (-20 R ou moyenne < -0,3 R apres 40 paniers), ecrite avant le premier panier.
         self.sens_force = sens_force
+        # v32 (lot T, T1_x25_N4 ; comme le réel v8 préparé) : (N heures, x ATR) ; à la 1re bougie M5 fermée où le panier a
+        # N h, s'il n'a pas progressé de x ATR jour (meilleur prix - 1re entrée), tout le panier est fermé. None = pas de
+        # sortie au temps. Un panier qui a dépassé N h + 15 min sans être vérifié (installation, coupure) n'est pas jugé.
+        self.sortie_temps = None
         self.plus = MARQUE_PLUS if croissant else (MARQUE_SERRE if serre else (MARQUE_ACHAT if sens_force else None))
         self.symbole, self.nom, self.lots, self.taille, self.spread_rel = symbole, nom, lots, taille, spread_rel
         self.paniers = {}        # "1" / "-1" -> panier
@@ -286,12 +291,39 @@ class PanierBT:
             return True
         return False
 
+    def temps(self, heure_bougie):
+        """v32 : sortie au temps (lot T), une seule vérification par panier, à N h."""
+        n_h, x = self.sortie_temps
+        for cle in list(self.paniers):
+            p, s = self.paniers[cle], int(cle)
+            if p.get("tchk") or not p.get("debut") or heure_bougie - p["debut"] < n_h * 3600:
+                continue
+            p["tchk"] = True
+            if heure_bougie - p["debut"] >= n_h * 3600 + 900:
+                self.sauver()
+                continue
+            ps = {q["ticket"]: q for q in self.pont.positions()}
+            t0 = p["tickets"][0] if p["tickets"] else None
+            e0 = (ps.get(t0) or {}).get("prix_entree") or p.get("c0")
+            a = p["stop"] / STOP_K
+            if e0 is None or a <= 0:
+                continue
+            prog = s * (p["meilleur"] - e0)
+            if prog < x * a:
+                self.pont.noter(evenement="sortie au temps", hypothese=self.nom, sens=s, heures=n_h,
+                                progres_atr=round(prog / a, 3), seuil_atr=x, positions=len(p["tickets"]))
+                self._cloture(cle, "temps (%d h, < %.2f ATR)" % (n_h, x), ps)
+            else:
+                self.sauver()
+
     def bougie(self, m5, d1, spread_ok, chiffres=2):
         """m5, d1 : bougies FERMEES. Appele une fois par nouvelle bougie M5."""
         if not m5 or m5[-1][0] == self.vu:
             return
         self.vu = m5[-1][0]
         c = m5[-1][4]
+        if self.sortie_temps:
+            self.temps(m5[-1][0])
         for cle, p in self.paniers.items():                      # stop de secours remonte, puis ajouts
             s = int(cle)
             secours = marquer(p["meilleur"] - s * SECOURS_K * p["stop"], chiffres, self.plus)
