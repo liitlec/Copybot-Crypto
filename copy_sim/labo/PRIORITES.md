@@ -1410,3 +1410,13 @@ essais OK, pont 17/17 ; VERSION = 8 publié par la session principale.
    jusqu'au 4/12 22 h UTC), en USC sur le compte réel (solde de départ 20 000, budget 1/3, mise selon le solde) :
    (a) v7 telle que jouée, (b) v8 R12, (c) v8 R12 + sortie au temps. Par jour : solde, valeur ; par panier bt_or et
    par règle courte ; comparer (a) au réel pour valider le rejeu. Tableau court en tête d'AVIS.md.
+**FAIT 05/12 (labo)** :
+1. Démo v32 préparée : `bt_or_plus_temps_opt`, stop marqué 47, hors totaux, essais OK. VERSION démo laissée à 31 : la publication revient à la session principale.
+2. Rejeu (`rejeu_reel.py`, vrai code du robot, courtier simulé minute par minute) depuis 20 000 USC, solde puis valeur au 04/12 :
+   - réel 18 747 / 19 660 ;
+   - (a) tel que joué 18 745 / 19 687 (rejeu validé) ;
+   - v7 seule 17 743 / 18 669 ;
+   - (b) v8 R12 18 269 / 19 229 ;
+   - (c) v8 + sortie au temps 19 165 / 20 136.
+
+   Descriptif sur 9 jours. Détail : AVIS.md, donnees/rejeu_reel.json.

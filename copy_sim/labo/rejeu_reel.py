@@ -236,8 +236,9 @@ def code_version(v, dossier, sortie_temps=None):
         txt = subprocess.run(["git", "show", "%s:copy_sim/labo/mt5_reel/robot/%s" % (COMMITS[v], f)], cwd=RACINE,
                              capture_output=True, text=True, check=True).stdout
         if f == "robot.py" and sortie_temps is not None:
-            assert "SORTIE_TEMPS = None" in txt
-            txt = txt.replace("SORTIE_TEMPS = None", "SORTIE_TEMPS = %r" % (sortie_temps,), 1)
+            import re
+            txt, n = re.subn(r"^SORTIE_TEMPS = None", "SORTIE_TEMPS = %r" % (sortie_temps,), txt, flags=re.M)
+            assert n == 1, "ligne SORTIE_TEMPS introuvable"
         open(os.path.join(dossier, f), "w", encoding="utf-8").write(txt)
 
 

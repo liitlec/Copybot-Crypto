@@ -1,3 +1,38 @@
+# Avis pour Baptiste — 05/12/2026 (rejeu du compte réel du 25/11 au 04/12 : v7, v8 R12, v8 + sortie au temps)
+
+**Réponse courte : sur tes 9 premiers jours de réel, la v8 R12 aurait fini à +480 USC au-dessus de la v7, et la sortie au temps à +1 400 USC de plus.** Le rejeu fait tourner le **vrai code** du robot, pris dans git, contre un courtier simulé minute par minute, sur les bougies or du courtier (`rejeu_reel.py`, contrat figé avant). Rejoué avec les versions réellement installées (v1 → v7), il retrouve ton compte à 2 USC près sur le solde de vendredi. C'est descriptif : 9 jours, 7 à 13 paniers, aucun verdict statistique.
+
+| Départ 20 000 USC, 25/11 22 h → 04/12 clôture | Solde vendredi | Valeur vendredi | Valeur la plus basse (fin de jour) | Paniers bt_or (USC) | Règles courtes (USC) |
+|---|---|---|---|---|---|
+| **Réel** (v1 → v7) | 18 747 | 19 660 | 17 755 | 7 : −1 404 | +243 |
+| (a) rejeu tel que joué (v1 → v7) | 18 745 | 19 687 | 17 939 | 7 : −1 164 | −90 |
+| (a7) v7 du début à la fin | 17 743 | 18 669 | 16 908 | 7 : −2 112 | −145 |
+| **(b) v8 R12** (publiée) | 18 269 | 19 229 | 17 312 | 7 : −1 619 | −111 |
+| **(c) v8 R12 + sortie au temps** | **19 165** | **20 136** | **18 130** | 13 : −910 | +75 |
+
+La valeur de vendredi compte le panier acheteur encore ouvert (3 706 / 3 740 / 3 766 / 3 789 $), le même dans tous les cas.
+
+**Ce qu'il faut retenir**
+- **Le rejeu est fiable sur l'ensemble.** (a) finit à 2 USC du solde réel et 27 USC de la valeur réelle. Le détail diffère un peu :
+  - le panier du 30/11 : 1 position et −243 au rejeu, contre 2 positions et −550 en réel ;
+  - les règles courtes : −90 au rejeu contre +243 en réel. Bougies et spreads de la démo, environ 0,20 $, contre ceux du réel.
+
+  Les écarts se compensent presque.
+- **La v7 seule aurait fait pire que ce que tu as eu.** −1 000 USC sur le solde, car le budget 1/3 et le renfort réduit gardent plus de mise dans le mauvais panier du 30/11 (3 positions, −1 183).
+- **v8 R12 :**
+  - **Retour court** : 17 trades au lieu de 68 (seulement dans le sens de bt_or), −19 contre −211.
+  - **Cassure** : 9 trades au lieu de 18 (tenue jusqu'à 12 h), +9 contre +124.
+  - **30/11** : le panier perd moins (−801 contre −1 183).
+  - **04/12** : le grand panier gagne plus (+1 017 contre +945).
+  - **Au total** : +526 sur le solde par rapport à la v7.
+- **Sortie au temps :** elle ferme à 4 h huit petits paniers qui ne partaient pas. Ils font −8 à +71 chacun, −259 au total, au lieu de les laisser finir en pertes de 1 à 3 R.
+  - **Mauvais jours** : les pires (30/11, 01/12) passent de −800 / −623 à de petites coupes, et la valeur la plus basse remonte de 17 312 à 18 130.
+  - **Grand panier du 04/12** : il est intact, et même un peu plus gros (5 positions, +1 091).
+  - **Écart** : +896 sur le solde par rapport à la v8 R12, et +1 422 par rapport à la v7.
+- C'est cohérent avec le lot T, mais 9 jours ne prouvent rien : la démo v32 (`bt_or_plus_temps_opt`) est là pour ça.
+
+Fichiers : `donnees/rejeu_reel.json` (jours, paniers, règles courtes), `donnees/rejeu_reel_<scénario>_trades.csv` (chaque trade), `donnees/rejeu_reel_sortie.txt`.
+
 # Avis pour Baptiste — 05/12/2026 (Lot T : « teste tout »)
 
 **Réponse courte : deux pistes sont adoptées.**
