@@ -1189,3 +1189,6 @@
 {"heure": "2026-12-06T23:01:03Z", "type": "note", "evenement": "sortie", "hypothese": "cassure_m15", "raison": "temps", "ticket": 325573362, "sens": 1, "entree": 3783.89, "prix_sortie": null, "profit": 6.78}
 {"heure": "2026-12-06T23:01:04Z", "type": "ordre", "ticket": 325581375, "action": "fermeture", "id": "robot", "symbole": "XAUUSD.c", "sens": "achat", "lots": 0.01, "prix_demande": 3790.95, "spread_points": 47.0, "prix_entree": 3786.29, "ok": true, "retcode": 10009, "prix_obtenu": null}
 {"heure": "2026-12-06T23:01:04Z", "type": "note", "evenement": "sortie", "hypothese": "elan_m15", "raison": "temps", "ticket": 325581375, "sens": 1, "entree": 3786.29, "prix_sortie": null, "profit": 4.38}
+{"heure": "2026-12-06T23:10:00Z", "type": "note", "evenement": "regime", "calme": false, "en_pause": []}
+{"heure": "2026-12-06T23:11:01Z", "type": "ordre", "action": "ouverture", "symbole": "XAUUSD.c", "sens": "vente", "lots": 0.01, "stop": 3811.33, "id": "exces_m1", "prix_demande": 3800.95, "spread_points": 46.0, "objectif": null, "ok": true, "retcode": 10009, "prix_obtenu": null, "ticket": 325700619}
+{"heure": "2026-12-06T23:11:01Z", "type": "note", "evenement": "ouverture", "hypothese": "exces_m1", "sens": -1, "ok": true, "refus": null, "bid": 3801.01, "ask": 3801.47, "stop": 3811.33, "lots": 0.01, "prix_obtenu": null}
