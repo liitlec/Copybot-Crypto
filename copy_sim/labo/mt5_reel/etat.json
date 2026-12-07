@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-07T14:52:43Z",
+ "ecrit": "2026-12-07T14:57:53Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 10,
   "lots_par_position": 0.25
  },
- "solde": 18698.69,
- "valeur": 18610.85,
- "marge_libre": 18520.12,
+ "solde": 18727.98,
+ "valeur": 18759.28,
+ "marge_libre": 18683.63,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3774.71,
-   "ask": 3775.11,
-   "spread_points": 40.0,
+   "bid": 3787.78,
+   "ask": 3788.2,
+   "spread_points": 42.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796662363
+   "heure_serveur": 1796662672
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "achat",
    "lots": 0.04,
    "prix_entree": 3760.75,
-   "prix_actuel": 3774.71,
+   "prix_actuel": 3787.78,
    "stop": 3700.97,
    "objectif": null,
-   "profit": 55.84,
+   "profit": 108.12,
    "ouverte_heure_serveur": 1796630701
   },
   {
@@ -45,10 +45,10 @@
    "sens": "achat",
    "lots": 0.08,
    "prix_entree": 3793.22,
-   "prix_actuel": 3774.71,
+   "prix_actuel": 3787.78,
    "stop": 3700.97,
    "objectif": null,
-   "profit": -148.08,
+   "profit": -43.52,
    "ouverte_heure_serveur": 1796638801
   },
   {
@@ -56,27 +56,27 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3762.41,
-   "prix_actuel": 3775.11,
+   "prix_actuel": 3788.2,
    "stop": 3800.22,
    "objectif": null,
-   "profit": -12.7,
+   "profit": -25.79,
    "ouverte_heure_serveur": 1796656501
   },
   {
    "symbole": "XAUUSD.c",
-   "sens": "achat",
+   "sens": "vente",
    "lots": 0.01,
-   "prix_entree": 3757.61,
-   "prix_actuel": 3774.71,
-   "stop": 3749.55,
-   "objectif": 3786.9,
-   "profit": 17.1,
-   "ouverte_heure_serveur": 1796659200
+   "prix_entree": 3782.07,
+   "prix_actuel": 3788.2,
+   "stop": 3796.33,
+   "objectif": null,
+   "profit": -6.13,
+   "ouverte_heure_serveur": 1796662440
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-07",
-  "perte_du_jour": -136.13,
+  "perte_du_jour": 13.68,
   "seuil": -983.02,
   "ouvertures_bloquees": false
  },
@@ -89,7 +89,7 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.1115,
+  "recul": -0.1044,
   "arret": false,
   "heure_arret": null
  },
