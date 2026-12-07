@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-07T07:59:07Z",
+ "ecrit": "2026-12-07T08:04:16Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -10,22 +10,22 @@
   "lots_par_position": 0.25
  },
  "solde": 18729.03,
- "valeur": 18726.28,
- "marge_libre": 18688.6,
+ "valeur": 18761.88,
+ "marge_libre": 18731.74,
  "devise": "USC",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3767.6,
-   "ask": 3768.0,
+   "bid": 3774.74,
+   "ask": 3775.14,
    "spread_points": 40.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1796637547
+   "heure_serveur": 1796637855
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3807.65,
-   "prix_actuel": 3767.6,
+   "prix_actuel": 3774.74,
    "stop": 3693.11,
    "objectif": 3978.64,
-   "profit": -40.05,
+   "profit": -32.91,
    "ouverte_heure_serveur": 1796606100
   },
   {
@@ -45,10 +45,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3755.07,
-   "prix_actuel": 3767.6,
+   "prix_actuel": 3774.74,
    "stop": 3751.55,
    "objectif": 3788.14,
-   "profit": 12.53,
+   "profit": 19.67,
    "ouverte_heure_serveur": 1796630400
   },
   {
@@ -56,10 +56,10 @@
    "sens": "achat",
    "lots": 0.04,
    "prix_entree": 3760.75,
-   "prix_actuel": 3767.6,
+   "prix_actuel": 3774.74,
    "stop": 3676.97,
    "objectif": null,
-   "profit": 27.4,
+   "profit": 55.96,
    "ouverte_heure_serveur": 1796630701
   },
   {
@@ -67,16 +67,27 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3765.37,
-   "prix_actuel": 3768.0,
+   "prix_actuel": 3775.14,
    "stop": 3810.22,
    "objectif": null,
-   "profit": -2.63,
+   "profit": -9.77,
    "ouverte_heure_serveur": 1796634901
+  },
+  {
+   "symbole": "XAUUSD.c",
+   "sens": "vente",
+   "lots": 0.01,
+   "prix_entree": 3775.04,
+   "prix_actuel": 3775.14,
+   "stop": 3783.33,
+   "objectif": null,
+   "profit": -0.1,
+   "ouverte_heure_serveur": 1796637660
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-07",
-  "perte_du_jour": -20.7,
+  "perte_du_jour": 14.9,
   "seuil": -983.02,
   "ouvertures_bloquees": false
  },
@@ -89,7 +100,7 @@
  },
  "sommet": {
   "plus_haut": 20945.21,
-  "recul": -0.1059,
+  "recul": -0.1042,
   "arret": false,
   "heure_arret": null
  },
