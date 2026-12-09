@@ -1499,3 +1499,9 @@
 {"heure": "2026-12-09T15:10:00Z", "type": "ordre", "ticket": 325758734, "action": "modification", "id": "robot", "symbole": "XAUUSD.c", "stop": 3712.97, "objectif": null, "ok": true, "retcode": 10009}
 {"heure": "2026-12-09T15:10:00Z", "type": "ordre", "ticket": 325778198, "action": "modification", "id": "robot", "symbole": "XAUUSD.c", "stop": 3712.97, "objectif": null, "ok": true, "retcode": 10009}
 {"heure": "2026-12-09T15:10:05Z", "type": "note", "evenement": "regime", "calme": false, "en_pause": []}
+{"heure": "2026-12-09T15:15:00Z", "type": "ordre", "ticket": 325758734, "action": "modification", "id": "robot", "symbole": "XAUUSD.c", "stop": 3721.97, "objectif": null, "ok": true, "retcode": 10009}
+{"heure": "2026-12-09T15:15:01Z", "type": "ordre", "ticket": 325778198, "action": "modification", "id": "robot", "symbole": "XAUUSD.c", "stop": 3721.97, "objectif": null, "ok": true, "retcode": 10009}
+{"heure": "2026-12-09T15:15:01Z", "type": "ordre", "action": "ouverture", "symbole": "XAUUSD.c", "sens": "achat", "lots": 0.01, "stop": 3699.11, "id": "cassure_m15", "prix_demande": 3809.09, "spread_points": 40.0, "objectif": 3972.17, "ok": true, "retcode": 10009, "prix_obtenu": null, "ticket": 326306814}
+{"heure": "2026-12-09T15:15:01Z", "type": "note", "evenement": "ouverture", "hypothese": "cassure_m15", "sens": 1, "ok": true, "refus": null, "bid": 3808.69, "ask": 3809.09, "stop": 3699.11, "lots": 0.01, "prix_obtenu": null}
+{"heure": "2026-12-09T15:15:02Z", "type": "ordre", "action": "ouverture", "symbole": "XAUUSD.c", "sens": "achat", "lots": 0.01, "stop": 3775.22, "id": "elan_m15", "prix_demande": 3809.33, "spread_points": 40.0, "objectif": null, "ok": true, "retcode": 10009, "prix_obtenu": null, "ticket": 326306822}
+{"heure": "2026-12-09T15:15:02Z", "type": "note", "evenement": "ouverture", "hypothese": "elan_m15", "sens": 1, "ok": true, "refus": null, "bid": 3808.87, "ask": 3809.28, "stop": 3775.22, "lots": 0.01, "prix_obtenu": null}
