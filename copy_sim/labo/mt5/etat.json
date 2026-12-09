@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-09T22:55:29Z",
+ "ecrit": "2026-12-09T23:00:39Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -10,22 +10,22 @@
   "lots_par_position": 0.5
  },
  "solde": 66281.75,
- "valeur": 88422.59,
- "marge_libre": 85157.43,
+ "valeur": 88470.92,
+ "marge_libre": 85205.76,
  "devise": "USD",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD": {
-   "bid": 3832.92,
-   "ask": 3833.17,
-   "spread_points": 25.0,
+   "bid": 3829.66,
+   "ask": 3829.94,
+   "spread_points": 28.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 100.0,
-   "heure_serveur": 1796860679
+   "heure_serveur": 1796864438
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3809.0,
-   "prix_actuel": 3832.92,
+   "prix_actuel": 3829.66,
    "stop": 3699.26,
    "objectif": 3972.08,
-   "profit": 23.92,
+   "profit": 20.66,
    "ouverte_heure_serveur": 1796836501
   },
   {
@@ -45,10 +45,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3770.88,
-   "prix_actuel": 3832.92,
+   "prix_actuel": 3829.66,
    "stop": 3717.22,
    "objectif": null,
-   "profit": 62.04,
+   "profit": 58.78,
    "ouverte_heure_serveur": 1796852701
   },
   {
@@ -56,10 +56,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3828.41,
-   "prix_actuel": 3832.92,
+   "prix_actuel": 3829.66,
    "stop": 3774.0,
    "objectif": null,
-   "profit": 4.51,
+   "profit": 1.25,
    "ouverte_heure_serveur": 1796856301
   },
   {
@@ -67,17 +67,17 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3828.64,
-   "prix_actuel": 3832.92,
+   "prix_actuel": 3829.66,
    "stop": 3774.04,
    "objectif": null,
-   "profit": 4.28,
+   "profit": 1.02,
    "ouverte_heure_serveur": 1796856301
   }
  ],
  "garde_fou": {
-  "jour_paris": "2026-12-09",
-  "perte_du_jour": -501.31,
-  "seuil": -4619.02,
+  "jour_paris": "2026-12-10",
+  "perte_du_jour": 73.47,
+  "seuil": -4423.6,
   "ouvertures_bloquees": false
  },
  "robot": {
