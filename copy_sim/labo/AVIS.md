@@ -1,3 +1,5 @@
+> **Pont MT5 muet (relais, jeu. 10/12 16 h 40 UTC)** : dernier envoi 15 h 13 UTC (≈ 1 h 27 de silence en semaine) ; dernier ordre du robot 15 h 11 (v32, 7 positions). Vérifier le PC / MT5 / le lanceur.
+
 # Avis pour Baptiste — 05/12/2026 (Lot U : sortie au temps « en positif »)
 
 **Réponse courte : rien n'est adopté, on reste en v9.**
