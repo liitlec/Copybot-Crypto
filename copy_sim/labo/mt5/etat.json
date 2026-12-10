@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-10T14:57:58Z",
+ "ecrit": "2026-12-10T15:03:10Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 30,
   "lots_par_position": 0.5
  },
- "solde": 66087.35,
- "valeur": 88784.33,
- "marge_libre": 85503.83,
+ "solde": 65974.36,
+ "valeur": 89142.18,
+ "marge_libre": 85831.03,
  "devise": "USD",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD": {
-   "bid": 3767.48,
-   "ask": 3767.7,
-   "spread_points": 22.0,
+   "bid": 3749.45,
+   "ask": 3749.66,
+   "spread_points": 21.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 100.0,
-   "heure_serveur": 1796921875
+   "heure_serveur": 1796922188
   }
  },
  "positions_robot": [
@@ -33,33 +33,11 @@
    "symbole": "XAUUSD",
    "sens": "achat",
    "lots": 0.01,
-   "prix_entree": 3803.51,
-   "prix_actuel": 3767.48,
-   "stop": 3737.27,
-   "objectif": null,
-   "profit": -36.03,
-   "ouverte_heure_serveur": 1796872200
-  },
-  {
-   "symbole": "XAUUSD",
-   "sens": "achat",
-   "lots": 0.01,
-   "prix_entree": 3803.45,
-   "prix_actuel": 3767.48,
-   "stop": 3737.97,
-   "objectif": null,
-   "profit": -35.97,
-   "ouverte_heure_serveur": 1796872201
-  },
-  {
-   "symbole": "XAUUSD",
-   "sens": "achat",
-   "lots": 0.01,
    "prix_entree": 3784.29,
-   "prix_actuel": 3767.48,
+   "prix_actuel": 3749.45,
    "stop": 3738.04,
    "objectif": null,
-   "profit": -16.81,
+   "profit": -34.84,
    "ouverte_heure_serveur": 1796917506
   },
   {
@@ -67,10 +45,10 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3775.08,
-   "prix_actuel": 3767.7,
+   "prix_actuel": 3749.66,
    "stop": 3855.87,
    "objectif": null,
-   "profit": 7.38,
+   "profit": 25.42,
    "ouverte_heure_serveur": 1796917807
   },
   {
@@ -78,27 +56,27 @@
    "sens": "vente",
    "lots": 0.01,
    "prix_entree": 3775.56,
-   "prix_actuel": 3767.7,
+   "prix_actuel": 3749.66,
    "stop": 3860.97,
    "objectif": null,
-   "profit": 7.86,
+   "profit": 25.9,
    "ouverte_heure_serveur": 1796917813
   },
   {
    "symbole": "XAUUSD",
-   "sens": "achat",
+   "sens": "vente",
    "lots": 0.01,
-   "prix_entree": 3776.52,
-   "prix_actuel": 3767.48,
-   "stop": 3752.13,
+   "prix_entree": 3763.13,
+   "prix_actuel": 3749.66,
+   "stop": 3786.13,
    "objectif": null,
-   "profit": -9.04,
-   "ouverte_heure_serveur": 1796921762
+   "profit": 13.47,
+   "ouverte_heure_serveur": 1796922060
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-10",
-  "perte_du_jour": -277.01,
+  "perte_du_jour": -277.44,
   "seuil": -4423.6,
   "ouvertures_bloquees": false
  },
