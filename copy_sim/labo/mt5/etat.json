@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-10T05:47:53Z",
+ "ecrit": "2026-12-10T05:53:02Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 30,
   "lots_par_position": 0.5
  },
- "solde": 66243.23,
- "valeur": 90140.31,
- "marge_libre": 86875.15,
+ "solde": 66243.47,
+ "valeur": 90133.12,
+ "marge_libre": 86852.54,
  "devise": "USD",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD": {
-   "bid": 3779.72,
-   "ask": 3779.93,
-   "spread_points": 21.0,
+   "bid": 3780.44,
+   "ask": 3780.64,
+   "spread_points": 20.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 100.0,
-   "heure_serveur": 1796888873
+   "heure_serveur": 1796889182
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3803.51,
-   "prix_actuel": 3779.72,
+   "prix_actuel": 3780.44,
    "stop": 3710.27,
    "objectif": null,
-   "profit": -23.79,
+   "profit": -23.07,
    "ouverte_heure_serveur": 1796872200
   },
   {
@@ -45,10 +45,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3803.45,
-   "prix_actuel": 3779.72,
+   "prix_actuel": 3780.44,
    "stop": 3710.97,
    "objectif": null,
-   "profit": -23.73,
+   "profit": -23.01,
    "ouverte_heure_serveur": 1796872201
   },
   {
@@ -56,27 +56,27 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3790.18,
-   "prix_actuel": 3779.72,
+   "prix_actuel": 3780.44,
    "stop": 3719.04,
    "objectif": null,
-   "profit": -10.46,
+   "profit": -9.74,
    "ouverte_heure_serveur": 1796885100
   },
   {
    "symbole": "XAUUSD",
-   "sens": "achat",
+   "sens": "vente",
    "lots": 0.01,
-   "prix_entree": 3778.87,
-   "prix_actuel": 3779.72,
-   "stop": 3768.13,
+   "prix_entree": 3779.02,
+   "prix_actuel": 3780.64,
+   "stop": 3789.13,
    "objectif": null,
-   "profit": 0.85,
-   "ouverte_heure_serveur": 1796888760
+   "profit": -1.62,
+   "ouverte_heure_serveur": 1796889060
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-10",
-  "perte_du_jour": -95.65,
+  "perte_du_jour": -95.72,
   "seuil": -4423.6,
   "ouvertures_bloquees": false
  },
