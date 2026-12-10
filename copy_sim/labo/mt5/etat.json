@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-10T00:41:01Z",
+ "ecrit": "2026-12-10T00:46:11Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 30,
   "lots_par_position": 0.5
  },
- "solde": 66340.29,
- "valeur": 88890.03,
- "marge_libre": 85617.11,
+ "solde": 66334.37,
+ "valeur": 88949.57,
+ "marge_libre": 85668.95,
  "devise": "USD",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD": {
-   "bid": 3820.1,
-   "ask": 3820.3,
+   "bid": 3817.86,
+   "ask": 3818.06,
    "spread_points": 20.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 100.0,
-   "heure_serveur": 1796870461
+   "heure_serveur": 1796870770
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3809.0,
-   "prix_actuel": 3820.14,
+   "prix_actuel": 3817.86,
    "stop": 3699.26,
    "objectif": 3972.08,
-   "profit": 11.14,
+   "profit": 8.86,
    "ouverte_heure_serveur": 1796836501
   },
   {
@@ -45,27 +45,38 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3837.54,
-   "prix_actuel": 3820.14,
+   "prix_actuel": 3817.86,
    "stop": 3774.04,
    "objectif": null,
-   "profit": -17.4,
+   "profit": -19.68,
    "ouverte_heure_serveur": 1796867101
+  },
+  {
+   "symbole": "XAUUSD",
+   "sens": "vente",
+   "lots": 0.01,
+   "prix_entree": 3816.58,
+   "prix_actuel": 3818.06,
+   "stop": 3828.13,
+   "objectif": null,
+   "profit": -1.48,
+   "ouverte_heure_serveur": 1796870700
   },
   {
    "symbole": "XAUUSD",
    "sens": "achat",
    "lots": 0.01,
-   "prix_entree": 3822.03,
-   "prix_actuel": 3820.14,
-   "stop": 3810.13,
-   "objectif": null,
-   "profit": -1.8900000000000001,
-   "ouverte_heure_serveur": 1796870400
+   "prix_entree": 3816.56,
+   "prix_actuel": 3817.86,
+   "stop": 3812.22,
+   "objectif": 3827.84,
+   "profit": 1.3,
+   "ouverte_heure_serveur": 1796870700
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-10",
-  "perte_du_jour": 48.21,
+  "perte_du_jour": 39.56,
   "seuil": -4423.6,
   "ouvertures_bloquees": false
  },
