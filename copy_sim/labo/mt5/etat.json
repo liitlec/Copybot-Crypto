@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-10T00:34:46Z",
+ "ecrit": "2026-12-10T00:39:56Z",
  "pont": 1,
  "ordres_autorises": true,
  "arret": null,
@@ -9,23 +9,23 @@
   "positions": 30,
   "lots_par_position": 0.5
  },
- "solde": 66326.47,
- "valeur": 88927.42,
- "marge_libre": 85662.26,
+ "solde": 66341.14,
+ "valeur": 88885.01,
+ "marge_libre": 85612.09,
  "devise": "USD",
  "levier": 500,
  "positions": [],
  "symboles": {
   "XAUUSD": {
-   "bid": 3820.2,
-   "ask": 3820.4,
+   "bid": 3821.82,
+   "ask": 3822.02,
    "spread_points": 20.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 100.0,
-   "heure_serveur": 1796870086
+   "heure_serveur": 1796870396
   }
  },
  "positions_robot": [
@@ -34,10 +34,10 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3809.0,
-   "prix_actuel": 3820.22,
+   "prix_actuel": 3821.82,
    "stop": 3699.26,
    "objectif": 3972.08,
-   "profit": 11.22,
+   "profit": 12.82,
    "ouverte_heure_serveur": 1796836501
   },
   {
@@ -45,38 +45,27 @@
    "sens": "achat",
    "lots": 0.01,
    "prix_entree": 3837.54,
-   "prix_actuel": 3820.22,
+   "prix_actuel": 3821.82,
    "stop": 3774.04,
    "objectif": null,
-   "profit": -17.32,
+   "profit": -15.72,
    "ouverte_heure_serveur": 1796867101
   },
   {
    "symbole": "XAUUSD",
    "sens": "achat",
    "lots": 0.01,
-   "prix_entree": 3817.11,
-   "prix_actuel": 3820.22,
-   "stop": 3805.13,
+   "prix_entree": 3822.42,
+   "prix_actuel": 3821.82,
+   "stop": 3810.13,
    "objectif": null,
-   "profit": 3.11,
-   "ouverte_heure_serveur": 1796869800
-  },
-  {
-   "symbole": "XAUUSD",
-   "sens": "achat",
-   "lots": 0.01,
-   "prix_entree": 3817.54,
-   "prix_actuel": 3820.22,
-   "stop": 3812.22,
-   "objectif": 3827.84,
-   "profit": 2.68,
-   "ouverte_heure_serveur": 1796869800
+   "profit": -0.6,
+   "ouverte_heure_serveur": 1796870100
   }
  ],
  "garde_fou": {
   "jour_paris": "2026-12-10",
-  "perte_du_jour": 42.27,
+  "perte_du_jour": 53.83,
   "seuil": -4423.6,
   "ouvertures_bloquees": false
  },
