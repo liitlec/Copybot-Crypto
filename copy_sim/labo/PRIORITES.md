@@ -1484,3 +1484,5 @@ résumé court à la session principale.
 - Les règles courtes à tenue dépassée sont fermées au 1er tour (sorties(), inchangé).
 - Essais OK, dont la section 17 : coupure de 9 h ; renfort réduit à 0,04 sur le secours recalé, au lieu de sauté en v9 ; panier sorti pendant la coupure fermé « reprise » ; sans trou, rien ne change.
 - Rejeu 25/11-11/12 sans coupure : v9 et v10 identiques (382 trades, solde et valeur égaux).
+**PUBLIÉE 11/12** : v10 « reprise propre » publiée en réel sur l'accord écrit de Baptiste (« Installe la v10 ») ;
+essais OK, pont 17/17, rejeu sans coupure identique à v9 au centime.
