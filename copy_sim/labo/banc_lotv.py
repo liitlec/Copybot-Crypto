@@ -154,7 +154,7 @@ def reels():
         P = P[P.t1 >= t26].reset_index(drop=True)
         sem, w0 = M.par_semaine(P, vide)
         cpt = []
-        r = M.chemin(sem, list(range(len(sem))), P, arret=False, compte=cpt, **dict(LT.V7, q=1 / 3, **cf["arg"]))
+        r = M.chemin(sem, list(range(len(sem))), P, arret=False, compte=cpt, **dict(dict(LT.V7, q=1 / 3), **cf["arg"]))
         for rang, h, quoi, prevu, pris, kk in cpt:
             D.append(dict(variante=nom, panier=int(kk), ouvert=pd.to_datetime(P.t0.iloc[kk], unit="s") - pd.Timedelta(hours=1),
                           sens=int(P.s.iloc[kk]), rang=int(rang), decision=quoi, lots_prevus=prevu, lots_pris=pris))
