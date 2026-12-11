@@ -207,7 +207,8 @@ def par_semaine(P, C):
 
 
 def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=None, compte=None, reduc=None, reduc_hasard=False,
-           plafond=None, plafond_min=1, plafond_hasard=None, coupes=None, budget_sans_courtes=False, facteur=None, retrait=None):
+           plafond=None, plafond_min=1, plafond_hasard=None, coupes=None, budget_sans_courtes=False, facteur=None, retrait=None,
+           maison=False, renf_gain=None):
     """Un parcours : blocs = indices de semaines. Mise v3, garde-fou -5 %/jour, arrêt -34 % (equity flottante).
     q : budget de risque (1/3, 1/2). plac : placebo du budget {(rang, heure): (p_saut, p_reduc, [facteurs])}."""
     s_ = P.s.values; jambes = P.jambes.values; heure = P.heure.values
@@ -219,7 +220,11 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
             f += sum(l * 100.0 * st["s"] * (st["m"] - px) for l, px in st["lots"].values())
         return solde + f
     def recul():
+        if maison:                                   # lot V1 : seulement ce qui finirait sous l'équilibre aux secours
+            return sum(max(0.0, -sum(l * 100.0 * st["s"] * (st["sec"] - pe) for l, pe in st["lots"].values()))
+                       for st in ouv.values())
         return sum(sum(l * 100.0 * max(st["s"] * (st["m"] - st["sec"]), 0.0) for l, _ in st["lots"].values()) for st in ouv.values())
+    A_ = P.A.values if (renf_gain is not None and "A" in P) else None
     retire = 0.0; ref_r = DEPART; per = -1
     npos = 0; nc = 0; nel = 0; cc = 0.0; haut_b = DEPART; cpt = {"saut": 0, "reduit_renfort": 0, "reduit": 0}
     for kb, wi in enumerate(blocs):
@@ -287,6 +292,12 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                             if compte is not None:
                                 compte.append((rang, heure[k], "reduit" if bb < base else "ok", base, bb, k))
                             base = bb; st["base"] = bb; lots = round(rang * bb, 2)
+                        elif R0_ + lots * unit > q * D and renf_gain is not None and A_ is not None and \
+                                sum(l * 100.0 * s * (sec - pe) for l, pe in st["lots"].values()) + lots * 100.0 * s * (sec - px) \
+                                >= renf_gain * base * 100.0 * 0.6667 * A_[k]:
+                            cpt["renf_gain"] = cpt.get("renf_gain", 0) + 1     # lot V2 : renfort financé par le gain
+                            if compte is not None:
+                                compte.append((rang, heure[k], "renf_gain", lots, lots, k))
                         elif R0_ + lots * unit > q * D:
                             lm = np.floor(max(q * D - R0_, 0.0) / unit / 0.01 + 1e-9) * 0.01 if unit > 0 else 0.0
                             if reduc == "base":              # lot P : plafonné à la base du panier

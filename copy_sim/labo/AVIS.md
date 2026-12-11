@@ -1,3 +1,50 @@
+# Avis pour Baptiste — 11/12/2026 (Lot V : tirer plus des grandes tendances)
+
+**Réponse courte : rien à changer dans la stratégie, on reste en v9, pas de v10.** Les trois idées ne tiennent pas :
+- **V1 « argent de la maison »** rapporte plus (+8 900 de médiane), mais l'arrêt passe de 5,5 % à 11,8 % : c'est une mise plus grosse déguisée.
+- **V2 « renfort financé par le gain »** ne se déclenche jamais en 15 mois : un renfort refusé par le budget n'est jamais déjà couvert par le gain.
+- **V3 « encaisser »** casse le moteur : médiane −53 000 à −62 000, car on coupe justement les grandes tendances qui font l'année.
+
+**Ton vendeur du 10-11/12 a perdu son 3e renfort pour une autre raison : le pont réel était arrêté pendant 9 h 34**, du 10/12 à 16 h 12 jusqu'au 11/12 à 1 h 47, heure de Paris. C'est ce point qu'il faut traiter.
+
+Banc `banc_lotv.py` (contrat figé avant), base v9, 20 000 USC, 2 000 parcours de 12 mois.
+
+| Variante | Arrêt −34 % | Compte médian 12 mois | 10e centile | Rejeu 08/25-08/26 | Réserve | Spread ×2 | Verdict |
+|---|---|---|---|---|---|---|---|
+| **v9** | 5,5 % | 89 200 | 29 100 | +125 700 | +5 200 | +120 000 | — |
+| v9 budget 0,4 | 9,0 % | 93 100 | 24 800 | +125 600 | +5 200 | +120 200 | référence |
+| V1 argent de la maison | 11,8 % | 98 100 | 21 600 | +128 500 | +5 200 | +123 200 | non (arrêt) |
+| V2 renfort financé (≥ 0 ou ≥ +0,5 R) | 5,5 % | 89 200 | 29 100 | +125 700 | +5 200 | +120 000 | identique à v9 : jamais déclenché |
+| V1 + V2 | 11,8 % | 98 100 | 21 600 | +128 500 | +5 200 | +123 200 | non (arrêt) |
+| V3 encaisser à +3 / +4 / +6 R | 6,4-17,7 % | 27 400-36 400 | 15 400-18 000 | +14 400 à +30 500 | −2 100 à −4 100 | +11 300 à +22 800 | non (placebo 1,00) |
+| V3 encaisser à +5 / +7 % du solde | 9,6 / 7,6 % | 26 800 / 35 400 | 16 900 / 18 600 | +12 300 / +28 000 | ≈ −2 700 | +5 600 / +29 800 | non (placebo 1,00) |
+
+**Ce qu'il faut retenir**
+- **V3 « encaisser »** : retirer « tout de suite » à +1 000 USC aurait sécurisé ce panier-là, mais sur 15 mois la règle coupe les rares grands paniers qui portent tout le gain. Le compte médian tombe de 89 000 à environ 30 000, et des fermetures au hasard de paniers gagnants font même mieux (placebo 1,00).
+- **V1** fait la même chose que monter le budget : plus de gain, plus de risque (10e centile −7 400). Ta règle « arrêt ≤ v9 » le refuse.
+- **Ton panier réel du 10-11/12** (positions et journal réels) :
+  - le 3e renfort (0,12 lot) a été décidé à 00 h 46 UTC, au premier tour après la reprise du pont ;
+  - à ce moment, le robot mesurait le budget avec un stop de secours à 3 839 $ et un meilleur prix d'avant la coupure (≈ 3 746), alors que l'or était à 3 663 ;
+  - recul ouvert 2 105 USC, plus 2 075 pour l'ordre, contre une limite de 1 745 : sauté.
+
+  Avec un secours à jour (≈ 3 756), la v9 aurait pris un renfort réduit de 0,04. V1 l'aurait pris en entier (0,12). V2 non (sous l'équilibre une fois le renfort pris).
+
+  Pendant la même coupure, une position exces_m5 prévue pour 15 min est restée ouverte environ 9 h, et le stop d'une position elan_m15 a été touché sans suivi.
+- **Rejeu sur les bougies du 26/11 au 11/12** (bt_or seul, descriptif, `donnees/lotv_reels.csv`) :
+  - v9 : 18 900 ;
+  - V3_6R : 21 900 (+10,5 R contre −7,4 R) : sur ces deux semaines, encaisser à +6 R aurait aidé, mais pas sur 15 mois ;
+  - V1 : 17 000.
+
+  Sur ces bougies démo, l'EMA était pile au croisement le 10/12 à 15 h 45 serveur : le rejeu ouvre un acheteur là où le réel avait ouvert le vendeur.
+
+**À faire (pas une variante, un correctif à décider)** :
+1. Savoir pourquoi le pont réel s'est arrêté 9 h 34 le 10/12 au soir, et ajouter une alerte d'arrêt.
+2. Au premier tour après une coupure, recaler le meilleur prix et les stops de secours avant toute décision de renfort.
+
+Je peux préparer ce correctif (v10 « reprise propre ») si tu le veux. Il demande ton accord.
+
+Fichiers : `donnees/lotv.csv`, `donnees/lotv_reels.csv`, `donnees/lotv_reels_decisions.csv`, `donnees/lotv_sortie.txt`.
+
 > Pont MT5 muet le 10/12 de 15 h 13 à ≈ 0 h 47 UTC (≈ 9 h 30), revenu depuis ; v32 installée, 10 positions, pas d’erreur (relais, 11/12 1 h 40 UTC).
 
 # Avis pour Baptiste — 05/12/2026 (Lot U : sortie au temps « en positif »)

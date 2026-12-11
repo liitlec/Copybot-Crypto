@@ -1472,3 +1472,9 @@ si le prix a franchi le niveau de sortie pendant la coupure, fermer le panier (r
 fermer à la reprise celles dont la tenue est dépassée. Rien d'autre ne change. Essais (nouvelle section : coupure de
 9 h simulée, renfort décidé avec le secours recalé ; panier sorti pendant la coupure). Préparer SANS publier ;
 résumé court à la session principale.
+**FAIT 11/12 (labo, lot V)** : rien adopté, on reste en v9, pas de v10.
+- V1 : médiane 98 100, mais arrêt 11,8 % (contre 5,5 %).
+- V2 : jamais déclenché, identique à v9.
+- V3 : médiane 27 000-36 000, placebo 1,00.
+- Vendeur du 10-11/12 : pont réel arrêté 9 h 34 (10/12 16 h 12 -> 11/12 1 h 47 Paris). Au premier tour après la reprise, le 3e renfort a été sauté sur un secours périmé (3 839 contre ≈ 3 756 à jour). Avec un secours à jour : réduit à 0,04 en v9, entier en V1.
+- À décider : alerte d'arrêt du pont, et recalage du meilleur prix et des secours avant tout renfort après une coupure.
