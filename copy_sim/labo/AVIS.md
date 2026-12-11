@@ -1,3 +1,23 @@
+# Note — 11/12/2026 : v10 « reprise propre » préparée (NON publiée)
+
+**Elle traite le vrai problème de ton vendeur du 10-11/12 : au réveil du pont, le robot décidait sur un meilleur prix d'avant la coupure.**
+
+Désormais, au démarrage et après tout trou de plus de 15 min, chaque panier fait ceci, dans l'ordre, avant tout renfort, ouverture ou sortie au temps :
+1. il recale son meilleur prix sur les bougies manquées ;
+2. il est fermé (« reprise ») si son niveau de sortie a été franchi pendant la coupure ;
+3. sinon, il remonte son secours chez le courtier.
+
+Les règles courtes à tenue dépassée sont fermées au premier tour, comme avant. Rien d'autre ne change.
+
+| Essai (section 17) | v9 | v10 |
+|---|---|---|
+| Coupure de 9 h, or monté pendant la coupure, 3e renfort jugé au réveil (limite 933 USC) | renfort **sauté** (budget sur secours périmé) | renfort **réduit à 0,04**, sur le secours recalé |
+| Panier monté à +2 R puis revenu pendant la coupure | jugé sur l'ancien meilleur prix | fermé au réveil, raison « reprise » |
+| Bougie suivante sans trou | — | rien ne change |
+| Rejeu 25/11 → 11/12 sans coupure (vrai code, vraies bougies) | 382 trades, 17 895 / 19 155 | **identique** |
+
+À publier après vérification par la session principale. Reste à comprendre pourquoi le pont s'est arrêté (9 h 34 le 10/12 au soir).
+
 # Avis pour Baptiste — 11/12/2026 (Lot V : tirer plus des grandes tendances)
 
 **Réponse courte : rien à changer dans la stratégie, on reste en v9, pas de v10.** Les trois idées ne tiennent pas :

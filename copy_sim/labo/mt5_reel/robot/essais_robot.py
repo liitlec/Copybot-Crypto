@@ -504,7 +504,7 @@ for f in ("etat_bt_v7.json", "etat_robot_v7.json", robot.FICHIER_SOMMET_ROBOT):
         os.remove(f)
 # 15) v8 (lot S, R12) : cassure_m15 sort à +1,5 ATR jour (objectif) / 1 ATR jour (stop), tenue 4 x 3 h ;
 #     retour_court_ar seulement dans le sens de bt_or ; les autres règles inchangées.
-assert robot.VERSION == 9 and robot.TENUE_X == {"cassure_m15": 4} and robot.SENS_BT == {"retour_court_ar"}
+assert robot.VERSION >= 9 and robot.TENUE_X == {"cassure_m15": 4} and robot.SENS_BT == {"retour_court_ar"}
 class FauxPontS(FauxPontC):
     def __init__(self, d1, m5):
         super().__init__(); self.d1, self.m5, self.ordres = d1, m5, []
@@ -578,6 +578,113 @@ bt.bougie(m5_jusqua(13, 0, 4000.0), d1, True); assert list(bt.paniers) == ["1"]
 bt, ft = panier_t(0.0, 13, 0)                                     # 5 h (après une coupure) : pas jugé, gardé
 assert list(bt.paniers) == ["1"] and bt.paniers["1"]["tchk"]
 for f in ("etat_t.json",):
+    if os.path.exists(f):
+        os.remove(f)
+
+# 17) v10 (11/12) : reprise propre après une coupure de 9 h (veille du PC) : meilleur prix recalé sur les bougies
+#     manquées et secours suivi AVANT le renfort ; panier sorti pendant la coupure fermé (« reprise ») ; sans trou,
+#     rien ne change ; règles courtes à tenue dépassée fermées au 1er tour.
+assert robot.VERSION >= 10 and bt_or.PanierBT.TROU == 900
+class FauxPontR(FauxPontS):
+    def __init__(self, d1, m5):
+        super().__init__(d1, m5); self.log = []
+
+    def positions(self):
+        for p in self.pos.values():
+            sg = 1 if p["sens"] == "achat" else -1
+            p["prix_actuel"] = self.bid if sg > 0 else self.bid + 0.2
+            p["profit"] = round(sg * (p["prix_actuel"] - p["prix_entree"]) * p["lots"] * 100, 2)
+        return list(self.pos.values())
+
+    def modifier(self, t, stop, objectif=None):
+        self.log.append(("modifier", t, round(stop, 2))); return super().modifier(t, stop, objectif)
+
+    def ouvrir(self, s, sens, lots, stop, objectif=None, id="robot"):
+        self.log.append(("ouvrir", lots, round(stop, 2), id)); return super().ouvrir(s, sens, lots, stop, objectif, id)
+
+    def fermer(self, t):
+        self.log.append(("fermer", t)); return super().fermer(t)
+J0 = 1794009600 - 1794009600 % 86400
+def coupure(prix_fin, pic, h_fin=17, n_avant=2400):
+    """Bougies M5 : avant la coupure (jusqu'à 8 h 00, autour de 4 000), puis de 8 h 05 à h_fin h 05 (la coupure, jamais
+    vue par le robot) : montée jusqu'à `pic`, puis vers `prix_fin`."""
+    av = [[J0 + 8 * 3600 - 300 * (n_avant - 1 - i), 0, 4001.0, 3999.0, 4000.0, 1, 20] for i in range(n_avant)]
+    n = (h_fin - 8) * 12 + 1; m = n // 2; tr = []
+    for i in range(n):
+        c = 4000 + (pic - 4000) * (i + 1) / m if i < m else pic + (prix_fin - pic) * (i + 1 - m) / (n - m)
+        tr.append([J0 + 8 * 3600 + 300 * (i + 1), 0, c + 1.5, c - 1.5, c, 1, 20])
+    return av, av + tr
+def robot_coupe(valeur, m5_vu, entrees, meilleur, prochain):
+    for f in ("etat_robot_v10.json", "etat_bt_plus.json", robot.FICHIER_SOMMET_ROBOT):
+        if os.path.exists(f):
+            os.remove(f)
+    with open(robot.FICHIER_SOMMET_ROBOT, "w", encoding="utf-8") as f:
+        json.dump({"plus_haut": 20000.0}, f)
+    fr = FauxPontR(d1s, m5_vu); fr.lm = 0.25; fr.valeur = valeur; fr.bid = 4000.0
+    rb = robot.Robot(fr, fichier="etat_robot_v10.json"); assert rb.preparer()
+    tk = []
+    for e, l in entrees:
+        fr.n += 1
+        fr.pos[fr.n] = {"ticket": fr.n, "sens": "achat", "prix_entree": e, "stop": 3966.97, "profit": 0.0, "lots": l,
+                        "symbole": "XAUUSD.c", "heure_serveur": J0 + 8 * 3600, "id": "bt_or_plus_%d" % len(tk)}
+        tk.append(fr.n)
+    rb.btp.paniers = {"1": {"tickets": tk, "profits": {}, "meilleur": meilleur, "stop": 40.0, "pas": 15.0,
+                            "prochain": prochain, "debut": J0 + 7 * 3600, "secours": 3966.97, "c0": 4000.0,
+                            "lots0": 0.05, "rang": len(tk), "maj": m5_vu[-1][0], "tchk": True}}
+    rb.btp.vu = m5_vu[-1][0]
+    return fr, rb
+# a) le cas du 11/12 : panier 2 positions, coupure 9 h pendant laquelle l'or monte de 4 016 à 4 032 puis se tient à
+#    4 030,5 ; au réveil le 3e renfort (0,15 prévu) est jugé. Valeur 16 000, plus haut 20 000 : limite 933 USC.
+av, ap = coupure(4030.5, 4031.0)
+fr, rb = robot_coupe(16000.0, av, [(4000.2, 0.05), (4015.2, 0.10)], 4016.0, 4030.0)
+fr.bid = 4030.5
+rb.btp.bougie(ap, d1s, True)
+p = rb.btp.paniers["1"]
+assert p["meilleur"] >= 4032.0 and p["maj"] == ap[-1][0], p
+k_mod = [i for i, x in enumerate(fr.log) if x[0] == "modifier"]
+k_ouv = [i for i, x in enumerate(fr.log) if x[0] == "ouvrir"]
+assert k_mod and k_ouv and max(k_mod) < min(k_ouv), fr.log           # secours suivi AVANT le renfort
+nouveau = fr.log[k_mod[0]][2]
+assert 3980 < nouveau < 3984 and nouveau % 1 > 0.9, nouveau           # 4 032,5 - 50 = 3 982,5, marqué (centimes 97)
+o = fr.log[k_ouv[0]]
+assert o[1] == 0.04 and abs(o[2] - nouveau) < 0.02, o                  # renfort réduit à 0,04 sur le secours recalé
+rec = [n for n in fr.notes if n.get("evenement") == "reprise recalage"][-1]
+assert rec["trou_min"] == 9 * 60 + 5 and rec["meilleur_avant"] == 4016.0 and rec["niveau_franchi"] is None, rec
+#    même cas SANS recalage (comportement v9, meilleur d'avant la coupure) : le budget refuse tout -> renfort sauté
+fr9, rb9 = robot_coupe(16000.0, av, [(4000.2, 0.05), (4015.2, 0.10)], 4016.0, 4030.0)
+fr9.bid = 4030.5
+rb9.btp.recaler = lambda m5: None
+rb9.btp.bougie(ap, d1s, True)
+assert not [x for x in fr9.log if x[0] == "ouvrir"], fr9.log
+assert any(n.get("decision") == "renfort saute" for n in fr9.notes)
+# b) panier sorti pendant la coupure : montée à 4 090 (palier +2 R : sortie à 4 060,5 environ) puis retour à 4 040 :
+#    fermé au réveil, raison « reprise », aucun nouvel ordre
+av, ap = coupure(4040.0, 4090.0)
+fr, rb = robot_coupe(20000.0, av, [(4000.2, 0.05)], 4001.0, 4015.0)
+fr.bid = 4040.0
+rb.btp.bougie(ap, d1s, True)
+assert "1" not in rb.btp.paniers and not fr.pos, fr.pos
+sp_ = [n for n in fr.notes if n.get("evenement") == "sortie panier"][-1]
+assert sp_["raison"].startswith("reprise"), sp_
+assert not [x for x in fr.log if x[0] == "ouvrir"]
+rec = [n for n in fr.notes if n.get("evenement") == "reprise recalage"][-1]
+assert rec["niveau_franchi"] and 4055 < rec["niveau_franchi"][1] < 4065, rec
+# c) sans trou (bougie suivante, 5 min après) : rien ne change (ni meilleur prix ni secours ni note)
+av, _ = coupure(4000.0, 4000.0)
+fr, rb = robot_coupe(20000.0, av, [(4000.2, 0.05)], 4000.0, 4015.0)
+suite = av + [[av[-1][0] + 300, 0, 4012.0, 3999.0, 4000.0, 1, 20]]
+rb.btp.bougie(suite, d1s, True)
+p = rb.btp.paniers["1"]
+assert p["meilleur"] == 4000.0 and p["maj"] == suite[-1][0] and not fr.log, (p, fr.log)
+assert not [n for n in fr.notes if n.get("evenement") == "reprise recalage"]
+# d) règles courtes à tenue dépassée pendant la coupure : fermées au 1er tour (sorties(), inchangé)
+fr.n += 1
+fr.pos[fr.n] = {"ticket": fr.n, "sens": "vente", "prix_entree": 4000.0, "stop": 4010.0, "profit": 0.0, "lots": 0.01,
+                "symbole": "XAUUSD.c", "heure_serveur": J0 + 8 * 3600, "id": "exces_m5"}
+rb.ouvert["exces_m5"] = {"ticket": fr.n, "sens": -1, "sortie": J0 + 8 * 3600 + 898, "entree": 4000.0, "profit": 0.0}
+rb.sorties(J0 + 17 * 3600, {q["ticket"]: q for q in fr.positions()})
+assert "exces_m5" not in rb.ouvert and fr.n not in fr.pos
+for f in ("etat_robot_v10.json", "etat_bt_plus.json", robot.FICHIER_SOMMET_ROBOT):
     if os.path.exists(f):
         os.remove(f)
 

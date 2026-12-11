@@ -190,7 +190,8 @@ class PanierBT:
             self.paniers[cle] = {"tickets": [q["ticket"] for q in lst],
                                  "profits": {str(q["ticket"]): q.get("profit") or 0.0 for q in lst},
                                  "meilleur": meilleur, "stop": stop, "pas": pas, "prochain": prochain,
-                                 "debut": debut, "secours": lst[0]["stop"], "c0": c0}
+                                 "debut": debut, "secours": lst[0]["stop"], "c0": c0,
+                                 "maj": m5[-1][0] if m5 else None}             # v10 : meilleur prix déjà recalé
             self.pont.noter(evenement="reprise", hypothese=self.nom, sens=s, positions=len(lst),
                             tickets=[q["ticket"] for q in lst], meilleur=round(meilleur, 2), distance_stop=round(stop, 2))
         if groupes:
@@ -317,12 +318,68 @@ class PanierBT:
             else:
                 self.sauver()
 
+    # ------------------------------------------------------------------ v10 : reprise propre après une coupure
+    TROU = 900          # plus de 15 min sans bougie M5 traitée pour un panier = coupure (veille du PC, pont arrêté...)
+
+    def _niveau(self, p, s, pos, px):
+        """Niveau de sortie du panier tel que surveiller() le calcule (suiveur, paliers, point mort)."""
+        if self.protege:
+            return self.niveau_protege(p, s, pos, px)[0]
+        recul = p["stop"]
+        if self.serre and s * (p["meilleur"] - p.get("c0", p["meilleur"])) >= self.serre[0] * p["stop"]:
+            recul = self.serre[1] * p["stop"]
+        return p["meilleur"] - s * recul
+
+    def recaler(self, m5):
+        """v10 (11/12, accord écrit de Baptiste « Oui ») : au démarrage et après tout trou de plus de 15 min, AVANT
+        renforts, ouvertures et sortie au temps : meilleur prix recalé bougie par bougie sur les bougies M5 manquées ;
+        si le niveau de sortie (suiveur, paliers, point mort) a été franchi pendant la coupure, panier fermé
+        (raison « reprise ») ; sinon le secours chez le courtier suit dans la boucle de bougie(). Sans trou : rien ne
+        change (seule l'heure de la dernière bougie vue est notée dans le panier)."""
+        t_fin = m5[-1][0]
+        for cle in list(self.paniers):
+            p, s = self.paniers[cle], int(cle)
+            maj = p.get("maj")
+            if maj is not None and t_fin - maj <= self.TROU:
+                p["maj"] = t_fin
+                continue
+            debut = (p.get("debut") or 0) - (p.get("debut") or 0) % 300
+            depuis = maj if maj is not None else debut
+            manquees = [x for x in m5 if x[0] > depuis and x[0] >= debut]
+            avant = p["meilleur"]
+            try:
+                ps = {q["ticket"]: q for q in self.pont.positions()}
+            except Exception:                                # positions illisibles : recalage sans contrôle de sortie
+                ps = {}
+            pos = [ps[t] for t in p["tickets"] if t in ps]
+            try:
+                px = self.pont.prix(self.symbole)
+                sp = max(px["ask"] - px["bid"], 0.0)
+            except Exception:
+                sp = 0.0
+            franchi = None
+            for x in manquees:
+                if maj is not None and pos:                      # sortie pendant la coupure (pas au 1er démarrage
+                    niv = self._niveau(p, s, pos, {"bid": x[4], "ask": x[4] + sp})   # d'un panier sans repère)
+                    if (x[3] <= niv) if s > 0 else (x[2] + sp >= niv):
+                        franchi = (x[0], round(niv, 2))
+                        break
+                p["meilleur"] = max(p["meilleur"], x[2]) if s > 0 else min(p["meilleur"], x[3])
+            self.pont.noter(evenement="reprise recalage", hypothese=self.nom, sens=s, trou_min=None if maj is None
+                            else round((t_fin - maj) / 60), bougies=len(manquees), meilleur_avant=round(avant, 2),
+                            meilleur_apres=round(p["meilleur"], 2), niveau_franchi=franchi)
+            p["maj"] = t_fin
+            if franchi:
+                self._cloture(cle, "reprise (niveau de sortie franchi pendant la coupure)", ps)
+        self.sauver()
+
     def bougie(self, m5, d1, spread_ok, chiffres=2):
         """m5, d1 : bougies FERMEES. Appele une fois par nouvelle bougie M5."""
         if not m5 or m5[-1][0] == self.vu:
             return
         self.vu = m5[-1][0]
         c = m5[-1][4]
+        self.recaler(m5)                                         # v10 : avant tout renfort, ouverture, sortie au temps
         if self.sortie_temps:
             self.temps(m5[-1][0])
         for cle, p in self.paniers.items():                      # stop de secours remonte, puis ajouts
@@ -347,7 +404,7 @@ class PanierBT:
                 s = self.sens_force or (1 if c > ema([x[4] for x in m5[-2880:]], EMA_N) else -1)
                 if str(s) not in self.paniers:
                     p = {"tickets": [], "profits": {}, "meilleur": c, "stop": STOP_K * a, "pas": PAS_K * a,
-                         "prochain": c + s * PAS_K * a, "debut": m5[-1][0], "c0": c}
+                         "prochain": c + s * PAS_K * a, "debut": m5[-1][0], "c0": c, "maj": m5[-1][0]}
                     p["secours"] = marquer(c - s * SECOURS_K * p["stop"], chiffres, self.plus)
                     if self._ouvre(p, s, 1, chiffres):
                         self.paniers[str(s)] = p

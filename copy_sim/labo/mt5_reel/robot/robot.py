@@ -1,4 +1,9 @@
-"""Robot RÉEL du labo (compte STARTRADER cent). Version 9 (05/12/2026, accord écrit de Baptiste « Ajoute la directement » :
+"""Robot RÉEL du labo (compte STARTRADER cent). Version 10 (préparée le 11/12/2026, accord écrit de Baptiste « Oui » pour la
+préparer, NON publiée) : REPRISE PROPRE après une coupure (veille du PC, pont arrêté : 9 h 34 le 10-11/12) : au
+démarrage et après tout trou de plus de 15 min dans les bougies M5, chaque panier bt_or_plus recale d'abord son
+meilleur prix sur les bougies manquées, est fermé (raison « reprise ») si son niveau de sortie a été franchi pendant la
+coupure, puis son secours suit chez le courtier, AVANT tout renfort, ouverture ou sortie au temps (bt_or.recaler) ;
+règles courtes à tenue dépassée : fermées au 1er tour (sorties(), inchangé) ; rien d'autre ne change. Version 9 (05/12/2026, accord écrit de Baptiste « Ajoute la directement » :
 v8 + sortie au temps de bt_or_plus, 4 h / +0,25 ATR jour, lot T T1_x25_N4). Version 8 (05/12/2026, accord écrit de Baptiste « Installe la v8 R12 et mets
 sortie au temps en démo » : R12 publiée, sortie au temps COUPÉE en réel, SORTIE_TEMPS = None) : cassure_m15 sort à +1,5 ATR jour (objectif) ou à 1 ATR jour (stop), tenue au plus
 4 x 3 h = 12 h (banc_lotn_courtes « O15 ») ; retour_court_ar n'entre que dans le sens de bt_or (clôture M5 contre
@@ -33,7 +38,7 @@ import time
 
 import bt_or
 
-VERSION = 9
+VERSION = 10
 SOLDE_REF = 20000.0                # USC : à ce solde, base 0,05 et règles courtes 0,01
 FICHIER_ETAT = "etat_robot.json"
 PAUSE = 1.0

@@ -1479,3 +1479,8 @@ si le prix a franchi le niveau de sortie pendant la coupure, fermer le panier (r
 fermer à la reprise celles dont la tenue est dépassée. Rien d'autre ne change. Essais (nouvelle section : coupure de
 9 h simulée, renfort décidé avec le secours recalé ; panier sorti pendant la coupure). Préparer SANS publier ;
 résumé court à la session principale.
+**FAIT 11/12 (labo, v10 « reprise propre » préparée, NON publiée, VERSION reste 9)** :
+- `bt_or.recaler()` est appelé au début de chaque bougie M5, avant renforts, ouvertures et sortie au temps. Après un trou de plus de 15 min (ou au démarrage), il recale le meilleur prix bougie par bougie. Il ferme le panier (raison « reprise ») si le niveau de sortie a été franchi pendant la coupure. Le secours suit ensuite chez le courtier.
+- Les règles courtes à tenue dépassée sont fermées au 1er tour (sorties(), inchangé).
+- Essais OK, dont la section 17 : coupure de 9 h ; renfort réduit à 0,04 sur le secours recalé, au lieu de sauté en v9 ; panier sorti pendant la coupure fermé « reprise » ; sans trou, rien ne change.
+- Rejeu 25/11-11/12 sans coupure : v9 et v10 identiques (382 trades, solde et valeur égaux).
