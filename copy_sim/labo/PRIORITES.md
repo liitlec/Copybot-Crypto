@@ -1461,3 +1461,9 @@ Références : v9 et v9 budget 0,4 (lot T : arrêt 9,0 %, médiane 93 100).
 Mesures habituelles (arrêt, médiane, 10e centile, rejeu, réserve, spread ×2, placebo/Holm pour V3 ; réglages V1/V2 :
 réserve et spread ×2 ≥ v9 exigés) ; rejeu des paniers réels 26/11 → 11/12, dont le vendeur du 10-11/12.
 Tableau court en tête d'AVIS.md. Préparer une v10 SANS la publier.
+**FAIT 11/12 (labo, lot V)** : rien adopté, on reste en v9, pas de v10.
+- V1 : médiane 98 100, mais arrêt 11,8 % (contre 5,5 %).
+- V2 : jamais déclenché, identique à v9.
+- V3 : médiane 27 000-36 000, placebo 1,00.
+- Vendeur du 10-11/12 : pont réel arrêté 9 h 34 (10/12 16 h 12 -> 11/12 1 h 47 Paris). Au premier tour après la reprise, le 3e renfort a été sauté sur un secours périmé (3 839 contre ≈ 3 756 à jour). Avec un secours à jour : réduit à 0,04 en v9, entier en V1.
+- À décider : alerte d'arrêt du pont, et recalage du meilleur prix et des secours avant tout renfort après une coupure.
