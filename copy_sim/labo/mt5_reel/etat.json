@@ -1,0 +1,107 @@
+{
+ "ecrit": "2026-12-11T19:09:46Z",
+ "pont": 1,
+ "ordres_autorises": true,
+ "arret": null,
+ "consigne": "consigne absente : rien ne change",
+ "version_appliquee": 0,
+ "plafonds": {
+  "positions": 10,
+  "lots_par_position": 0.25
+ },
+ "solde": 17848.72,
+ "valeur": 17587.34,
+ "marge_libre": 17513.25,
+ "devise": "USC",
+ "levier": 500,
+ "positions": [],
+ "symboles": {
+  "XAUUSD.c": {
+   "bid": 3725.25,
+   "ask": 3725.66,
+   "spread_points": 41.0,
+   "point": 0.01,
+   "chiffres": 2,
+   "lot_min": 0.01,
+   "pas_lot": 0.01,
+   "taille_contrat": 1.0,
+   "heure_serveur": 1797023385
+  }
+ },
+ "positions_robot": [
+  {
+   "symbole": "XAUUSD.c",
+   "sens": "achat",
+   "lots": 0.01,
+   "prix_entree": 3728.28,
+   "prix_actuel": 3725.25,
+   "stop": 3616.11,
+   "objectif": 3896.65,
+   "profit": -3.03,
+   "ouverte_heure_serveur": 1796987701
+  },
+  {
+   "symbole": "XAUUSD.c",
+   "sens": "vente",
+   "lots": 0.04,
+   "prix_entree": 3722.89,
+   "prix_actuel": 3725.66,
+   "stop": 3777.97,
+   "objectif": null,
+   "profit": -11.08,
+   "ouverte_heure_serveur": 1797004201
+  },
+  {
+   "symbole": "XAUUSD.c",
+   "sens": "vente",
+   "lots": 0.08,
+   "prix_entree": 3694.94,
+   "prix_actuel": 3725.66,
+   "stop": 3777.97,
+   "objectif": null,
+   "profit": -245.76,
+   "ouverte_heure_serveur": 1797008101
+  },
+  {
+   "symbole": "XAUUSD.c",
+   "sens": "achat",
+   "lots": 0.01,
+   "prix_entree": 3726.76,
+   "prix_actuel": 3725.25,
+   "stop": 3686.22,
+   "objectif": null,
+   "profit": -1.51,
+   "ouverte_heure_serveur": 1797022801
+  }
+ ],
+ "garde_fou": {
+  "jour_paris": "2026-12-11",
+  "perte_du_jour": 360.61,
+  "seuil": -872.79,
+  "ouvertures_bloquees": false
+ },
+ "mode": "reel",
+ "securites": {
+  "arret_depuis_plus_haut": -0.34,
+  "perte_max_jour": -0.05,
+  "spread_max_pb": 2.9999999999999996,
+  "stop_obligatoire": true
+ },
+ "sommet": {
+  "plus_haut": 20945.21,
+  "recul": -0.1603,
+  "arret": false,
+  "heure_arret": null
+ },
+ "symbole_or": "XAUUSD.c",
+ "arret_distant": null,
+ "robot": {
+  "version_installee": 10,
+  "version_precedente": 9,
+  "en_marche": true,
+  "dernier_refus": null,
+  "derniere_erreur": null,
+  "plantages_10_min": 0,
+  "interface": "copy_sim/forex/ROBOT_INTERFACE.md"
+ }
+}
