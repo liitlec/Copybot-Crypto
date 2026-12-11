@@ -1445,3 +1445,19 @@ paniers réels 26/11 → 4/12. Tableau court en tête d'AVIS.md. Préparer une v
 - Attendre le positif fait finir plus de paniers candidats à ≥ 0 (42-63 % au lieu de 39 %), mais les autres perdent plus (U3 : −1,32 R au lieu de −0,24 R). Aucun placebo battu (Holm ≥ 0,23).
 - U2 attente 1 h jusqu'à +0,05 ATR : médiane 91 400 (contre 89 200), arrêt 3,6 % (contre 5,5 %). Mais son placebo fait aussi bien : c'est l'heure d'attente qui compte, pas le positif.
 - Détail : AVIS.md, donnees/lotu.csv.
+
+## 11/12 8 h 30 — Lot V : tirer plus des grandes tendances (demande écrite de Baptiste)
+Baptiste : « si je retire tout de suite ça aurait fait par exemple 1000 USC, et teste les idées que tu m'as dites ».
+Cas réel : panier vendeur du 10-11/12 à +1 250 USC latents, 3e renfort SAUTÉ par le budget (le gain latent qu'on
+rendrait jusqu'aux stops de secours occupe le budget alors que le panier ne peut plus finir sous son équilibre).
+Base v9 (R12 + sortie au temps, budget 1/3). Contrat figé avant calcul.
+V1 **argent de la maison** : dans le budget, le risque d'un panier = seulement ce qui le ferait finir sous son
+   point d'équilibre (prix moyen + spread) aux stops de secours ; un panier sécurisé ne compte plus (0).
+V2 **renfort financé par le gain** : renfort autorisé jusqu'à la taille de la pyramide si, au stop de secours APRÈS
+   le renfort, le panier reste ≥ 0 (≥ +0,5 R en variante) ; sinon règle v9.
+V3 **encaisser** (pour répondre à « retirer tout de suite ») : fermer le panier entier dès +X USC ou +k R latents
+   (k = 3 / 4 / 6 ; X = 5 % / 7 % du solde), puis reprise normale aux heures fixes.
+Références : v9 et v9 budget 0,4 (lot T : arrêt 9,0 %, médiane 93 100).
+Mesures habituelles (arrêt, médiane, 10e centile, rejeu, réserve, spread ×2, placebo/Holm pour V3 ; réglages V1/V2 :
+réserve et spread ×2 ≥ v9 exigés) ; rejeu des paniers réels 26/11 → 11/12, dont le vendeur du 10-11/12.
+Tableau court en tête d'AVIS.md. Préparer une v10 SANS la publier.
