@@ -83,14 +83,17 @@ def annonces():
 
 
 def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, pas1=None, vendredi=None, ven_p=None,
-             annonce=None, ann_p=None, fen_hasard=None, graine=None, u=None, u_p=None):
+             annonce=None, ann_p=None, fen_hasard=None, graine=None, u=None, u_p=None, encaisse=None, enc_p=None):
     """Copie de banc_lotr.simule_r (V7) + options du lot T.
     tps = (N heures, x ATR, max positions ou None) ; tps_p : probabilité de fermeture au hasard à l'âge N (placebo).
     pas1 : distance du 1er renfort (ATR). vendredi = max positions (3 ou 5) fermées le vendredi 23:00 serveur ;
     ven_p = (probabilité par marque horaire, max positions) : fermetures à des heures au hasard (placebo W / N3).
     annonce = ("N3", ann) ou ("NB", ann) ; fen_hasard : débuts de fenêtres d'1 h au hasard (placebo NB).
     u (lot U, avec tps) : sortie au temps « en positif », voir banc_lotu.py ; u_p : probabilité par bougie qui remplace
-    la condition « panier >= seuil net » (placebo). Sans u : identique au lot T."""
+    la condition « panier >= seuil net » (placebo). Sans u : identique au lot T.
+    encaisse (lot V3) : ("R", k) panier entier fermé dès +k R latents (au niveau exact, touché par le haut / bas de la
+    bougie) ; ("pct", X) idem avec k = X x 6 000 / ATR jour (X du solde avec la base nominale) ; enc_p : placebo,
+    fermeture à la clôture avec cette probabilité par bougie pour un panier à >= +1 R latent."""
     c, o, hi, lo, t = (d[x].values for x in ("cloture", "ouverture", "haut", "bas", "heure"))
     sp = d["sp"].values * mult
     hh, mm = (t // 3600) % 24, (t // 60) % 60
@@ -143,6 +146,17 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
             touche = (lo[i] <= niv) if s > 0 else (hi[i] + sp[i] >= niv)
             if touche:
                 ferme(p, s, i, niv, "v4"); del ouvert[s]; continue
+            if encaisse is not None or enc_p is not None:
+                W_ = sum(p["w"]); moy = sum(w * e for w, e in zip(p["w"], p["e"])) / W_
+                if enc_p is None:
+                    kR = encaisse[1] if encaisse[0] == "R" else encaisse[1] * 6000.0 / p["A"]
+                    cible = moy + s * kR * p["unite"] / W_
+                    if (hi[i] >= cible) if s > 0 else (lo[i] + sp[i] <= cible):
+                        ferme(p, s, i, cible, "encaisse"); del ouvert[s]; nferme += 1; continue
+                else:
+                    gR = sum(w * s * (marq(s, i) - e) for w, e in zip(p["w"], p["e"])) / p["unite"]
+                    if gR >= 1.0 and g_.random() < enc_p:
+                        ferme(p, s, i, marq(s, i), "encaisse"); del ouvert[s]; nferme += 1; continue
             regle = None
             if u is not None:
                 regle = _regle_u(u, u_p, g_, p, s, i, t, hi, lo, marq(s, i), tps)
