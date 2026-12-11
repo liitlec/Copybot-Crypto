@@ -1461,3 +1461,14 @@ Références : v9 et v9 budget 0,4 (lot T : arrêt 9,0 %, médiane 93 100).
 Mesures habituelles (arrêt, médiane, 10e centile, rejeu, réserve, spread ×2, placebo/Holm pour V3 ; réglages V1/V2 :
 réserve et spread ×2 ≥ v9 exigés) ; rejeu des paniers réels 26/11 → 11/12, dont le vendeur du 10-11/12.
 Tableau court en tête d'AVIS.md. Préparer une v10 SANS la publier.
+
+## 11/12 8 h 45 — v10 : reprise propre après une coupure (demande écrite de Baptiste : « Oui »)
+Constat lot V : après la coupure du pont réel (10/12 16 h 12 → 11/12 1 h 47 Paris), le 3e renfort du vendeur a été
+décidé au 1er tour avec un stop de secours périmé (3 838,97 au lieu de ≈ 3 756) → sauté à tort. v10 = v9 + reprise
+propre : au démarrage et après tout trou de plus de 15 min dans les bougies M5, recaler pour chaque panier le meilleur
+prix sur les bougies manquées (plus bas en vente / plus haut en achat depuis la dernière bougie vue), puis le stop
+suiveur, le niveau de sortie et le stop de secours chez le courtier, AVANT toute décision de renfort ou d'ouverture ;
+si le prix a franchi le niveau de sortie pendant la coupure, fermer le panier (raison « reprise »). Règles courtes :
+fermer à la reprise celles dont la tenue est dépassée. Rien d'autre ne change. Essais (nouvelle section : coupure de
+9 h simulée, renfort décidé avec le secours recalé ; panier sorti pendant la coupure). Préparer SANS publier ;
+résumé court à la session principale.
