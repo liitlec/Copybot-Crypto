@@ -83,7 +83,8 @@ def annonces():
 
 
 def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, pas1=None, vendredi=None, ven_p=None,
-             annonce=None, ann_p=None, fen_hasard=None, graine=None, u=None, u_p=None, encaisse=None, enc_p=None):
+             annonce=None, ann_p=None, fen_hasard=None, graine=None, u=None, u_p=None, encaisse=None, enc_p=None,
+             w=None, w_p=None):
     """Copie de banc_lotr.simule_r (V7) + options du lot T.
     tps = (N heures, x ATR, max positions ou None) ; tps_p : probabilité de fermeture au hasard à l'âge N (placebo).
     pas1 : distance du 1er renfort (ATR). vendredi = max positions (3 ou 5) fermées le vendredi 23:00 serveur ;
@@ -93,7 +94,8 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
     la condition « panier >= seuil net » (placebo). Sans u : identique au lot T.
     encaisse (lot V3) : ("R", k) panier entier fermé dès +k R latents (au niveau exact, touché par le haut / bas de la
     bougie) ; ("pct", X) idem avec k = X x 6 000 / ATR jour (X du solde avec la base nominale) ; enc_p : placebo,
-    fermeture à la clôture avec cette probabilité par bougie pour un panier à >= +1 R latent."""
+    fermeture à la clôture avec cette probabilité par bougie pour un panier à >= +1 R latent.
+    w (lot W, voir banc_lotw.py) : {"mode": "age"/"m15"/"h1"/"ema"/"test8"/"pm2", ...} ; w_p : placebo."""
     c, o, hi, lo, t = (d[x].values for x in ("cloture", "ouverture", "haut", "bas", "heure"))
     sp = d["sp"].values * mult
     hh, mm = (t // 3600) % 24, (t // 60) % 60
@@ -133,12 +135,23 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
         p["ev"].append((t[i], "fin", None, niv))
         P.append(dict(t0=t[p["i"]], t1=t[i], s=s, g=usd / p["unite"], usd=usd, npos=len(p["e"]), A=p["A"], retire=False,
                       jambes=p["jambes"], ev=p["ev"], heure=p["heure"], mfe=p["gmax"] / p["unite"], raison=raison,
-                      cand=bool(p.get("cand"))))
+                      cand=bool(p.get("cand")), w_on=bool(p.get("w_on"))))
 
     for i in range(debut, len(c)):
         for s in list(ouvert):
             p = ouvert[s]
             niv = LJ.niveau_sortie({"pal": (2, 4)}, s, p["meilleur"], p["e"], p["w"], p["A"], p["unite"], 0.0, sp[i])
+            if w is not None and w["mode"] == "pm2" and len(p["e"]) >= 2:      # lot W5 : point mort dès 2 positions
+                if not p.get("w_tire"):
+                    if w_p is not None:
+                        p["w_tire"] = True
+                        p["w_on"] = g_.random() < w_p
+                    elif s * (p["meilleur"] - p["e"][0]) >= w["mfe"] * p["A"]:
+                        p["w_tire"] = p["w_on"] = True
+                if p.get("w_on"):
+                    moyen2 = sum(a * b for a, b in zip(p["w"], p["e"])) / sum(p["w"])
+                    pm2 = moyen2 + s * sp[i]
+                    niv = max(niv, pm2) if s > 0 else min(niv, pm2)
             if len(p["e"]) >= 4:
                 moyen = sum(w * e for w, e in zip(p["w"], p["e"])) / sum(p["w"])
                 pm = moyen + s * sp[i]
@@ -146,6 +159,12 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
             touche = (lo[i] <= niv) if s > 0 else (hi[i] + sp[i] >= niv)
             if touche:
                 ferme(p, s, i, niv, "v4"); del ouvert[s]; continue
+            if w is not None and w["mode"] == "test8" and not p.get("w8") and t[i] - t[p["i"]] >= w["h"] * 3600:
+                p["w8"] = True                                     # lot W4 : 2e test au temps
+                ech = (g_.random() < w_p) if w_p is not None else (s * (p["meilleur"] - p["e"][0]) < w["x"] * p["A"])
+                if ech:
+                    p["w_on"] = True
+                    ferme(p, s, i, marq(s, i), "temps8"); del ouvert[s]; nferme += 1; continue
             if encaisse is not None or enc_p is not None:
                 W_ = sum(p["w"]); moy = sum(w * e for w, e in zip(p["w"], p["e"])) / W_
                 if enc_p is None:
@@ -184,6 +203,22 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
                 ferme(p, s, i, marq(s, i), regle); del ouvert[s]; nferme += 0 if u is not None else 1; continue
             p["meilleur"] = max(p["meilleur"], hi[i]) if s > 0 else min(p["meilleur"], lo[i])
             while len(p["e"]) < 5 and s * (c[i] - p["prochain"]) >= 0:
+                if w is not None and w["mode"] in ("age", "m15", "h1", "ema") and s * (c[i] - p["prochain"]) <= 0.5 * p["pas"]:
+                    premier = len(p["e"]) == 1
+                    if w["mode"] == "ema" or premier:                  # lot W1-W3 : renfort en attente
+                        if w_p is not None:
+                            att = g_.random() < w_p
+                        elif w["mode"] == "age":
+                            att = t[i] - t[p["i"]] < w["h"] * 3600
+                        elif w["mode"] == "m15":
+                            att = mm[i] % 15 != 10
+                        elif w["mode"] == "h1":
+                            att = mm[i] != 55
+                        else:
+                            att = s * (c[i] - ema[i]) < w["k"] * p["A"]
+                        if att:
+                            p["w_on"] = True
+                            break
                 if s * (c[i] - p["prochain"]) <= 0.5 * p["pas"]:
                     x = c[i] + (sp[i] if s > 0 else -sp[i]); n = float(len(p["w"]) + 1)
                     p["e"].append(x); p["w"].append(n)
