@@ -1501,3 +1501,9 @@ plus que tout le reste), alors que 2 tendances ont fait +13,84 $. Base v10 (= v9
 Aussi : pour aider Baptiste à décider de continuer ou non, situer le parcours réel (−12,3 % en 3 semaines, recul
 −16,2 %) dans la distribution des 2 000 parcours v9/v10 : part des parcours aussi bas ou pire à 3 semaines, et ce que
 ces parcours-là deviennent à 3, 6 et 12 mois.
+**FAIT 14/12 (labo, lot W)** : rien adopté, pas de v11.
+- Diagnostic : faux départs et grandes tendances indiscernables au 1er renfort (progrès 0,30 ATR, EMA 0,49 ATR, âge 1,5-1,8 h).
+- W2_M15 : médiane 97 800 (contre 89 200), arrêt 3,5 %, mais Holm 0,35 (brut 0,07), et elle casse la tendance réelle du 4/12 au rejeu.
+- W1_1h : intacte sur le 4/12, +4 300 de médiane, Holm 0,84.
+- W2_H1, W3, W4, W5 : coupent les tendances, médiane −23 000 à −47 000.
+- Point urgent (`w_situer.py`) : −12,3 % à 3 semaines = 5 % des parcours. Ces parcours finissent à une médiane de 69 500 à 12 mois ; 17 % sous 20 000 ; arrêt 9 %.

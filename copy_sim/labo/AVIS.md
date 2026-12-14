@@ -1,3 +1,49 @@
+# Avis pour Baptiste — 14/12/2026 (Lot W : les faux départs avec renfort)
+
+**Réponse courte : aucune règle n'est adoptée, on reste en v10, pas de v11.**
+- **Diagnostic :** au moment du 1er renfort, un faux départ ressemble trait pour trait à une grande tendance. Âge, progrès, distance à l'EMA, pente : tout est pareil. Rien ne permet de les trier à ce moment-là.
+- **La meilleure piste (W2_M15)** améliore tout dans le modèle, mais elle ne bat pas le hasard de façon sûre et casse ta tendance réelle du 4/12.
+
+Banc `banc_lotw.py` (contrat figé avant), base v10, 20 000 USC, 2 000 parcours, placebo 200 tirages, Holm sur 6.
+
+| Règle | Arrêt −34 % | Médiane 12 mois | 10e centile | Rejeu | Réserve | Spread ×2 | Faux départs (R) | Tendances ≥ 3 R | Placebo (Holm) | Tendance réelle du 4/12 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **v10** | 5,5 % | 89 200 | 29 100 | +125 700 | +5 200 | +120 000 | 74 (−166) | 31 (+668) | — | +4,43 R |
+| W1 : 1er renfort pas avant 1 h | 5,2 % | 93 500 | 33 000 | +125 600 | +5 500 | +119 800 | 64 (−148) | 29 (+648) | 0,84 (brut 0,28) | **intacte** |
+| **W2 : 1er renfort à la clôture M15** | **3,5 %** | **97 800** | **41 700** | **+128 900** | +5 300 | +124 000 | 60 (−135) | 31 (+646) | 0,35 (brut 0,07) | cassée (+0,05 R) |
+| W2 : 1er renfort à la clôture H1 | 4,2 % | 66 000 | 25 600 | +85 800 | +6 900 | +82 700 | 51 (−121) | 23 (+486) | 1,00 | cassée |
+| W3 : renforts à > 0,5 ATR de l'EMA | 8,7 % | 66 600 | 21 500 | +107 400 | −1 800 | +102 700 | 57 (−119) | 28 (+560) | 0,48 | cassée |
+| W4 : 2e test au temps (8 h, 0,75 ATR) | 7,0 % | 42 300 | 19 100 | +57 700 | −5 100 | +54 700 | 92 (−119) | 20 (+382) | 0,15 | cassée |
+| W5 : point mort dès 2 positions | 11,2 % | 43 500 | 18 000 | +53 900 | −4 900 | +38 900 | 48 (−103) | 21 (+443) | 1,00 | cassée |
+
+**Ce qu'il faut retenir**
+- **Médianes au 1er renfort, faux départs (74) contre grandes tendances (31)** :
+
+  | Trait | Faux départs | Grandes tendances |
+  |---|---|---|
+  | Âge du panier | 1,5 h | 1,8 h |
+  | Progrès max | 0,30 ATR | 0,30 ATR |
+  | Distance à l'EMA | 0,49 ATR | 0,49 ATR |
+  | Pente de l'EMA | 0,01 | 0,01 |
+  | Renfort entre 15 h et 17 h serveur | 41 % | 35 % |
+
+  Tes vrais faux départs ont le même profil (0,23 à 0,51 ATR de progrès au 1er renfort).
+- **Le vrai coût des faux départs est faible face aux tendances** : −166 R contre +668 R en 15 mois. Toute règle qui les coupe fort coupe aussi des tendances.
+  - W4 et W5 éliminent beaucoup de faux départs, mais perdent 10 tendances et la moitié du compte.
+  - W3 et W2_H1 font pareil, en moins fort.
+- **W2_M15** n'attend que la clôture du quart d'heure pour le 1er renfort :
+  - médiane +8 600 (IC +7 500 à +9 800) ;
+  - arrêt −2 points ;
+  - 10e centile +12 600.
+
+  Mais son placebo (attente au hasard, même nombre de renforts) fait presque aussi bien : p brut 0,07, Holm 0,35. Et sur tes vraies bougies, elle réduit la tendance du 2-4/12 à rien (+0,05 R au lieu de +4,43 R), car le renfort pris un peu plus tard change toute la suite du panier. Non adoptée, mais à surveiller.
+- **W1 (1 h)** garde ta tendance intacte et gagne un peu (+4 300 de médiane), sans preuve (placebo brut 0,28).
+- **Vente du 10-11/12** : reproduite au rejeu, mais elle y finit au point mort (+0,04 R) dans tous les cas, contre +1,64 R en réel. Les bougies démo diffèrent un peu.
+
+**Sur la question « arrêter ou continuer »** (envoyé en priorité) : un départ à −12,3 % en 3 semaines arrive dans 5 % des parcours du modèle. Ces parcours finissent à une médiane de 69 500 à 12 mois. 17 % finissent sous 20 000 et 9 % touchent l'arrêt. Le modèle suppose que l'avantage historique tient.
+
+Fichiers : `donnees/lotw.csv`, `donnees/lotw_traits_hist.csv`, `donnees/lotw_paniers_reels.csv`, `donnees/lotw_rejeu_reels.csv`, `donnees/lotw_situer.json`, `donnees/lotw_parcours.csv`.
+
 # Note — 11/12/2026 : v10 « reprise propre » préparée (NON publiée)
 
 **Elle traite le vrai problème de ton vendeur du 10-11/12 : au réveil du pont, le robot décidait sur un meilleur prix d'avant la coupure.**
