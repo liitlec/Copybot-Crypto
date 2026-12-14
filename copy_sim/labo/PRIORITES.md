@@ -1486,3 +1486,18 @@ résumé court à la session principale.
 - Rejeu 25/11-11/12 sans coupure : v9 et v10 identiques (382 trades, solde et valeur égaux).
 **PUBLIÉE 11/12** : v10 « reprise propre » publiée en réel sur l'accord écrit de Baptiste (« Installe la v10 ») ;
 essais OK, pont 17/17, rejeu sans coupure identique à v9 au centime.
+
+## 14/12 8 h 20 — Lot W : les faux départs avec renfort (demande écrite de Baptiste)
+Constat réel 25/11 → 14/12 : 6 paniers bt_or ont pris un renfort puis sont sortis au stop suiveur (−28,26 $ au total,
+plus que tout le reste), alors que 2 tendances ont fait +13,84 $. Base v10 (= v9 + reprise). Contrat figé avant.
+1. **Diagnostic** sur les 6 paniers réels et sur tous les paniers 08/25 → 11/26 : âge, progrès max (ATR), heure,
+   volatilité, distance à l'EMA 576, pente, nombre de renforts, ATR jour vs ATR 20 j, au moment du 1er renfort ;
+   ce qui distingue « faux départ avec renfort » des grandes tendances (≥ +3 R).
+2. **Règles candidates** (au plus 6, choisies AVANT de regarder les résultats de l'étape 3) : par ex. 1er renfort
+   seulement après N h ou après clôture M15/H1 au-delà du niveau ; renfort seulement si le prix est à > k ATR de
+   l'EMA 576 ; 2e test au temps (8 h, < 0,75 ATR) ; point mort dès 2 positions si le progrès max ≥ 0,5 ATR.
+3. Jugement habituel (2025-26 + réserve, 2 000 parcours, placebo, Holm, spread ×2) ; exiger que les 2 grandes
+   tendances réelles (4/12, 11/12) restent intactes au rejeu. Tableau court en tête d'AVIS.md ; v11 SANS publier.
+Aussi : pour aider Baptiste à décider de continuer ou non, situer le parcours réel (−12,3 % en 3 semaines, recul
+−16,2 %) dans la distribution des 2 000 parcours v9/v10 : part des parcours aussi bas ou pire à 3 semaines, et ce que
+ces parcours-là deviennent à 3, 6 et 12 mois.
