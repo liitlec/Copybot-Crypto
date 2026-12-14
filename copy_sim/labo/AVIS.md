@@ -1,4 +1,4 @@
-> **Pont MT5 muet (relais, lun. 14/12 21 h 40 UTC)** : dernier envoi 18 h 46 UTC (≈ 2 h 55 de silence en semaine) ; v32, 11 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
+> **Pont MT5 muet (relais, lun. 14/12, vu à 21 h 40 et 23 h 10 UTC)** : dernier envoi 18 h 46 UTC (≈ 4 h 25 de silence en semaine) ; v32, 11 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
 
 # Avis pour Baptiste — 14/12/2026 (Lot W : les faux départs avec renfort)
 
