@@ -1,0 +1,140 @@
+{
+ "ecrit": "2026-12-15T17:17:44Z",
+ "pont": 1,
+ "ordres_autorises": true,
+ "arret": null,
+ "consigne": "consigne absente : rien ne change",
+ "version_appliquee": 0,
+ "plafonds": {
+  "positions": 30,
+  "lots_par_position": 0.5
+ },
+ "solde": 65869.23,
+ "valeur": 88906.33,
+ "marge_libre": 85302.63,
+ "devise": "USD",
+ "levier": 500,
+ "positions": [],
+ "symboles": {
+  "XAUUSD": {
+   "bid": 3705.1,
+   "ask": 3705.31,
+   "spread_points": 21.0,
+   "point": 0.01,
+   "chiffres": 2,
+   "lot_min": 0.01,
+   "pas_lot": 0.01,
+   "taille_contrat": 100.0,
+   "heure_serveur": 1797362263
+  }
+ },
+ "positions_robot": [
+  {
+   "symbole": "XAUUSD",
+   "sens": "vente",
+   "lots": 0.01,
+   "prix_entree": 3722.97,
+   "prix_actuel": 3705.31,
+   "stop": 3747.67,
+   "objectif": null,
+   "profit": 17.66,
+   "ouverte_heure_serveur": 1797004200
+  },
+  {
+   "symbole": "XAUUSD",
+   "sens": "vente",
+   "lots": 0.01,
+   "prix_entree": 3722.97,
+   "prix_actuel": 3705.31,
+   "stop": 3747.97,
+   "objectif": null,
+   "profit": 17.66,
+   "ouverte_heure_serveur": 1797004200
+  },
+  {
+   "symbole": "XAUUSD",
+   "sens": "vente",
+   "lots": 0.01,
+   "prix_entree": 3694.78,
+   "prix_actuel": 3705.31,
+   "stop": 3747.67,
+   "objectif": null,
+   "profit": -10.53,
+   "ouverte_heure_serveur": 1797008100
+  },
+  {
+   "symbole": "XAUUSD",
+   "sens": "vente",
+   "lots": 0.02,
+   "prix_entree": 3694.79,
+   "prix_actuel": 3705.31,
+   "stop": 3747.97,
+   "objectif": null,
+   "profit": -21.04,
+   "ouverte_heure_serveur": 1797008100
+  },
+  {
+   "symbole": "XAUUSD",
+   "sens": "vente",
+   "lots": 0.01,
+   "prix_entree": 3666.98,
+   "prix_actuel": 3705.31,
+   "stop": 3747.67,
+   "objectif": null,
+   "profit": -38.33,
+   "ouverte_heure_serveur": 1797270900
+  },
+  {
+   "symbole": "XAUUSD",
+   "sens": "vente",
+   "lots": 0.03,
+   "prix_entree": 3667.01,
+   "prix_actuel": 3705.31,
+   "stop": 3747.97,
+   "objectif": null,
+   "profit": -114.9,
+   "ouverte_heure_serveur": 1797270900
+  },
+  {
+   "symbole": "XAUUSD",
+   "sens": "vente",
+   "lots": 0.01,
+   "prix_entree": 3697.45,
+   "prix_actuel": 3705.31,
+   "stop": 3729.04,
+   "objectif": null,
+   "profit": -7.86,
+   "ouverte_heure_serveur": 1797357918
+  },
+  {
+   "symbole": "XAUUSD",
+   "sens": "achat",
+   "lots": 0.01,
+   "prix_entree": 3701.44,
+   "prix_actuel": 3705.1,
+   "stop": 3693.13,
+   "objectif": null,
+   "profit": 3.66,
+   "ouverte_heure_serveur": 1797362101
+  }
+ ],
+ "garde_fou": {
+  "jour_paris": "2026-12-15",
+  "perte_du_jour": -145.51,
+  "seuil": -4513.51,
+  "ouvertures_bloquees": false
+ },
+ "robot": {
+  "version_installee": 32,
+  "version_precedente": 31,
+  "en_marche": true,
+  "dernier_refus": {
+   "version": 16,
+   "raison": "essais rates : PermissionError: [WinError 5] Acc�s refus�: 'C:\\\\Users\\\\bapti\\\\pont_mt5\\\\robot\\\\v16\\\\garde_essai.json.tmp' -> 'C:\\\\Users\\\\bapti\\\\pont_mt5\\\\robot\\\\v16\\\\garde_essai.json'",
+   "heure": "2026-11-17T11:25:43Z"
+  },
+  "derniere_erreur": null,
+  "plantages_10_min": 0,
+  "interface": "copy_sim/forex/ROBOT_INTERFACE.md"
+ }
+}
