@@ -1,4 +1,4 @@
-> Pont MT5 muet du lun. 14/12 18 h 46 UTC au mar. 15/12 ≈ 17:04 (heure du commit, fuseau +01:00), revenu depuis ; v32, 8 positions, pas d’erreur (relais, 15/12 16 h 40 UTC).
+> Pont MT5 muet du lun. 14/12 18 h 46 UTC au mar. 15/12 ≈ 16 h 04 UTC (≈ 21 h 20), revenu depuis ; v32, 8 positions, pas d’erreur (relais, 15/12 16 h 40 UTC).
 
 # Avis pour Baptiste — 14/12/2026 (Lot W : les faux départs avec renfort)
 
