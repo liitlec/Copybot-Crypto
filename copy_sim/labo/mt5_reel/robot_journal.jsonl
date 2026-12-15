@@ -1922,3 +1922,6 @@
 {"heure": "2026-12-14T18:14:58Z", "type": "note", "evenement": "sortie", "hypothese": "elan_m15", "raison": "temps", "ticket": 327126612, "sens": -1, "entree": 3677.55, "prix_sortie": null, "profit": 12.59}
 {"heure": "2026-12-14T18:15:01Z", "type": "ordre", "action": "ouverture", "symbole": "XAUUSD.c", "sens": "vente", "lots": 0.01, "stop": 3699.22, "id": "elan_m15", "prix_demande": 3664.11, "spread_points": 41.0, "objectif": null, "ok": true, "retcode": 10009, "prix_obtenu": null, "ticket": 327159680}
 {"heure": "2026-12-14T18:15:01Z", "type": "note", "evenement": "ouverture", "hypothese": "elan_m15", "sens": -1, "ok": true, "refus": null, "bid": 3664.13, "ask": 3664.54, "stop": 3699.22, "lots": 0.01, "prix_obtenu": null}
+{"heure": "2026-12-14T18:47:48Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 1}
+{"heure": "2026-12-14T18:47:54Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 2}
+{"heure": "2026-12-14T18:48:05Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 3}

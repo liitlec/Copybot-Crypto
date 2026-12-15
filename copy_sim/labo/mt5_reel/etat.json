@@ -1,95 +1,13 @@
 {
- "ecrit": "2026-12-14T18:45:27Z",
+ "ecrit": "2026-12-15T16:03:02Z",
  "pont": 1,
- "ordres_autorises": true,
- "arret": null,
+ "ordres_autorises": false,
+ "arret": "terminal MT5 injoignable : aucun ordre",
  "consigne": "consigne absente : rien ne change",
  "version_appliquee": 0,
  "plafonds": {
   "positions": 10,
   "lots_par_position": 0.25
- },
- "solde": 17706.96,
- "valeur": 18063.6,
- "marge_libre": 17930.69,
- "devise": "USC",
- "levier": 500,
- "positions": [],
- "symboles": {
-  "XAUUSD.c": {
-   "bid": 3671.8,
-   "ask": 3672.2,
-   "spread_points": 40.0,
-   "point": 0.01,
-   "chiffres": 2,
-   "lot_min": 0.01,
-   "pas_lot": 0.01,
-   "taille_contrat": 1.0,
-   "heure_serveur": 1797281126
-  }
- },
- "positions_robot": [
-  {
-   "symbole": "XAUUSD.c",
-   "sens": "vente",
-   "lots": 0.04,
-   "prix_entree": 3722.89,
-   "prix_actuel": 3672.2,
-   "stop": 3747.97,
-   "objectif": null,
-   "profit": 202.76,
-   "ouverte_heure_serveur": 1797004201
-  },
-  {
-   "symbole": "XAUUSD.c",
-   "sens": "vente",
-   "lots": 0.08,
-   "prix_entree": 3694.94,
-   "prix_actuel": 3672.2,
-   "stop": 3747.97,
-   "objectif": null,
-   "profit": 181.92,
-   "ouverte_heure_serveur": 1797008101
-  },
-  {
-   "symbole": "XAUUSD.c",
-   "sens": "vente",
-   "lots": 0.04,
-   "prix_entree": 3666.75,
-   "prix_actuel": 3672.2,
-   "stop": 3747.97,
-   "objectif": null,
-   "profit": -21.8,
-   "ouverte_heure_serveur": 1797270901
-  },
-  {
-   "symbole": "XAUUSD.c",
-   "sens": "vente",
-   "lots": 0.01,
-   "prix_entree": 3670.51,
-   "prix_actuel": 3672.2,
-   "stop": 3786.11,
-   "objectif": 3499.36,
-   "profit": -1.69,
-   "ouverte_heure_serveur": 1797271201
-  },
-  {
-   "symbole": "XAUUSD.c",
-   "sens": "vente",
-   "lots": 0.01,
-   "prix_entree": 3664.11,
-   "prix_actuel": 3672.2,
-   "stop": 3699.22,
-   "objectif": null,
-   "profit": -8.09,
-   "ouverte_heure_serveur": 1797279301
-  }
- ],
- "garde_fou": {
-  "jour_paris": "2026-12-14",
-  "perte_du_jour": 219.06,
-  "seuil": -876.12,
-  "ouvertures_bloquees": false
  },
  "mode": "reel",
  "securites": {
@@ -98,13 +16,6 @@
   "spread_max_pb": 2.9999999999999996,
   "stop_obligatoire": true
  },
- "sommet": {
-  "plus_haut": 20945.21,
-  "recul": -0.1376,
-  "arret": false,
-  "heure_arret": null
- },
- "symbole_or": "XAUUSD.c",
  "arret_distant": null,
  "robot": {
   "version_installee": 10,
