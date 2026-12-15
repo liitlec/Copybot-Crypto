@@ -1,4 +1,4 @@
-> **Pont MT5 de nouveau muet (relais, mar. 15/12, vu à 19 h 10 et 21 h 40 UTC)** : dernier envoi 17 h 17 UTC (≈ 4 h 25 en semaine), une heure à peine après la reprise d’une coupure de ≈ 21 h ; v32, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
+> **Pont MT5 de nouveau muet (relais, mar. 15/12, vu de 19 h 10 à 23 h 10 UTC)** : dernier envoi 17 h 17 UTC (≈ 5 h 55 en semaine), une heure à peine après la reprise d’une coupure de ≈ 21 h ; v32, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
 > Pont MT5 muet du lun. 14/12 18 h 46 UTC au mar. 15/12 ≈ 16 h 04 UTC (≈ 21 h 20), revenu depuis ; v32, 8 positions, pas d’erreur (relais, 15/12 16 h 40 UTC).
 
 # Avis pour Baptiste — 14/12/2026 (Lot W : les faux départs avec renfort)
