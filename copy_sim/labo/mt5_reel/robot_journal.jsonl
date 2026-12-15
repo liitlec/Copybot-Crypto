@@ -1925,3 +1925,8 @@
 {"heure": "2026-12-14T18:47:48Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 1}
 {"heure": "2026-12-14T18:47:54Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 2}
 {"heure": "2026-12-14T18:48:05Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 3}
+{"heure": "2026-12-15T16:04:15Z", "type": "note", "evenement": "sortie", "hypothese": "cassure_m15", "raison": "stop ou fermeture hors robot", "ticket": 327136426, "sens": -1, "entree": null, "dernier_profit": 1.1}
+{"heure": "2026-12-15T16:04:15Z", "type": "note", "evenement": "sortie", "hypothese": "elan_m15", "raison": "stop ou fermeture hors robot", "ticket": 327159680, "sens": -1, "entree": null, "dernier_profit": -5.3}
+{"heure": "2026-12-15T16:04:15Z", "type": "note", "evenement": "sortie panier", "hypothese": "bt_or_plus", "raison": "stop de secours du courtier", "sens": -1, "positions": 3, "profit": 407.52, "R": 1.36, "cumul_R": 0.87, "paniers": 3, "essai": "non prouve"}
+{"heure": "2026-12-15T16:04:16Z", "type": "ordre", "action": "ouverture", "symbole": "XAUUSD.c", "sens": "vente", "lots": 0.01, "stop": 3727.22, "id": "elan_m15", "prix_demande": 3695.53, "spread_points": 40.0, "objectif": null, "ok": true, "retcode": 10009, "prix_obtenu": null, "ticket": 327344417}
+{"heure": "2026-12-15T16:04:16Z", "type": "note", "evenement": "ouverture", "hypothese": "elan_m15", "sens": -1, "ok": true, "refus": null, "bid": 3695.53, "ask": 3695.93, "stop": 3727.22, "lots": 0.01, "prix_obtenu": null}

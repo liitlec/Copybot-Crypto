@@ -1,13 +1,39 @@
 {
- "ecrit": "2026-12-15T16:03:02Z",
+ "ecrit": "2026-12-15T16:04:15Z",
  "pont": 1,
- "ordres_autorises": false,
- "arret": "terminal MT5 injoignable : aucun ordre",
+ "ordres_autorises": true,
+ "arret": null,
  "consigne": "consigne absente : rien ne change",
  "version_appliquee": 0,
  "plafonds": {
   "positions": 10,
   "lots_par_position": 0.25
+ },
+ "solde": 18249.0,
+ "valeur": 18249.0,
+ "marge_libre": 18249.0,
+ "devise": "USC",
+ "levier": 500,
+ "positions": [],
+ "symboles": {
+  "XAUUSD.c": {
+   "bid": 3695.56,
+   "ask": 3695.96,
+   "spread_points": 40.0,
+   "point": 0.01,
+   "chiffres": 2,
+   "lot_min": 0.01,
+   "pas_lot": 0.01,
+   "taille_contrat": 1.0,
+   "heure_serveur": 1797357855
+  }
+ },
+ "positions_robot": [],
+ "garde_fou": {
+  "jour_paris": "2026-12-15",
+  "perte_du_jour": 0,
+  "seuil": -912.45,
+  "ouvertures_bloquees": false
  },
  "mode": "reel",
  "securites": {
@@ -16,6 +42,13 @@
   "spread_max_pb": 2.9999999999999996,
   "stop_obligatoire": true
  },
+ "sommet": {
+  "plus_haut": 20945.21,
+  "recul": -0.1287,
+  "arret": false,
+  "heure_arret": null
+ },
+ "symbole_or": "XAUUSD.c",
  "arret_distant": null,
  "robot": {
   "version_installee": 10,
