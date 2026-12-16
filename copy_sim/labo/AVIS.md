@@ -1,3 +1,5 @@
+> **Pont MT5 toujours muet (relais, mer. 16/12 16 h 40 UTC)** : dernier envoi mar. 15/12 17 h 17 UTC, soit ≈ 23 h 25 de silence en semaine ; v32 publiée = installée, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
+
 # Avis pour Baptiste — 16/12/2026 soir (Lot Y : rendre la grille utilisable)
 
 **Avis franc : je n'ai pas trouvé de moyen de refaire « 1 % par jour » sans ruine. Les réglages qui ne se ruinent pas ne gagnent presque rien.** Pas de variante démo préparée.
@@ -78,7 +80,6 @@ JLK Gold rejoué d'après sa description publique (`banc_lotx.py`, contrat figé
 
 Fichiers : `donnees/lotx_historique.csv`, `lotx_parcours.csv`, `lotx_stops.csv`, `lotx_actif_historique.csv`, `lotx_actif_parcours.csv`.
 
-> **Pont MT5 de nouveau muet (relais, du mar. 15/12 19 h 10 au mer. 16/12 1 h 40 UTC)** : dernier envoi 15/12 17 h 17 UTC (≈ 8 h 25 en semaine), une heure à peine après la reprise d’une coupure de ≈ 21 h ; v32, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
 > Pont MT5 muet du lun. 14/12 18 h 46 UTC au mar. 15/12 ≈ 16 h 04 UTC (≈ 21 h 20), revenu depuis ; v32, 8 positions, pas d’erreur (relais, 15/12 16 h 40 UTC).
 
 # Avis pour Baptiste — 14/12/2026 (Lot W : les faux départs avec renfort)
