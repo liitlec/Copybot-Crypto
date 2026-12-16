@@ -1555,3 +1555,18 @@ Rien en réel (réel coupé depuis le 14/12) ; si quelque chose tient : variante
 ## 16/12 — Réel ARRÊTÉ à distance, tout fermé (demande écrite de Baptiste : « arrête et ferme tout »)
 `mt5_reel/ARRET_DISTANT.json` = {"arret": true, "fermer_tout": true}. Effet au prochain démarrage du pont réel sur le
 PC : plus aucun ordre, positions du robot fermées. Ne JAMAIS retirer ce fichier sans accord écrit de Baptiste.
+
+## 16/12 soir — Lot Z : « trouve et analyse comment on peut y arriver » (1 %/jour, demande écrite de Baptiste)
+Baptiste : ses grilles auraient fait ≈ 1 %/jour de 02 à 09/2026 avec seulement 3 stops. Contrat figé avant calcul.
+Z0 **reproduire** : mois par mois 02 → 09/2026, JLK Gold d'origine, pas 2/5/10/15/20/30 $ (déjà demandé) ; quel
+   réglage donne « 3 stops + ≈ 1 %/jour » ? Si son historique MT5 arrive, le comparer trade par trade.
+Z1 **levier lot / pas** : à pas large (10-30 $), lot de départ ×1 / ×2 / ×3 / ×4 (0,01 → 0,04 sur 20 000 USC),
+   multiplicateur 1,2 / 1,3 / 1,4, niveaux max 8 / 12 / 25 : chercher les réglages à jour médian ≥ +1 % ET ≤ 0,5 stop
+   par mois ; RÉGLER sur 02-09/2026, JUGER hors échantillon sur 08/2025-01/2026 et 10-11/2026 (réserve).
+Z2 **pourquoi 02-09/2026 a marché** : comparer ces mois aux autres (ATR jour, amplitude, part de jours à tendance
+   > 1 ATR, efficacité directionnelle, gaps, annonces) ; une règle « marché favorable à la grille » fixée sur
+   2025 puis vérifiée sur 2026 (et l'inverse) ; placebo.
+Z3 **bascule grille / bt_or** : grille seulement quand la règle Z2 dit « favorable » ET aucun panier bt_or ≥ 2
+   positions ; sinon bt_or seul. Poche à retraits chaque soir en option.
+Mesures : jour médian, part de jours ≥ +1 %, stops/mois, argent retiré net, P(arrêt), médiane 12 mois, hors
+échantillon séparé du réglage. Avis franc (le risque de sur-ajustement à 8 mois est le premier danger).
