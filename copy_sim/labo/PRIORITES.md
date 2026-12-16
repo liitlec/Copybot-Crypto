@@ -1530,3 +1530,19 @@ publier en réel (le réel est coupé par Baptiste depuis le 14/12).
 - Grille active (a, b, c) : peu d'effet, ou la grille ne travaille plus (c).
 - Corrélation ≈ 0 ; bt_or ne rattrape qu'une partie des stops.
 - H3a non rejoué.
+
+## 16/12 soir — Lot Y : rendre la grille utilisable (demande écrite de Baptiste : « trouve un moyen de les utiliser
+quand même et refaire 1 % par jour »)
+Base : JLK Gold rejoué (banc_lotx.py, corrigé). Contrat figé avant calcul ; objectif annoncé : la plus haute part de
+jours ≥ +1 % SANS ruine, et le meilleur argent net retiré à 12 mois. Pistes (grille seule puis avec bt_or v10) :
+Y1 **désamorcer la martingale** : multiplicateur 1,0 / 1,1 / 1,2 ; niveaux max 5 / 8 / 12 ; stop du panier −2 / −5 /
+   −10 % du compte (au lieu de −30 %) ; sortie au temps du panier (N h).
+Y2 **filtres de marché** : seulement Asie / hors annonces (calendrier emploi, inflation, Fed) / ATR jour sous sa
+   médiane 20 j / pas de panier contre un panier bt_or de 2 positions et plus ; pause d'un jour après un stop.
+Y3 **poche à retraits** : grille sur une poche de 10 / 25 % du capital ; chaque soir (ou semaine) le gain au-dessus
+   du départ de la poche est versé au reste du compte (bt_or ou coffre) ; après un stop, poche rechargée au plus 1 /
+   2 fois par mois ou jamais. Mesurer l'argent net sorti de la poche, P(ruine de la poche), effet sur le compte total.
+Y4 **combinaisons** des meilleurs Y1-Y3.
+Mesures : jour médian, part de jours ≥ +1 %, stops par mois, P(arrêt −34 % du compte total), médiane et 10e centile
+12 mois, rejeu, réserve, spread ×2 ; placebo pour les filtres Y2 (mêmes jours exclus au hasard), Holm. Avis franc.
+Rien en réel (réel coupé depuis le 14/12) ; si quelque chose tient : variante démo `_opt` préparée SANS publier.
