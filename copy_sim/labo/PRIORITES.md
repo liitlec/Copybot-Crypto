@@ -1507,3 +1507,20 @@ ces parcours-là deviennent à 3, 6 et 12 mois.
 - W1_1h : intacte sur le 4/12, +4 300 de médiane, Holm 0,84.
 - W2_H1, W3, W4, W5 : coupent les tendances, médiane −23 000 à −47 000.
 - Point urgent (`w_situer.py`) : −12,3 % à 3 semaines = 5 % des parcours. Ces parcours finissent à une médiane de 69 500 à 12 mois ; 17 % sous 20 000 ; arrêt 9 %.
+
+## 16/12 — Lot X : grilles de l'ami de Baptiste + bt_or ensemble (demande écrite de Baptiste)
+Baptiste : « j'aimerais les utiliser avec bt_or aussi, comme ça s'il y a une vraie tendance et qu'ils perdent, bt_or
+rattrape ». Robots gratuits du MQL5 Market (vendeur Lucas I. I. Karabulut, v1.0, publiés 15-16/12/2026, aucun
+résultat publié) ; rejouer d'après leur description publique (pages produit 217417 et 217423) :
+- **JLK Gold** : sens EMA 21/50 M30 ; panier dans un sens, +1 position à chaque pas de grille CONTRE le prix, lots
+  x1,4 par niveau, 25 positions max, sortie du panier entier au prix moyen pondéré + 20 pips (1 pip = 0,10 $) ;
+  stop global −30 % du solde, marge < 150 % ; heures 03:05-18:00 serveur ; filtre « gate » coupé. Pas de grille et
+  lot de départ NON publiés : tester pas = 2 / 5 / 10 / 20 $ et lot de départ 0,01 sur 20 000 USC (et 0,01 par
+  10 000 USC).
+- **H3a Gold Grid** (si faisable proprement) : Buy Stop / Sell Stop suiveurs à distance ATR(M1), table puis x1,29,
+  objectif de panier dynamique, stop −30 % ; filtres optionnels coupés (défauts).
+Mesures, chacun SEUL puis AVEC bt_or v10 (mêmes 20 000 USC, budget de bt_or calculé sur la valeur totale) :
+corrélation journalière grille / bt_or ; P(arrêt −34 %), médiane, 10e centile à 12 mois ; rejeu 08/25 → 11/26,
+réserve, spread ×2 ; nombre de stops −30 % de la grille et ce que bt_or faisait ces jours-là (rattrape-t-il ?) ;
+part du capital à donner à chacun (0/25/50/75/100 %) pour le meilleur couple. Descriptif + avis franc. Ne rien
+publier en réel (le réel est coupé par Baptiste depuis le 14/12).
