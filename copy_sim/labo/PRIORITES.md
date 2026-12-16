@@ -1546,3 +1546,8 @@ Y4 **combinaisons** des meilleurs Y1-Y3.
 Mesures : jour médian, part de jours ≥ +1 %, stops par mois, P(arrêt −34 % du compte total), médiane et 10e centile
 12 mois, rejeu, réserve, spread ×2 ; placebo pour les filtres Y2 (mêmes jours exclus au hasard), Holm. Avis franc.
 Rien en réel (réel coupé depuis le 14/12) ; si quelque chose tient : variante démo `_opt` préparée SANS publier.
+**FAIT 16/12 soir (labo, lot Y)** : rien ne tient, pas de variante démo.
+- Y1 (216 réglages) : 8 sans ruine. Le choisi (pas 20 $, ×1,2, 8 niveaux, −5 %) : 6 % de jours ≥ +1 %, médiane 20 100 à 12 mois.
+- Y2 : aucun filtre (Holm 0,4-1).
+- Y3 poche : net sorti médian +200 à +540 USC par an (négatif avec recharges) ; compte total 70 700-81 300, contre 89 200 avec bt_or seul.
+- 1 %/jour et absence de ruine s'excluent.

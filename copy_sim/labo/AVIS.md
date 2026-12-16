@@ -1,3 +1,36 @@
+# Avis pour Baptiste — 16/12/2026 soir (Lot Y : rendre la grille utilisable)
+
+**Avis franc : je n'ai pas trouvé de moyen de refaire « 1 % par jour » sans ruine. Les réglages qui ne se ruinent pas ne gagnent presque rien.** Pas de variante démo préparée.
+
+Banc `banc_loty.py` (contrat et règle de choix figés avant), 216 réglages, grille seule sur 20 000 USC, puis avec bt_or v10 ; 2 000 parcours de 12 mois.
+
+| Montage | Jours ≥ +1 % | Jour médian | Stops par mois | Médiane 12 mois | Arrêt −34 % | Rejeu 08/25-08/26 |
+|---|---|---|---|---|---|---|
+| JLK d'origine, pas 5 $ | 62 % | +1,9 % | 2,5 | 950 (compte vidé) | 99 % | −19 000 |
+| JLK d'origine, pas 10 $ | 11 % | +0,5 % | 0,3 | 27 300 | 65 % | +2 800 |
+| Le plus de jours ≥ +1 % (pas 2 $, ×1,1, 12 niveaux, −10 %) | 40 % | 0 % | 9,9 | 990 (vidé) | 99 % | −18 900 |
+| **Réglage choisi : le plus de jours ≥ +1 % SANS ruine** (pas 20 $, ×1,2, 8 niveaux, −5 %) | **6 %** | +0,2 % | 1,1 | 20 100 (+0,5 %) | 1,8 % | +1 700 |
+| Meilleure médiane (pas 10 $, ×1,2, 12 niveaux, −10 %) | 8 % | +0,3 % | 0,5 | 28 100 | 9,8 % | +14 600 (réserve −3 200) |
+| + filtres (Asie, hors annonces, ATR calme, veto bt_or, pause) | 2-7 % | ≈ 0 | 0,5-1,1 | 19 700-22 100 | ≤ 2 % | +200 à +4 400 |
+| Poche 25 % (retrait chaque soir, sans recharge) + 75 % bt_or | 44 % des jours de la poche | +0,7 % | 6,6 | **compte total 70 700** | 2,4 % | compte +93 800 |
+| Poche 10 % + 90 % bt_or | 32 % | −1,5 % | 17,8 | compte total 81 300 | 2,2 % | compte +112 000 |
+| **bt_or v10 seul** | — | — | — | **89 200** | 5,5 % | +125 700 |
+
+**Ce qu'il faut retenir**
+- **Le « 1 % par jour » et l'absence de ruine s'excluent.** Plus la grille vise de jours à +1 %, plus elle se vide vite. Parmi les 216 réglages, 8 seulement ne se ruinent pas sur 12 mois, et le meilleur d'entre eux fait +1 % un jour sur seize et gagne environ +100 USC par an.
+- **Désamorcer la martingale** (×1,0 à ×1,2, 5 à 12 niveaux, stop −2 à −10 %) supprime le gros stop, mais remplace un grand stop par beaucoup de petits : 1 à 18 par mois. Le petit gain de chaque panier (prix moyen + 2 $) ne les paie pas.
+- **Aucun filtre ne bat le hasard** : Holm 0,4 à 1. Le veto bt_or est le moins mauvais (p brut 0,08), mais trop faible.
+- **La poche à retraits** montre bien des jours à +1 % (32 à 44 % des jours de la poche), mais l'argent net réellement sorti est minuscule :
+  - +200 à +540 USC médian par an sans recharge, souvent 0 ;
+  - négatif avec recharges (−1 100 à −1 700) ;
+  - et elle coûte 8 000 à 18 000 de médiane au compte, car autant de capital ne travaille plus avec bt_or.
+
+**Pourquoi** : sur l'or 2025-2026, chaque petit gain de grille est payé par des mouvements de 20 à 100 $ dans un seul sens. Les stops rendent plus que les jours à +1 % ne rapportent. C'est la même raison qui fait gagner bt_or, qui suit ces mouvements.
+
+Si Baptiste tient à les garder : au plus 10 % du compte, en poche séparée, retraits chaque soir, sans recharge, en sachant que l'espérance est autour de zéro. Rien de cela ne mérite une variante démo.
+
+Fichiers : `donnees/loty_y1.csv` (216 réglages), `loty_y2.csv`, `loty_y3.csv`, `loty_resume.json`.
+
 # Avis pour Baptiste — 16/12/2026 (Lot X : les grilles de ton ami, seules et avec bt_or)
 
 **Avis franc : je ne les mettrais pas sur ton compte, ni seules ni avec bt_or.**
