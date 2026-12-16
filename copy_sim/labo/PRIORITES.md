@@ -1551,3 +1551,7 @@ Rien en réel (réel coupé depuis le 14/12) ; si quelque chose tient : variante
 - Y2 : aucun filtre (Holm 0,4-1).
 - Y3 poche : net sorti médian +200 à +540 USC par an (négatif avec recharges) ; compte total 70 700-81 300, contre 89 200 avec bt_or seul.
 - 1 %/jour et absence de ruine s'excluent.
+
+## 16/12 — Réel ARRÊTÉ à distance, tout fermé (demande écrite de Baptiste : « arrête et ferme tout »)
+`mt5_reel/ARRET_DISTANT.json` = {"arret": true, "fermer_tout": true}. Effet au prochain démarrage du pont réel sur le
+PC : plus aucun ordre, positions du robot fermées. Ne JAMAIS retirer ce fichier sans accord écrit de Baptiste.
