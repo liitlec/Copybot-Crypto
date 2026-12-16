@@ -1,3 +1,50 @@
+# Avis pour Baptiste — 16/12/2026 (Lot X : les grilles de ton ami, seules et avec bt_or)
+
+**Avis franc : je ne les mettrais pas sur ton compte, ni seules ni avec bt_or.**
+- **Le « au moins 1 % par jour » est réel.** Avec un pas de 2 à 5 $, la grille gagne +2,3 % un jour médian, et deux jours sur trois au moins +1 %.
+- **Mais elle touche son stop −30 % une à deux fois par mois.** Sur 15 mois d'or, elle vide son compte dans tous les réglages serrés.
+- **Avec bt_or, chaque part donnée à la grille fait baisser le compte médian** et monter le risque.
+- **bt_or ne « rattrape » pas** : il gagne le jour du stop une fois sur deux à trois sur quatre, mais bien moins que la perte de la grille.
+
+JLK Gold rejoué d'après sa description publique (`banc_lotx.py`, contrat figé avant). Pas et lot de départ non publiés, donc testés. Lot 0,01 fixe sur 20 000 USC. H3a non rejoué (objectif « dynamique » et table de lots non décrits).
+
+**La grille seule, historique 08/2025 → 11/2026** :
+
+| Pas | Jour médian | Jours ≥ +1 % | Rendement moyen/jour | Stops −30 % par mois | Fin (départ 20 000) |
+|---|---|---|---|---|---|
+| 2 $ | +2,4 % | 65 % | −3,7 % (pertes des stops) | 1,1 | compte vidé en 57 jours de bourse |
+| 5 $ | +2,3 % | 70 % | −0,4 % | 2,1 | compte vidé en 244 jours |
+| 10 $ | +0,4 % | 11 % | +0,2 % | 0,25 | 28 900 (plus haut 35 300) |
+| 20 $ | +0,6 % | 27 % | −0,1 % | 0,5 | 10 800 |
+
+**2 000 parcours de 12 mois** (mêmes semaines que bt_or), compte total départ 20 000 :
+
+| Montage | Arrêt −34 % | Compte médian 12 mois | 10e centile | Grille vidée |
+|---|---|---|---|---|
+| **bt_or v10 seul** | 5,5 % | **89 200** | 29 100 | — |
+| Grille seule, pas 2 / 5 $ | 99-100 % | 12 600 / 14 500 | ≈ 11 000 | 100 / 69 % |
+| Grille seule, pas 10 / 20 $ | 65 / 56 % | 19 400 / 17 300 | ≈ 11 800 | 2 / 1 % |
+| 25 % grille (pas 20 $) + 75 % bt_or | 1,4 % | 72 700 | 30 100 | 13 % |
+| 50 % grille (pas 20 $) + 50 % bt_or | 5,4 % | 53 500 | 24 300 | 3 % |
+| 25 % grille (pas 10 $) + 75 % bt_or | 17,9 % | 69 200 | 16 500 | 56 % |
+| 50 % grille (pas 2-5 $) + 50 % bt_or | 72-82 % | 13 600-17 500 | ≈ 13 000 | 88-100 % |
+
+**Grille « active », avec bt_or comme détecteur de tendance (ton idée)** :
+- **(a) pas de niveau contre un panier bt_or de 2 positions** et **(b) en plus, fermeture au point mort** : ça change peu.
+  - Meilleur cas, (b) pas 20 $ seule : médiane 25 100, arrêt 33 %, 1,4 stop par an.
+  - Avec 25 % de grille : médiane 69 600, arrêt 8 %.
+- **(c) grille seulement quand bt_or est sans panier depuis plus de 4 h** : plus de stops, mais la grille ne travaille presque plus (bt_or est « libre » 12 % du temps). Elle gagne environ +0,0 % par jour (+1 000 à +1 700 en 12 mois sur 20 000).
+  - Avec 25 % de grille : arrêt 0 %, mais médiane 72 000 à 73 500 au lieu de 89 200 pour bt_or seul.
+
+**Ce qu'il faut retenir**
+- **Corrélation journalière grille / bt_or ≈ 0 (−0,2 à +0,04)** : les deux sont bien indépendants. Mais la grille a une espérance négative ou nulle à 12 mois, alors que bt_or est positif. Mélanger dilue bt_or sans le protéger.
+- **Le seul effet « utile »** : 25 % en grille à pas large (20 $) fait baisser le risque d'arrêt du compte (1,4 % au lieu de 5,5 %). Mais on perd 16 500 de médiane. Mettre 25 % de côté sans trader fait à peu près pareil.
+- **Les jours de stop de la grille** (pas 2 / 5 / 10 / 20 $ : 18 / 33 / 4 / 8 stops, −41 000 / −97 000 / −37 000 / −30 000 en tout) : bt_or a gagné +8 000 / +24 000 / +7 500 / +23 000 ces jours-là. Il ne rattrape qu'une partie, et pas les jours suivants.
+- **Pourquoi tu as vu « au moins 1 % par jour »** : c'est vrai la plupart des jours. Mais les stops −30 % reviennent environ tous les 15 jours à 1 mois. Ton expérience colle au modèle.
+- **Limites** : rejeu d'après une description (pas le code). Bougies M5 (une grille réelle voit chaque tick). Pas et lot de départ supposés. Si Baptiste envoie son historique MT5 réel de ces grilles, je le compare au rejeu.
+
+Fichiers : `donnees/lotx_historique.csv`, `lotx_parcours.csv`, `lotx_stops.csv`, `lotx_actif_historique.csv`, `lotx_actif_parcours.csv`.
+
 > **Pont MT5 de nouveau muet (relais, du mar. 15/12 19 h 10 au mer. 16/12 1 h 40 UTC)** : dernier envoi 15/12 17 h 17 UTC (≈ 8 h 25 en semaine), une heure à peine après la reprise d’une coupure de ≈ 21 h ; v32, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
 > Pont MT5 muet du lun. 14/12 18 h 46 UTC au mar. 15/12 ≈ 16 h 04 UTC (≈ 21 h 20), revenu depuis ; v32, 8 positions, pas d’erreur (relais, 15/12 16 h 40 UTC).
 

@@ -1524,3 +1524,9 @@ corrélation journalière grille / bt_or ; P(arrêt −34 %), médiane, 10e cent
 réserve, spread ×2 ; nombre de stops −30 % de la grille et ce que bt_or faisait ces jours-là (rattrape-t-il ?) ;
 part du capital à donner à chacun (0/25/50/75/100 %) pour le meilleur couple. Descriptif + avis franc. Ne rien
 publier en réel (le réel est coupé par Baptiste depuis le 14/12).
+**FAIT 16/12 (labo, lot X, descriptif)** : déconseillé, seule ou avec bt_or.
+- JLK Gold (rejoué d'après sa description) : pas de 2-5 $ : +2,3 % le jour médian et 65-70 % des jours ≥ +1 %, mais 1-2 stops −30 % par mois ; compte vidé en 57-244 jours. Pas de 10-20 $ : survit 15 mois, mais 56-65 % d'arrêt sur les parcours de 12 mois.
+- Avec bt_or : toute part de grille fait baisser la médiane (89 200 avec bt_or seul). Meilleur : 25 % de grille à pas de 20 $, arrêt 1,4 %, médiane 72 700.
+- Grille active (a, b, c) : peu d'effet, ou la grille ne travaille plus (c).
+- Corrélation ≈ 0 ; bt_or ne rattrape qu'une partie des stops.
+- H3a non rejoué.
