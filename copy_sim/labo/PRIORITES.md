@@ -1570,3 +1570,8 @@ Z3 **bascule grille / bt_or** : grille seulement quand la règle Z2 dit « favor
    positions ; sinon bt_or seul. Poche à retraits chaque soir en option.
 Mesures : jour médian, part de jours ≥ +1 %, stops/mois, argent retiré net, P(arrêt), médiane 12 mois, hors
 échantillon séparé du réglage. Avis franc (le risque de sur-ajustement à 8 mois est le premier danger).
+**FAIT 17/12 (labo, lot Z)** : sur-ajustement, déconseillé.
+- Z0 : aucun pas ne donne « 3 stops + 1 %/jour » (pas 10 $ : 3 stops mais +0,55 %/jour ; pas 5 $ : +1,3 % mais 23 stops).
+- Z1 : pas 25 $, lot 0,04, ×1,3 : +1,08 %/jour, ×1,82 sur 02-09/2026, mais ×0,50 sur 08/25-01/26 et 87 % d'arrêt sur les parcours de 12 mois.
+- Z2 : aucune règle de marché (corrélations |r| ≤ 0,27 ; placebos 0,16 / 0,52).
+- Z3 : bascule 25 % + retraits : arrêt 3,8 %, médiane 72 000 (contre 89 200 bt_or seul), +1 600 retirés.

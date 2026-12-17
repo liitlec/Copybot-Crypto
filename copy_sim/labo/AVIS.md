@@ -1,3 +1,43 @@
+# Avis pour Baptiste — 17/12/2026 (Lot Z : « comment y arriver », 1 %/jour avec la grille)
+
+**Avis franc : on PEUT régler la grille pour faire ≈ 1 %/jour sur février-septembre 2026, mais c'est du sur-ajustement. Le même réglage perd la moitié du compte sur les 6 mois d'avant, et se ruine dans 87 % des parcours de 12 mois.** Je ne le conseille pas, même en petite poche à côté de bt_or.
+
+Banc `banc_lotz.py` (contrat figé avant ; Z0 plus bas).
+
+**Z1 — le réglage qui atteint la cible sur 02-09/2026** : 4 réglages sur 180 font un jour médian ≥ +1 % avec ≤ 0,5 stop par mois. Tous au pas de 25 $ avec un lot de départ ×4 (0,04 sur 20 000). Le meilleur (×1,3, 8 niveaux) :
+
+| Période | Jour médian | Jours ≥ +1 % | Stops par mois | Résultat | Pire mois |
+|---|---|---|---|---|---|
+| **Réglage 02-09/2026** | **+1,08 %** | 52 % | 0,5 | **×1,82** | −21 % |
+| Hors échantillon 08/2025-01/2026 | +0,66 % | 42 % | **1,0** | **×0,50** | **−39 %** |
+| Hors échantillon 10-11/2026 | +0,48 % | 40 % | 0 | ×1,21 | — |
+| 2 000 parcours de 12 mois | — | — | 9,5 stops par an | médiane 20 000, 10e centile 6 000 | **arrêt −34 % : 87 %** |
+
+**Z2 — pourquoi 02-09/2026 a marché** : aucun trait du marché ne l'explique clairement.
+- Les corrélations des résultats mensuels avec l'ATR, l'amplitude, les jours de tendance, l'efficacité directionnelle, les trous et les annonces vont de −0,23 à +0,27.
+- Les mois gagnants et perdants se mélangent dans la période : 03/2026 +51 %, puis 04 et 05 −9 % et −15 %.
+- **Règle « marché calme » (efficacité directionnelle des 10 jours sous la médiane)** :
+  - réglée sur 2025 puis appliquée à 2026 : ×2,02 contre ×2,04 sans règle, aucun gain (placebo p 0,16) ;
+  - réglée sur 2026 puis appliquée à 2025 : ×0,88 contre ×0,50, mais des jours interdits au hasard font autant (placebo p 0,52).
+- **Pas de règle « marché favorable » solide.**
+
+**Z3 — bascule grille / bt_or (25 % grille, 75 % bt_or, 2 000 parcours)** :
+
+| Montage | Arrêt −34 % du compte | Compte médian 12 mois | 10e centile | Argent net retiré |
+|---|---|---|---|---|
+| **bt_or v10 seul** | 5,5 % | **89 200** | 29 100 | — |
+| Grille Z1 toujours + bt_or | 10,6 % | 69 700 | 19 800 | 0 |
+| Grille en bascule (jours calmes, sans panier bt_or ≥ 2) + bt_or | 6,4 % | 72 000 | 24 400 | 0 |
+| Idem + retrait de la poche chaque soir | 3,8 % | 72 000 | 25 200 | +1 600 médian |
+
+**Ce qu'il faut retenir**
+- **Le « 1 %/jour » de ton souvenir est atteignable sur ces 8 mois en jouant 4 fois plus gros au pas de 25 $.** C'est exactement le genre de réglage choisi après coup qui ne se répète pas : sur les 6 mois d'avant, il fait −50 %.
+- **Aucune règle de marché ne prévient les mauvais mois** (placebos 0,16 et 0,52).
+- **La bascule avec bt_or** limite les dégâts (arrêt 3,8-6,4 %), mais coûte 17 000 de médiane pour environ +1 600 retirés.
+- **Une grille peut faire 1 %/jour pendant des mois, puis rendre tout en quelques stops.** Tes 3 stops de février-septembre en sont la trace. Sur 15 mois d'or, l'espérance de ces grilles est nulle ou négative ; celle de bt_or est positive.
+
+Fichiers : `donnees/lotz_z1_reglage.csv` (180 réglages), `lotz_z1_retenus.csv`, `lotz_z2_mois.csv`, `lotz_z2_regle.csv`, `lotz_z3.csv`.
+
 # Avis pour Baptiste — 17/12/2026 (Lot Z, Z0 : tes grilles de février à septembre 2026)
 
 **Réponse courte : aucun pas ne reproduit « 3 stops et environ 1 % par jour ». C'est l'un ou l'autre.**
