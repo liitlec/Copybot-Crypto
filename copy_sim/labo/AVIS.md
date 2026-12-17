@@ -1,3 +1,5 @@
+> **Pont MT5 démo toujours muet (relais, jeu. 17/12 6 h 40 UTC)** : dernier envoi mar. 15/12 17 h 17 UTC, soit ≈ 37 h 25 de silence en semaine ; v32 publiée = installée, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
+
 # Avis pour Baptiste — 17/12/2026 (Lot Z : « comment y arriver », 1 %/jour avec la grille)
 
 **Avis franc : on PEUT régler la grille pour faire ≈ 1 %/jour sur février-septembre 2026, mais c'est du sur-ajustement. Le même réglage perd la moitié du compte sur les 6 mois d'avant, et se ruine dans 87 % des parcours de 12 mois.** Je ne le conseille pas, même en petite poche à côté de bt_or.
@@ -73,7 +75,6 @@ JLK Gold d'origine (×1,4, 25 niveaux, stop −30 %, lot 0,01), départ 20 000 U
 
 Z1 à Z3 suivent. Fichiers : `donnees/lotz_z0_mois.csv`, `donnees/lotz_z0_total.csv`.
 
-> **Pont MT5 démo toujours muet (relais, jeu. 17/12 4 h 10 UTC)** : dernier envoi mar. 15/12 17 h 17 UTC, soit ≈ 34 h 55 de silence en semaine ; v32 publiée = installée, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
 
 # Avis pour Baptiste — 16/12/2026 soir (Lot Y : rendre la grille utilisable)
 
