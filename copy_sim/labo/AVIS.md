@@ -1,3 +1,38 @@
+# Avis pour Baptiste — 17/12/2026 (Lot Z, Z0 : tes grilles de février à septembre 2026)
+
+**Réponse courte : aucun pas ne reproduit « 3 stops et environ 1 % par jour ». C'est l'un ou l'autre.**
+- **Pas de 10 $** : exactement 3 stops (23/03, 29/05, 19/08), mais +0,55 % un jour médian, et 17 % seulement des jours à +1 %.
+- **Pas de 5 $** : +1,3 % un jour médian et un jour sur deux à +1 %, mais 23 stops et le compte vidé en juillet.
+
+JLK Gold d'origine (×1,4, 25 niveaux, stop −30 %, lot 0,01), départ 20 000 USC le 01/02/2026, jusqu'au 30/09/2026 (`banc_lotz.py z0`, contrat figé avant).
+
+| Pas | Stops −30 % | Jour médian | Jours ≥ +1 % | Fin au 30/09 | Rendement composé par jour |
+|---|---|---|---|---|---|
+| 2 $ | 17 (tous en février) | 0 % | 1 % | 876 (vidé en février) | −1,8 % |
+| 5 $ | 23 | +1,27 % | 52 % | 962 (vidé en juillet) | −1,75 % |
+| **10 $** | **3** | +0,55 % | 17 % | 23 150 (×1,16) | +0,09 % |
+| 15 $ | 3 | +0,46 % | 10 % | 17 000 (×0,85) | −0,09 % |
+| 20 $ | 0 | +0,26 % | 7 % | **34 100 (×1,71)** | +0,31 % |
+| 30 $ | 1 | +0,27 % | 9 % | 24 000 (×1,20) | +0,11 % |
+
+**Mois par mois, pas de 10 $** (celui qui a tes 3 stops) :
+
+| Mois | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 |
+|---|---|---|---|---|---|---|---|---|
+| Résultat | +24,5 % | **−11,0 %** | +18,3 % | **−21,4 %** | +15,1 % | +11,1 % | **−22,4 %** | +13,3 % |
+| Stops | 0 | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| Jour médian | +0,69 % | +1,06 % | +0,56 % | +0,50 % | +0,66 % | +0,32 % | +0,51 % | +0,55 % |
+| Jours ≥ +1 % | 37 % | 55 % | 9 % | 5 % | 14 % | 13 % | 0 % | 9 % |
+
+**Ce qu'il faut retenir**
+- **Les « bons mois » sont vrais** : +11 à +25 % par mois au pas de 10 $. Mais chacun des 3 stops efface environ un mois et demi de gains (−11 à −22 % du compte).
+  - Au pas de 10 $, sur 8 mois : ×1,16, soit environ +0,09 % par jour composé, pas 1 %.
+  - Au pas de 20 $ : 0 stop et ×1,71, mais seulement +0,26 % un jour médian.
+- **Ce qui rapprocherait de ton souvenir** : un lot de départ plus gros (×2 à ×4) au pas de 10 à 20 $. Les % par jour doublent ou quadruplent, les stops aussi. C'est l'objet de Z1, réglé sur 02-09/2026 et jugé hors échantillon.
+- **Si tu as ton historique MT5 de ces grilles, il permettrait de trancher trade par trade** (pas, lot, symbole, compte).
+
+Z1 à Z3 suivent. Fichiers : `donnees/lotz_z0_mois.csv`, `donnees/lotz_z0_total.csv`.
+
 > **Pont MT5 démo toujours muet (relais, jeu. 17/12 4 h 10 UTC)** : dernier envoi mar. 15/12 17 h 17 UTC, soit ≈ 34 h 55 de silence en semaine ; v32 publiée = installée, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
 
 # Avis pour Baptiste — 16/12/2026 soir (Lot Y : rendre la grille utilisable)
