@@ -1,4 +1,4 @@
-> **Pont MT5 démo toujours muet (relais, ven. 18/12 19 h 10 UTC)** : dernier envoi mar. 15/12 17 h 17 UTC, soit ≈ 73 h 55 de silence en semaine ; v32 publiée = installée, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur avant la réouverture de dimanche soir.
+> **Pont MT5 démo muet toute la fin de semaine (relais, ven. 18/12 21 h 40 UTC)** : dernier envoi mar. 15/12 17 h 17 UTC, soit ≈ 76 h 25 de silence jusqu’à la clôture de vendredi ; v32 publiée = installée, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur avant la réouverture de dimanche 23 h (Paris).
 
 # Avis pour Baptiste — 17/12/2026 (Lot Z : « comment y arriver », 1 %/jour avec la grille)
 
