@@ -1575,3 +1575,23 @@ Mesures : jour médian, part de jours ≥ +1 %, stops/mois, argent retiré net, 
 - Z1 : pas 25 $, lot 0,04, ×1,3 : +1,08 %/jour, ×1,82 sur 02-09/2026, mais ×0,50 sur 08/25-01/26 et 87 % d'arrêt sur les parcours de 12 mois.
 - Z2 : aucune règle de marché (corrélations |r| ≤ 0,27 ; placebos 0,16 / 0,52).
 - Z3 : bascule 25 % + retraits : arrêt 3,8 %, médiane 72 000 (contre 89 200 bt_or seul), +1 600 retirés.
+
+## 19/12 — Lot AA : couverture proportionnelle de la grille + détecter les grosses tendances (demande écrite de Baptiste)
+Baptiste : « essaye ça [couverture proportionnelle] et essaye aussi de réussir à détecter une grosse tendance et à
+agir selon elle pour en tirer un maximum ». Contrat figé avant calcul. Moteurs : banc_loty.grille2, bt_or v10.
+AA1 **couverture proportionnelle** : grille JLK (pas 10 / 20 / 25 $, réglage Z1 compris) ; quand son panier atteint k
+    niveaux contre elle (k = 3 / 5 / 7) OU une perte latente de y % (y = 5 / 10 / 15), ouvrir une position dans le sens
+    du mouvement de taille = h × lots totaux de la grille (h = 0,5 / 1 / 1,5), gérée en stop suiveur bt_or (0,6667 ATR,
+    paliers v4) ; variantes : (i) grille gardée ouverte (couverture pure, la grille garde son stop −30 % du sous-compte),
+    (ii) grille fermée à l'ouverture de la couverture. Mesures habituelles ; rejeu réel 25/11 → 14/12 (xau_m5_w).
+AA2 **détecter une grosse tendance tôt** (au moment où elle n'a fait que 0,5 à 1 ATR) : variables connues sur le
+    moment (vitesse 1-4 h / ATR, cassure d'un range de N h, expansion d'ATR M15/H1, alignement M15/H1/H4/D1, volume
+    de ticks, écart à l'EMA 576 en ATR, heure, annonce récente) ; modèle simple (seuils / logistique) appris sur
+    08/2025-01/2026, jugé sur 02-11/2026 et inversement ; cible = « le mouvement fait ≥ 2 / 3 ATR avant de reculer de
+    0,6667 ATR » ; mesurer précision / rappel contre une base au hasard, et contre le sens EMA seul.
+AA3 **agir selon le détecteur** : quand il dit « grosse tendance » : bt_or ouvre tout de suite (hors heures fixes),
+    pyramide plus large (base ×1,5 / ×2), renforts non bridés tant que le panier est sécurisé, la grille s'arrête
+    (ou se couvre) ; le reste du temps v10 normal (et grille si combinée). Comparer à v10, v10 + budget 0,4.
+Jugement : 2 000 parcours 12 mois (arrêt −34 %, médiane, 10e centile), rejeu, réserve, spread ×2, placebo (mêmes
+moments tirés au hasard), Holm. Avis franc. Rien en réel (réel arrêté) ; ce qui tient → variante démo `_opt` préparée
+SANS publier.
