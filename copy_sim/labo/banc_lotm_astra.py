@@ -208,7 +208,7 @@ def par_semaine(P, C):
 
 def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=None, compte=None, reduc=None, reduc_hasard=False,
            plafond=None, plafond_min=1, plafond_hasard=None, coupes=None, budget_sans_courtes=False, facteur=None, retrait=None,
-           maison=False, renf_gain=None):
+           maison=False, renf_gain=None, libres=None):
     """Un parcours : blocs = indices de semaines. Mise v3, garde-fou -5 %/jour, arrêt -34 % (equity flottante).
     q : budget de risque (1/3, 1/2). plac : placebo du budget {(rang, heure): (p_saut, p_reduc, [facteurs])}."""
     s_ = P.s.values; jambes = P.jambes.values; heure = P.heure.values
@@ -273,7 +273,14 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                         continue
                     if drap == "base" and j > 0:
                         lots = round(base, 2)
-                    if q is not None:
+                    libre_ = False
+                    if libres is not None and j > 0 and k in libres and st["lots"]:    # lot AA3 : panier sécurisé
+                        Lt = sum(l for l, _ in st["lots"].values())
+                        moy = sum(l * pe for l, pe in st["lots"].values()) / Lt
+                        libre_ = s * (sec - moy) >= 0
+                        if libre_:
+                            cpt["renf_libre"] = cpt.get("renf_libre", 0) + 1
+                    if q is not None and not libre_:
                         D = E - (1 - ARRET) * haut; R0_ = recul()
                         if budget_sans_courtes:              # lot S, L3 : les courtes hors du budget de bt_or
                             D = (E - cc) - (1 - ARRET) * haut_b
@@ -316,7 +323,7 @@ def chemin(semaines, blocs, P, b=0.05, q=None, plac=None, arret=True, journal=No
                                 continue
                         elif compte is not None:
                             compte.append((rang, heure[k], "ok", base, base, k))
-                    elif plac is not None:
+                    elif plac is not None and not libre_:
                         cel = (rang, heure[k] if j == 0 else None)
                         ps, pr, fac = plac.get(cel, (0.0, 0.0, [1.0]))
                         u = rng.random()

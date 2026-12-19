@@ -84,7 +84,7 @@ def annonces():
 
 def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, pas1=None, vendredi=None, ven_p=None,
              annonce=None, ann_p=None, fen_hasard=None, graine=None, u=None, u_p=None, encaisse=None, enc_p=None,
-             w=None, w_p=None):
+             w=None, w_p=None, det=None):
     """Copie de banc_lotr.simule_r (V7) + options du lot T.
     tps = (N heures, x ATR, max positions ou None) ; tps_p : probabilité de fermeture au hasard à l'âge N (placebo).
     pas1 : distance du 1er renfort (ATR). vendredi = max positions (3 ou 5) fermées le vendredi 23:00 serveur ;
@@ -95,7 +95,9 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
     encaisse (lot V3) : ("R", k) panier entier fermé dès +k R latents (au niveau exact, touché par le haut / bas de la
     bougie) ; ("pct", X) idem avec k = X x 6 000 / ATR jour (X du solde avec la base nominale) ; enc_p : placebo,
     fermeture à la clôture avec cette probabilité par bougie pour un panier à >= +1 R latent.
-    w (lot W, voir banc_lotw.py) : {"mode": "age"/"m15"/"h1"/"ema"/"test8"/"pm2", ...} ; w_p : placebo."""
+    w (lot W, voir banc_lotw.py) : {"mode": "age"/"m15"/"h1"/"ema"/"test8"/"pm2", ...} ; w_p : placebo.
+    det (lot AA3) : tableau par bougie (+1 / −1 / 0) : au signal, panier ouvert tout de suite dans ce sens s'il n'y en
+    a pas déjà un (marqué det=True)."""
     c, o, hi, lo, t = (d[x].values for x in ("cloture", "ouverture", "haut", "bas", "heure"))
     sp = d["sp"].values * mult
     hh, mm = (t // 3600) % 24, (t // 60) % 60
@@ -135,7 +137,7 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
         p["ev"].append((t[i], "fin", None, niv))
         P.append(dict(t0=t[p["i"]], t1=t[i], s=s, g=usd / p["unite"], usd=usd, npos=len(p["e"]), A=p["A"], retire=False,
                       jambes=p["jambes"], ev=p["ev"], heure=p["heure"], mfe=p["gmax"] / p["unite"], raison=raison,
-                      cand=bool(p.get("cand")), w_on=bool(p.get("w_on"))))
+                      cand=bool(p.get("cand")), w_on=bool(p.get("w_on")), det=bool(p.get("det"))))
 
     for i in range(debut, len(c)):
         for s in list(ouvert):
@@ -231,8 +233,9 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
             p["gmax"] = max(p["gmax"], sum(jb[0] * s * (marq(s, i) - jb[2]) for jb in p["jambes"] if jb[3] is None))
             if (i - p["i"]) % marque == 0:
                 p["ev"].append((t[i], "marque", None, marq(s, i), secours(p, s, niv)))
-        if (hh[i], mm[i]) in heures and atr[i] == atr[i] and ema[i] == ema[i] and atr[i] > 0 and not bloque[i]:
-            s = 1 if c[i] > ema[i] else -1
+        sig_ = int(det[i]) if det is not None else 0
+        if ((hh[i], mm[i]) in heures or sig_ != 0) and atr[i] == atr[i] and ema[i] == ema[i] and atr[i] > 0 and not bloque[i]:
+            s = sig_ if sig_ != 0 else (1 if c[i] > ema[i] else -1)
             if s not in ouvert:
                 x = c[i] + (sp[i] if s > 0 else -sp[i]); A = atr[i]
                 d1 = (pas1 if pas1 else 0.25) * A
@@ -240,6 +243,8 @@ def simule_t(d, span, heures, debut, mult=1.0, marque=12, tps=None, tps_p=None, 
                      "prochain": c[i] + s * d1, "jambes": [[1.0, t[i], x, None, None]],
                      "heure": (int(hh[i]), int(mm[i])), "gmax": 0.0}
                 p["ev"] = [(t[i], "jambe", 0, x, c[i] - s * 0.8333 * A, marq(s, i))]
+                if sig_ != 0:
+                    p["det"] = True
                 ouvert[s] = p
     P = pd.DataFrame(P)
     P["d0"] = pd.to_datetime(P.t0, unit="s"); P["d1"] = pd.to_datetime(P.t1, unit="s"); P["jour"] = P.d1.dt.floor("D")
