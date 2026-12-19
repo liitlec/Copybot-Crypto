@@ -1,3 +1,55 @@
+# Avis pour Baptiste — 19/12/2026 (Lot AA : couvrir la grille, détecter les grosses tendances)
+
+**Avis franc : rien ne marche. On reste sur bt_or v10 seul, sans grille et sans détecteur.**
+- **La couverture proportionnelle ne sauve aucune grille** : 0 variante sur 144 ne bat sa grille de départ de façon fiable, aucune ne bat le hasard, aucune n'approche bt_or seul.
+- **On ne sait pas reconnaître une grosse tendance à ses débuts** : le détecteur fait moins bien que le hasard hors apprentissage.
+- **Agir selon ce détecteur** ne gagne rien non plus.
+
+Banc `banc_lotaa.py` (contrat figé avant).
+
+**AA1 — couverture proportionnelle** (déclencheur 3 / 5 / 7 niveaux ou −5 / −10 / −15 % ; couverture 0,5 / 1 / 1,5 × les lots de la grille, suiveur bt_or ; grille gardée ou fermée ; 2 000 parcours de 12 mois, grille seule sur 20 000) :
+
+| Grille | Sans couverture : médiane 12 mois / arrêt | Meilleure couverture : médiane / arrêt | Médiane de toutes ses couvertures, grille gardée / fermée |
+|---|---|---|---|
+| JLK pas 10 $ | 27 300 / 65 % | 22 900 / 61 % (−5 %, ×1) | 2 200 / 900 |
+| JLK pas 20 $ | 21 000 / 56 % | 21 700 / 60 % | 16 600 / 9 500 |
+| JLK pas 25 $ | 25 700 / 28 % | 25 300 / 28 % (3 niveaux, ×0,5, gardée) | 20 200 / 12 900 |
+| Z1 (pas 25 $, lot ×4) | 20 000 / 87 % | — | 10 900 / 1 600 |
+| **bt_or v10 seul** | **89 200 / 5,5 %** | | |
+
+- Couvrir une grille en perte, c'est **acheter le mouvement après qu'il a déjà fait mal**. Quand le prix revient, la couverture perd à son tour. Quand il continue, elle ne rattrape qu'une partie.
+- **Fermer la grille à la couverture** est pire : on encaisse la perte, puis la couverture se fait souvent sortir par son suiveur.
+- **Placebo** (couvertures au même nombre, au hasard) : p de 0,09 à 1, Holm = 1 pour les 144 variantes.
+
+**AA2 — détecter une grosse tendance au début** (candidats : chaque fin d'heure après un mouvement de 0,5 à 1 ATR en 4 h ; 476 candidats en 15 mois) :
+
+| Cible, apprentissage → jugement | Taux de base (hasard) | AUC | Précision des 10 % les plus sûrs | Sens EMA seul |
+|---|---|---|---|---|
+| ≥ 2 ATR, 08/25-01/26 → 02-11/26 | 6,9 % | **0,36** | 4,0 % | 7,4 % |
+| ≥ 2 ATR, 02-11/26 → 08/25-01/26 | 10,2 % | **0,44** | 9,5 % | 11,5 % |
+| ≥ 3 ATR | 0 à 1,2 % (3 cas sur 260) | — | 0 % | — |
+
+- **AUC sous 0,5 dans les deux sens** : le modèle se trompe plus souvent qu'une pièce. Les poids appris changent complètement d'une période à l'autre ; par exemple, le volume ne compte presque pas dans un sens et devient la variable la plus forte dans l'autre.
+- Le **sens de l'EMA** fait à peine mieux que le hasard. Avec ces variables, rien dans les premières heures ne distingue une tendance qui va faire 2 ATR. bt_or capte les grandes tendances en les suivant, pas en les devinant.
+
+**AA3 — agir selon le détecteur** (bt_or ouvre au signal, base ×1 / ×1,5 / ×2, renforts libres si le panier est sécurisé ; 16 signaux en 15 mois) :
+
+| Variante | Arrêt | Médiane | 10e centile | Rejeu | Placebo (Holm) |
+|---|---|---|---|---|---|
+| **v10** | 5,5 % | **89 200** | 29 100 | +125 700 | — |
+| v10 budget 0,4 | 9,0 % | 93 100 | 24 800 | +125 600 | — |
+| ouverture au signal | 6,9 % | 86 700 | 24 800 | +123 400 | 1 (brut 0,67) |
+| base ×2 | 7,0 % | 89 500 | 25 000 | +126 700 | 1 (brut 0,50) |
+| base ×2 + renforts libres | 8,1 % | 85 000 | 23 100 | +131 400 | 1 (brut 0,31) |
+
+- Les paniers ouverts au signal font +21 R en tout, autant que des ouvertures au hasard au même nombre.
+- Le risque monte (arrêt 6,9-8,1 %) sans gain de médiane.
+- **Rejeu réel du 25/11 au 14/12** : v10 −7,8 R ; avec le détecteur −7,9 R (1 signal).
+
+**Bilan des lots X → AA sur la grille** : rejouée seule, mélangée, filtrée, couverte, en poche à retraits ou réglée après coup, elle n'a jamais d'espérance positive sur 15 mois d'or sans risque de ruine. bt_or v10 reste la seule stratégie qui tient, et le réel est arrêté.
+
+Fichiers : `donnees/lotaa_aa1.csv` (148 lignes), `lotaa_aa2.csv`, `lotaa_candidats.csv`, `lotaa_aa3.csv`, `lotaa_aa3_reel.csv`.
+
 > **Pont MT5 démo muet toute la fin de semaine (relais, ven. 18/12 21 h 40 UTC)** : dernier envoi mar. 15/12 17 h 17 UTC, soit ≈ 76 h 25 de silence jusqu’à la clôture de vendredi ; v32 publiée = installée, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur avant la réouverture de dimanche 23 h (Paris).
 
 # Avis pour Baptiste — 17/12/2026 (Lot Z : « comment y arriver », 1 %/jour avec la grille)
