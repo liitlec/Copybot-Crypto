@@ -11008,3 +11008,9 @@
 {"heure": "2026-12-15T17:19:59Z", "type": "note", "evenement": "sortie", "hypothese": "hasard_m1", "raison": "temps", "ticket": 557365409, "sens": 1, "entree": 3701.44, "h_serveur": 19, "prix_sortie": 3704.98, "profit": 3.54, "essai": "non prouve"}
 {"heure": "2026-12-15T17:20:00Z", "type": "ordre", "action": "ouverture", "symbole": "XAUUSD", "sens": "vente", "lots": 0.01, "stop": 3713.13, "id": "hasard_m1", "prix_demande": 3704.95, "spread_points": 20.0, "objectif": null, "ok": true, "retcode": 10009, "prix_obtenu": 3704.82, "ticket": 557369125}
 {"heure": "2026-12-15T17:20:00Z", "type": "note", "evenement": "ouverture", "hypothese": "hasard_m1", "sens": -1, "ok": true, "refus": null, "bid": 3704.95, "ask": 3705.15, "spread": 0.2, "stop": 3713.13, "h_serveur": 19, "prix_obtenu": 3704.82, "essai": "non prouve"}
+{"heure": "2026-12-20T22:18:17Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 1}
+{"heure": "2026-12-20T22:18:23Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 2}
+{"heure": "2026-12-20T22:18:34Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 3}
+{"heure": "2026-12-21T19:27:33Z", "type": "lanceur", "evenement": "demarre", "version": 32}
+{"heure": "2026-12-21T19:29:20Z", "type": "note", "evenement": "demarrage", "version": 32, "hypotheses": ["cassure_m15", "ecart_midi_m5", "elan_m1", "elan_m15", "exces_m1", "exces_m5", "fcassure_m1", "hasard_m1", "retour_court_ar", "retour_m1", "retour_strict_ar"], "lots": 0.01, "repris": ["elan_m15", "hasard_m1"]}
+{"heure": "2026-12-21T19:29:20Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 1}
