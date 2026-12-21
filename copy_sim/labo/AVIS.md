@@ -1,4 +1,4 @@
-> **Pont MT5 démo toujours muet après la réouverture (relais, lun. 21/12 6 h 40 UTC)** : dernier envoi mar. 15/12 17 h 17 UTC ; rien depuis la reprise du marché (dim. 22 h UTC), soit ≈ 85 h 05 de silence en semaine ; v32 publiée = installée, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
+> **Pont MT5 démo toujours muet après la réouverture (relais, lun. 21/12 9 h 10 UTC)** : dernier envoi mar. 15/12 17 h 17 UTC ; rien depuis la reprise du marché (dim. 22 h UTC), soit ≈ 87 h 35 de silence en semaine ; v32 publiée = installée, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
 
 # Avis pour Baptiste — 19/12/2026 (Lot AA : couvrir la grille, détecter les grosses tendances)
 
