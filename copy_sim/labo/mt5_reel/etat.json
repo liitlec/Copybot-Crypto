@@ -1,8 +1,8 @@
 {
- "ecrit": "2026-12-21T19:29:47Z",
+ "ecrit": "2026-12-21T19:30:50Z",
  "pont": 1,
- "ordres_autorises": true,
- "arret": null,
+ "ordres_autorises": false,
+ "arret": "ARRET A DISTANCE depuis 2026-12-21T19:30:50Z : plus aucun ordre (ARRET_DISTANT.json)",
  "consigne": "consigne absente : rien ne change",
  "version_appliquee": 0,
  "plafonds": {
@@ -17,15 +17,15 @@
  "positions": [],
  "symboles": {
   "XAUUSD.c": {
-   "bid": 3703.86,
-   "ask": 3704.27,
-   "spread_points": 41.0,
+   "bid": 3616.2,
+   "ask": 3616.6,
+   "spread_points": 40.0,
    "point": 0.01,
    "chiffres": 2,
    "lot_min": 0.01,
    "pas_lot": 0.01,
    "taille_contrat": 1.0,
-   "heure_serveur": 1797362567
+   "heure_serveur": 1797888649
   }
  },
  "positions_robot": [],
@@ -49,11 +49,16 @@
   "heure_arret": null
  },
  "symbole_or": "XAUUSD.c",
- "arret_distant": null,
+ "arret_distant": {
+  "actif": true,
+  "depuis": "2026-12-21T19:30:50Z",
+  "fermer_tout": true,
+  "fermeture_faite": true
+ },
  "robot": {
   "version_installee": 10,
   "version_precedente": 9,
-  "en_marche": true,
+  "en_marche": false,
   "dernier_refus": null,
   "derniere_erreur": null,
   "plantages_10_min": 0,
