@@ -1941,3 +1941,10 @@
 {"heure": "2026-12-20T22:14:39Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 1}
 {"heure": "2026-12-20T22:15:57Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 2}
 {"heure": "2026-12-20T22:16:41Z", "type": "note", "evenement": "erreur", "texte": "RuntimeError: ValueError: symbole absent chez le courtier", "suite": 3}
+{"heure": "2026-12-21T19:28:54Z", "type": "lanceur", "evenement": "demarre", "version": 10}
+{"heure": "2026-12-21T19:29:47Z", "type": "note", "evenement": "demarrage", "version": 10, "mode": "reel", "hypotheses": ["cassure_m15", "elan_m15", "exces_m1", "exces_m5", "retour_court_ar", "bt_or_plus"], "repris": ["elan_m15"]}
+{"heure": "2026-12-21T19:29:47Z", "type": "note", "evenement": "budget v5", "hypothese": "bt_or_plus", "q": 0.3333333333333333, "arret": 0.34, "regle": "recul jusqu'aux secours + ordre <= q x (valeur - 0,66 x plus haut) ; sinon base reduite, panier saute, renfort reduit (v7 : plus gros volume admissible <= base) ou saute", "renfort_reduit": "base", "k_devise": 100.0}
+{"heure": "2026-12-21T19:29:47Z", "type": "note", "evenement": "sortie v4", "hypothese": "bt_or_plus", "regle": "point mort des 4 positions + paliers +2/+4 R (recul 0,6667 -> 0,5 -> 0,35 ATR)", "paniers_en_cours": 0, "note": "les paniers en cours (ou repris au premier tour) passent sous ces regles"}
+{"heure": "2026-12-21T19:29:47Z", "type": "note", "evenement": "tailles", "symbole": "XAUUSD.c", "lot_min": 0.01, "pas_lot": 0.01, "taille_contrat": 1.0, "solde": 18306.11, "plafond": 0.25, "base_bt_or_plus": 0.04, "lots_regles_courtes": 0.01, "regle": "base = 0,05 x solde / 20 000, recalculee a chaque panier"}
+{"heure": "2026-12-21T19:29:47Z", "type": "note", "evenement": "sortie", "hypothese": "elan_m15", "raison": "stop ou fermeture hors robot", "ticket": 327344417, "sens": -1, "entree": null, "dernier_profit": 0.0}
+{"heure": "2026-12-21T19:29:47Z", "type": "note", "evenement": "regime", "calme": true, "en_pause": ["cassure_m15", "elan_m15", "exces_m1", "exces_m5"]}
