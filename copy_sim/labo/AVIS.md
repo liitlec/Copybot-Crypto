@@ -1,4 +1,4 @@
-> **Pont MT5 démo toujours muet après la réouverture (relais, lun. 21/12 19 h 10 UTC)** : dernier envoi mar. 15/12 17 h 17 UTC ; rien depuis la reprise du marché (dim. 22 h UTC), soit ≈ 97 h 35 de silence en semaine ; v32 publiée = installée, 8 positions, pas d’erreur au dernier état. Vérifier le PC / MT5 / le lanceur.
+> **Pont MT5 revenu (relais, lun. 21/12 21 h 40 UTC)** : muet du mar. 15/12 17 h 17 UTC au lun. 21/12 ≈ 19 h 30 UTC (≈ 99 h 55 en semaine) ; il envoie de nouveau toutes les 5 min, v32 installée = publiée, robot en marche, pas d’erreur. À noter : le pont indique « compte non demo : aucun ordre » (le terminal est connecté à un compte réel, il ne passe donc aucun ordre) et ne liste plus les positions du robot.
 
 # Avis pour Baptiste — 19/12/2026 (Lot AA : couvrir la grille, détecter les grosses tendances)
 
