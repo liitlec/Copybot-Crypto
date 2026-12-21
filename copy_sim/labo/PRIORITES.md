@@ -1599,3 +1599,8 @@ SANS publier.
 - AA1 : couverture proportionnelle (144 variantes), 0 adoptée, Holm = 1 partout ; la meilleure (G25, 3 niveaux, ×0,5, gardée) : médiane 25 300, contre 25 700 sans couverture.
 - AA2 : AUC 0,36 / 0,44 hors apprentissage (pire que le hasard) ; cible 3 ATR trop rare.
 - AA3 : agir selon le détecteur : médiane 85 000-89 500 et arrêt 6,9-8,1 %, contre 89 200 et 5,5 % pour v10 ; placebo 0,31-0,72.
+
+## 21/12 — TOUT ARRÊTÉ (demande écrite de Baptiste : « stop toutes les ouvertures MT5 et notifications »)
+Passages automatiques du labo (relais séries A et B) désactivés. Réel : ARRET_DISTANT (fermer_tout) déjà en place.
+Démo et réel : arrêt des tâches PontMT5 / PontMT5Reel par Baptiste sur son PC (STOP_PONT). Plus aucun lot, plus
+aucune VERSION, plus aucun message aux autres sessions sans nouvelle demande écrite de Baptiste.
